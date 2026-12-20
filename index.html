@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF3DF">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="시안이의 놀이학교">
+<title>시안이의 놀이학교</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="home">
+
+<header class="topbar" id="topbar">
+  <div class="topbar-left">
+    <button type="button" id="backBtn" class="btn back-btn" aria-label="뒤로 가기" hidden>
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="btn-label">뒤로</span>
+    </button>
+    <button type="button" id="homeBtn" class="btn home-btn" aria-label="홈으로 가기" hidden>
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10.5V20h13v-9.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="btn-label">홈으로</span>
+    </button>
+    <div class="star-badge" id="starBadge" aria-label="모은 별">
+      <svg class="ic star-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 6.2 6.7.7-5 4.6 1.4 6.6L12 17.3l-5.9 3.4 1.4-6.6-5-4.6 6.7-.7z" fill="#FFD65A" stroke="#40304D" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span class="star-label">모은 별</span>
+      <b id="starCount">0</b>
+    </div>
+  </div>
+  <div class="topbar-title" aria-hidden="true">시안이의 놀이학교</div>
+  <div class="topbar-right">
+    <button type="button" id="updateBtn" class="btn update-btn" aria-label="앱 업데이트 확인" title="앱 업데이트 확인">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 8.5A8 8 0 1 0 20 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M19.5 3.8v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span id="updateLabel">업데이트</span>
+    </button>
+    <button type="button" id="fullBtn" class="btn full-btn" aria-pressed="false" aria-label="전체 화면으로 보기">
+      <svg class="ic ic-expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="ic ic-compress" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span id="fullLabel">전체 화면</span>
+    </button>
+    <button type="button" id="soundBtn" class="btn sound-btn" aria-pressed="true" aria-label="소리 켜기 끄기">
+      <svg class="ic ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 8.5c1.5 1.6 1.5 5.4 0 7M18 6c2.8 3 2.8 9 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <svg class="ic ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span id="soundLabel">소리 켜짐</span>
+    </button>
+  </div>
+</header>
+
+<nav class="breadcrumb-bar" id="breadcrumbBar" aria-label="현재 위치" hidden>
+  <div class="breadcrumb" id="breadcrumb"></div>
+</nav>
+
+<div class="speech-notice" id="speechNotice" role="status" aria-live="polite" hidden>
+  <span class="speech-notice-icon" aria-hidden="true">🔇</span>
+  <span class="speech-notice-text">이 기기에서는 음성 듣기를 지원하지 않아요. 소리 없이 놀이는 계속 즐길 수 있어요.</span>
+  <button type="button" class="speech-notice-close" id="speechNoticeClose" aria-label="안내 닫기">✕</button>
+</div>
+
+<main id="app">
+
+  <!-- ===================== 홈 ===================== -->
+  <section class="screen" id="screen-home" data-route="home">
+    <div class="home-hero">
+      <div class="hero-text">
+        <p class="hero-kicker">🦕 오늘도 신나게 놀아 보자!</p>
+        <h1 class="hero-title">시안이의 <span>놀이학교</span></h1>
+        <div class="speech-bubble">
+          <span>시안아, 오늘은 어떤 놀이를 해볼까?</span>
+          <button type="button" class="speak-pill" id="homeListen" aria-label="인사말 들어 보기">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 8.5c1.5 1.6 1.5 5.4 0 7M18 6c2.8 3 2.8 9 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span>듣기</span>
+          </button>
+        </div>
+      </div>
+      <div class="hero-characters" aria-hidden="true">
+        <span class="hero-char char-pinky" data-char="pinky"></span>
+        <span class="hero-char char-dino" data-char="dino"></span>
+        <span class="hero-char char-popo" data-char="popo"></span>
+      </div>
+    </div>
+
+    <div class="recommend" id="recommendWrap">
+      <div class="recommend-head">
+        <span class="recommend-title">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="3.4" fill="#FFD65A" stroke="currentColor" stroke-width="2"/></svg>
+          오늘의 추천 놀이
+        </span>
+        <button type="button" class="skip-btn" id="skipRec">건너뛰기 ✕</button>
+      </div>
+      <div class="rec-list" id="recommendList"></div>
+    </div>
+
+    <nav class="menu-grid" aria-label="놀이 고르기">
+      <button type="button" class="menu-card mc-korean" data-go="korean">
+        <span class="menu-art" aria-hidden="true">
+          <svg viewBox="0 0 140 96" class="card-art">
+            <rect x="8" y="16" width="50" height="50" rx="14" fill="#FFD6E4" stroke="#40304D" stroke-width="4"/>
+            <text x="33" y="54" text-anchor="middle" font-family="Jua, Pretendard, sans-serif" font-size="36" fill="#40304D">ㄱ</text>
+            <g transform="rotate(7 97 49)">
+              <rect x="72" y="24" width="50" height="50" rx="14" fill="#FFFDF8" stroke="#40304D" stroke-width="4"/>
+              <text x="97" y="63" text-anchor="middle" font-family="Jua, Pretendard, sans-serif" font-size="36" fill="#40304D">ㅏ</text>
+            </g>
+            <path d="M18 80 Q42 70 66 80 T118 78" fill="none" stroke="#D9487F" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 11"/>
+          </svg>
+        </span>
+        <span class="menu-label">한글 놀이</span>
+        <span class="menu-sub">ㄱ~ㅣ 따라 쓰기 · 자음·모음 찾기</span>
+      </button>
+
+      <button type="button" class="menu-card mc-numbers" data-go="numbers">
+        <span class="menu-art" aria-hidden="true">
+          <svg viewBox="0 0 140 96" class="card-art">
+            <g font-family="Jua, Pretendard, sans-serif" text-anchor="middle" font-weight="900">
+              <rect x="10" y="40" width="36" height="42" rx="11" fill="#FF8FB0" stroke="#40304D" stroke-width="4"/>
+              <text x="28" y="70" font-size="28" fill="#40304D">1</text>
+              <rect x="52" y="28" width="36" height="42" rx="11" fill="#8FD98B" stroke="#40304D" stroke-width="4"/>
+              <text x="70" y="58" font-size="28" fill="#40304D">2</text>
+              <rect x="94" y="40" width="36" height="42" rx="11" fill="#6FC3F2" stroke="#40304D" stroke-width="4"/>
+              <text x="112" y="70" font-size="28" fill="#40304D">3</text>
+            </g>
+          </svg>
+        </span>
+        <span class="menu-label">숫자 놀이</span>
+        <span class="menu-sub">1~30 따라 쓰기 · 자동차 · 블록 · 점 잇기</span>
+      </button>
+
+      <button type="button" class="menu-card mc-alphabet" data-go="alphabet-menu">
+        <span class="menu-art" aria-hidden="true">
+          <svg viewBox="0 0 140 96" class="card-art">
+            <circle cx="34" cy="50" r="24" fill="#FFE066" stroke="#40304D" stroke-width="4"/>
+            <text x="34" y="61" text-anchor="middle" font-family="Jua, Pretendard, sans-serif" font-size="30" fill="#40304D">A</text>
+            <circle cx="76" cy="40" r="20" fill="#FF8FB0" stroke="#40304D" stroke-width="4"/>
+            <text x="76" y="49" text-anchor="middle" font-family="Jua, Pretendard, sans-serif" font-size="26" fill="#40304D">B</text>
+            <circle cx="108" cy="62" r="18" fill="#7ED9C4" stroke="#40304D" stroke-width="4"/>
+            <text x="108" y="70" text-anchor="middle" font-family="Jua, Pretendard, sans-serif" font-size="24" fill="#40304D">C</text>
+          </svg>
+        </span>
+        <span class="menu-label">알파벳 놀이</span>
+        <span class="menu-sub">따라 쓰기 · 짝꿍·파닉스·풍선·기차</span>
+      </button>
+
+      <button type="button" class="menu-card mc-words" data-go="words">
+        <span class="menu-art" aria-hidden="true">
+          <svg viewBox="0 0 140 96" class="card-art">
+            <rect x="8" y="14" width="58" height="64" rx="14" fill="#FFFDF8" stroke="#40304D" stroke-width="4"/>
+            <circle cx="37" cy="49" r="18" fill="#FF5A6E" stroke="#40304D" stroke-width="3.5"/>
+            <path d="M37 31 C37 25 40 20 45 17" fill="none" stroke="#7A4B2A" stroke-width="4" stroke-linecap="round"/>
+            <path d="M42 23 C48 14 60 14 64 20 C58 28 47 28 42 23 Z" fill="#6CCB7A" stroke="#40304D" stroke-width="3"/>
+            <g transform="rotate(-5 105 46)">
+              <rect x="78" y="28" width="54" height="36" rx="12" fill="#FFE066" stroke="#40304D" stroke-width="4"/>
+              <text x="105" y="54" text-anchor="middle" font-family="Jua, Pretendard, sans-serif" font-size="24" fill="#40304D">사과</text>
+            </g>
+          </svg>
+        </span>
+        <span class="menu-label">그림 단어 놀이</span>
+        <span class="menu-sub">먼저 보기 · 그림 잇기 · 축구</span>
+      </button>
+
+      <button type="button" class="menu-card mc-minigames" data-go="minigames">
+        <span class="menu-art" aria-hidden="true">
+          <svg viewBox="0 0 140 96" class="card-art">
+            <rect x="8" y="16" width="46" height="50" rx="13" fill="#FFD6E4" stroke="#40304D" stroke-width="4"/>
+            <text x="31" y="52" text-anchor="middle" font-family="Jua, Pretendard, sans-serif" font-size="34" fill="#40304D">?</text>
+            <path d="M104 11 l5.6 11.4 12.6 1.8 -9.1 8.9 2.2 12.5 -11.3 -5.9 -11.3 5.9 2.2 -12.5 -9.1 -8.9 12.6 -1.8 z" fill="#FFD65A" stroke="#40304D" stroke-width="3.6" stroke-linejoin="round"/>
+            <g font-family="Jua, Pretendard, sans-serif" text-anchor="middle" font-weight="900">
+              <rect x="46" y="58" width="28" height="28" rx="9" fill="#FFB347" stroke="#40304D" stroke-width="3.4"/>
+              <text x="60" y="80" font-size="21" fill="#40304D">2</text>
+              <text x="85" y="80" font-size="21" fill="#40304D">+</text>
+              <rect x="94" y="58" width="28" height="28" rx="9" fill="#8FD98B" stroke="#40304D" stroke-width="3.4"/>
+              <text x="108" y="80" font-size="21" fill="#40304D">3</text>
+            </g>
+          </svg>
+        </span>
+        <span class="menu-label">생각·창의 놀이</span>
+        <span class="menu-sub">규칙 맞추기 · 기억력 카드 · 크기·개수 비교</span>
+      </button>
+
+      <button type="button" class="menu-card mc-coloring" data-go="coloring">
+        <span class="menu-art" aria-hidden="true">
+          <svg viewBox="0 0 140 96" class="card-art">
+            <path d="M70 14 C34 14 12 38 12 58 C12 76 30 86 46 82 C54 80 52 70 48 64 C44 58 48 50 58 50 L96 50 C118 50 128 40 128 32 C122 20 98 14 70 14 Z" fill="#FFFDF8" stroke="#40304D" stroke-width="4"/>
+            <circle cx="40" cy="46" r="6" fill="#FF7FA8" stroke="#40304D" stroke-width="2.6"/>
+            <circle cx="60" cy="32" r="6" fill="#FFD65A" stroke="#40304D" stroke-width="2.6"/>
+            <circle cx="86" cy="30" r="6" fill="#7CC6F2" stroke="#40304D" stroke-width="2.6"/>
+            <path d="M98 78 L128 34" stroke="#40304D" stroke-width="7" stroke-linecap="round"/>
+            <path d="M100 78 L116 52" stroke="#FFB03B" stroke-width="4" stroke-linecap="round"/>
+            <path d="M92 86 L104 78 L108 92 Z" fill="#FF7FA8" stroke="#40304D" stroke-width="3" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="menu-label">색칠공부</span>
+        <span class="menu-sub">도안 30가지 · 색깔 18가지 · 붓 5단계</span>
+      </button>
+
+      <button type="button" class="menu-card mc-colormix" data-go="color-mix">
+        <span class="menu-art" aria-hidden="true">
+          <svg viewBox="0 0 140 96" class="card-art">
+            <circle cx="36" cy="46" r="22" fill="#FF5A6E" stroke="#40304D" stroke-width="4"/>
+            <circle cx="70" cy="46" r="22" fill="#FFD65A" stroke="#40304D" stroke-width="4"/>
+            <circle cx="53" cy="46" r="15" fill="#FF9A3D" stroke="#40304D" stroke-width="3.5"/>
+            <path d="M98 24 C108 30 112 40 110 50 C108 62 108 70 108 78" fill="none" stroke="#40304D" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="3 7"/>
+            <circle cx="112" cy="54" r="18" fill="#8A5FE0" stroke="#40304D" stroke-width="4"/>
+            <path d="M104 48 C106 44 110 44 112 46" fill="none" stroke="#C9B4F5" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="menu-label">색깔 섞기</span>
+        <span class="menu-sub">물감 두 가지를 섞어 새로운 색 만들기</span>
+      </button>
+
+      <button type="button" class="menu-card mc-cartown" data-go="car-town">
+        <span class="menu-art" aria-hidden="true">
+          <svg viewBox="0 0 140 96" class="card-art">
+            <circle cx="24" cy="22" r="11" fill="#FFD65A" stroke="#40304D" stroke-width="3.4"/>
+            <path d="M16 76 C26 62 44 62 52 74 C62 58 86 58 96 74 L108 74 C118 66 130 70 134 78 L16 78 Z" fill="#A7E3B5" stroke="#40304D" stroke-width="3.4" stroke-linejoin="round"/>
+            <path d="M8 80 H132" stroke="#85799A" stroke-width="5" stroke-linecap="round"/>
+            <path d="M18 80 H48 M78 80 H118" stroke="#FFFDF8" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="7 7"/>
+            <rect x="28" y="40" width="52" height="31" rx="10" fill="#FFE066" stroke="#40304D" stroke-width="4"/>
+            <path d="M80 48 H102 C112 48 120 55 122 66 L122 71 H80 Z" fill="#FFB347" stroke="#40304D" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M84 52 H99 C106 52 111 56 113 62 H84 Z" fill="#C9EEFF" stroke="#40304D" stroke-width="2.4"/>
+            <circle cx="47" cy="72" r="9" fill="#40304D"/><circle cx="47" cy="72" r="3.5" fill="#FFFDF8"/>
+            <circle cx="104" cy="72" r="9" fill="#40304D"/><circle cx="104" cy="72" r="3.5" fill="#FFFDF8"/>
+            <circle cx="42" cy="53" r="3" fill="#40304D"/><circle cx="60" cy="53" r="3" fill="#40304D"/>
+            <path d="M45 59 Q51 65 57 59" fill="none" stroke="#40304D" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="118" cy="62" r="3" fill="#FFF3A8" stroke="#40304D" stroke-width="1.8"/>
+          </svg>
+        </span>
+        <span class="menu-label">자동차 마을</span>
+        <span class="menu-sub">숫자 배달 · 교통안전 · 환경미화</span>
+      </button>
+    </nav>
+
+    <div class="home-foot">
+      <div class="recent-strip" id="recentStrip" hidden>
+        <span class="foot-title">최근 한 놀이</span>
+        <div class="recent-chips" id="recentChips"></div>
+      </div>
+      <div class="sticker-shelf">
+        <span class="foot-title">내 스티커</span>
+        <div class="sticker-chips" id="stickerChips"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 한글 서브메뉴 ===================== -->
+  <section class="screen submenu" id="screen-korean" data-route="korean" hidden>
+    <div class="sub-head">
+      <span class="sub-char" data-char="pinky" aria-hidden="true"></span>
+      <div class="sub-bubble">
+        <span class="badge badge-pink">한글 놀이</span>
+        <h2>한글 친구들과 놀아 볼까?</h2>
+        <p>따라 쓰기도 하고, 그림 속 빈칸에 들어갈 자음과 모음도 찾아보자!</p>
+      </div>
+    </div>
+    <div class="sub-grid three">
+      <button type="button" class="sub-card sc-pink" data-go="korean-trace">
+        <span class="sub-art" aria-hidden="true"><span class="sub-big-letter">ㄱ</span><span class="sub-big-letter tilt">ㅏ</span></span>
+        <span class="sub-label">크게 따라 쓰기</span>
+        <span class="sub-desc">ㄱ~ㅎ 자음과 ㅏ~ㅣ 모음을 획순대로 크게 써 봐!</span>
+      </button>
+      <button type="button" class="sub-card sc-pink2" data-go="korean-consonant">
+        <span class="sub-art two" aria-hidden="true"><span class="sub-art-item" data-art="cat"></span><span class="sub-word-chip">[ ]양이</span></span>
+        <span class="sub-label">그림 보고 자음 찾기</span>
+        <span class="sub-desc">그림과 낱말을 보고 첫소리 자음을 골라 봐!</span>
+      </button>
+      <button type="button" class="sub-card sc-pink3" data-go="korean-vowel">
+        <span class="sub-art two" aria-hidden="true"><span class="sub-art-item" data-art="yoyo"></span><span class="sub-word-chip">ㅇ[ ]요</span></span>
+        <span class="sub-label">그림 보고 모음 찾기</span>
+        <span class="sub-desc">그림과 낱말을 보고 빈칸에 들어갈 모음을 골라 봐!</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================== 숫자 서브메뉴 ===================== -->
+  <section class="screen submenu" id="screen-numbers" data-route="numbers" hidden>
+    <div class="sub-head">
+      <span class="sub-char" data-char="dino" aria-hidden="true"></span>
+      <div class="sub-bubble">
+        <span class="badge badge-yellow">숫자 놀이</span>
+        <h2>숫자 블록 친구들을 만나 볼까?</h2>
+        <p>1부터 30까지 쓰고, 자동차로 알맞은 차선을 찾고, 블록을 세어 더하고, 점을 이어 색칠해 보자!</p>
+      </div>
+    </div>
+    <div class="sub-grid mg-grid mg-grid-4">
+      <button type="button" class="sub-card sc-yellow" data-go="number-trace">
+        <span class="sub-art" aria-hidden="true"><span class="sub-art-item num-item" data-num="3"></span><span class="sub-art-item num-item small" data-num="7"></span></span>
+        <span class="sub-label">숫자 따라 쓰기</span>
+        <span class="sub-desc">1~30 숫자를 따라 쓰고, 그만큼 그림을 세어 봐!</span>
+      </button>
+      <button type="button" class="sub-card sc-yellow2" data-go="number-car">
+        <span class="sub-art" aria-hidden="true"><span class="sub-art-item car-item" data-art="car"></span><span class="sub-art-item small" data-art="star"></span></span>
+        <span class="sub-label">자동차 놀이</span>
+        <span class="sub-desc">두 차선 중 목표 숫자만큼 가진 곳을 골라 보자!</span>
+      </button>
+      <button type="button" class="sub-card mc-add" data-go="mg-add">
+        <span class="sub-art" aria-hidden="true">
+          <span class="sub-art-item num-item" data-num="2"></span>
+          <span class="sub-op">+</span>
+          <span class="sub-art-item num-item" data-num="3"></span>
+        </span>
+        <span class="sub-label">넘버블록스 합치기</span>
+        <span class="sub-desc">블록을 톡톡 눌러 세고 더한 숫자를 골라 봐!</span>
+      </button>
+      <button type="button" class="sub-card mc-dot" data-go="mg-dot">
+        <span class="sub-art" aria-hidden="true">
+          <svg class="sub-dot-art" viewBox="0 0 140 76">
+            <path d="M22 54 L46 20 L78 44 L108 18" fill="none" stroke="#8A6BE0" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round"/>
+            <g font-family="Jua, Pretendard, sans-serif" font-size="15" text-anchor="middle" fill="#40304D">
+              <circle cx="22" cy="54" r="12" fill="#FFD6E4" stroke="#40304D" stroke-width="3"/><text x="22" y="59">1</text>
+              <circle cx="46" cy="20" r="12" fill="#FFE9A8" stroke="#40304D" stroke-width="3"/><text x="46" y="25">2</text>
+              <circle cx="78" cy="44" r="12" fill="#CFF3E8" stroke="#40304D" stroke-width="3"/><text x="78" y="49">3</text>
+              <circle cx="108" cy="18" r="12" fill="#FFD6E4" stroke="#40304D" stroke-width="3"/><text x="108" y="23">4</text>
+            </g>
+          </svg>
+        </span>
+        <span class="sub-label">숫자 점 잇기 &amp; 색칠</span>
+        <span class="sub-desc">1부터 차례로 점을 이어 그리고 색칠해 봐!</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================== 알파벳 서브메뉴 ===================== -->
+  <section class="screen submenu" id="screen-alphabet-menu" data-route="alphabet-menu" hidden>
+    <div class="sub-head">
+      <span class="sub-char" data-char="dino" aria-hidden="true"></span>
+      <div class="sub-bubble">
+        <span class="badge badge-sky">알파벳 놀이</span>
+        <h2>알파벳 친구들을 만나 볼까?</h2>
+        <p>따라 쓰고, 대문자·소문자 짝꿍을 찾고, 첫 글자와 소리 듣기, 순서 기차까지 다섯 가지 놀이!</p>
+      </div>
+    </div>
+    <div class="sub-grid mg-grid abc-grid">
+      <button type="button" class="sub-card sc-sky" data-go="alphabet">
+        <span class="sub-art" aria-hidden="true"><span class="sub-big-letter sky">A</span><span class="sub-big-letter sky tilt">B</span></span>
+        <span class="sub-label">알파벳 따라 쓰기</span>
+        <span class="sub-desc">A~Z 모양 연상 그림을 보고 획순대로 따라 써 봐!</span>
+      </button>
+      <button type="button" class="sub-card sc-sky" data-go="abc-case">
+        <span class="sub-art abc-card-art" aria-hidden="true"><span class="sub-big-letter sky">A</span><span class="abc-card-link">↔</span><span class="sub-big-letter sky tilt">a</span></span>
+        <span class="sub-label">대문자·소문자 짝꿍 찾기</span>
+        <span class="sub-desc">대문자를 보고 짝꿍인 소문자를 찾아봐!</span>
+      </button>
+      <button type="button" class="sub-card sc-sky" data-go="abc-phonics">
+        <span class="sub-art abc-card-art" aria-hidden="true"><span class="sub-art-item" data-art="apple"></span><span class="sub-word-chip">Apple</span></span>
+        <span class="sub-label">첫 글자(파닉스) 찾기</span>
+        <span class="sub-desc">그림과 낱말을 듣고 첫 글자를 골라 봐!</span>
+      </button>
+      <button type="button" class="sub-card sc-sky" data-go="abc-pop">
+        <span class="sub-art abc-card-art" aria-hidden="true"><span class="abc-mini-balloon b1">B</span><span class="abc-mini-balloon b2">A</span><span class="abc-mini-balloon b3">C</span></span>
+        <span class="sub-label">소리 듣고 알파벳 터뜨리기</span>
+        <span class="sub-desc">소리를 듣고 맞는 알파벳 풍선을 터뜨려 봐!</span>
+      </button>
+      <button type="button" class="sub-card sc-sky" data-go="abc-train">
+        <span class="sub-art abc-card-art" aria-hidden="true">
+          <svg class="abc-mini-train" viewBox="0 0 150 56" aria-hidden="true" focusable="false">
+            <g stroke="#40304D" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+              <rect x="4" y="14" width="44" height="26" rx="8" fill="#FF6F7D"/><rect x="10" y="19" width="17" height="12" rx="4" fill="#BFE8FF"/>
+              <circle cx="16" cy="44" r="6" fill="#40304D"/><circle cx="38" cy="44" r="6" fill="#40304D"/>
+              <rect x="54" y="16" width="26" height="24" rx="7" fill="#CDE9FF"/><text x="67" y="34" text-anchor="middle" font-family="Jua, Pretendard, sans-serif" font-size="15" fill="#40304D" stroke="none">A</text>
+              <rect x="86" y="16" width="26" height="24" rx="7" fill="#FFF0BF" stroke-dasharray="4 4"/><text x="99" y="34" text-anchor="middle" font-family="Jua, Pretendard, sans-serif" font-size="15" fill="#40304D" stroke="none">?</text>
+              <rect x="118" y="16" width="26" height="24" rx="7" fill="#D9F7E8"/><text x="131" y="34" text-anchor="middle" font-family="Jua, Pretendard, sans-serif" font-size="15" fill="#40304D" stroke="none">C</text>
+            </g>
+          </svg>
+        </span>
+        <span class="sub-label">알파벳 순서 기차</span>
+        <span class="sub-desc">A → B → ? → D 순서에서 빠진 알파벳을 골라 봐!</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================== 그림 단어 서브메뉴 ===================== -->
+  <section class="screen submenu" id="screen-words" data-route="words" hidden>
+    <div class="sub-head">
+      <span class="sub-char" data-char="popo" aria-hidden="true"></span>
+      <div class="sub-bubble">
+        <span class="badge badge-mint">그림 단어 놀이</span>
+        <h2>그림과 낱말로 놀아 볼까?</h2>
+        <p>그림과 낱말을 먼저 보고, 그림 잇기와 축구도 해 보자!</p>
+      </div>
+    </div>
+    <div class="sub-grid three">
+      <button type="button" class="sub-card sc-mint3" data-go="words-learn">
+        <span class="sub-art two" aria-hidden="true"><span class="sub-art-item" data-art="apple"></span><span class="sub-word-chip">사과</span></span>
+        <span class="sub-label">그림 단어 먼저 보기</span>
+        <span class="sub-desc">그림과 큰 낱말을 한 장씩 넘기며 먼저 익혀 봐!</span>
+      </button>
+      <button type="button" class="sub-card sc-mint" data-go="words-match">
+        <span class="sub-art two" aria-hidden="true"><span class="sub-art-item" data-art="apple"></span><span class="sub-art-item" data-art="dog"></span><span class="sub-word-chip">사과</span></span>
+        <span class="sub-label">그림 잇기 놀이</span>
+        <span class="sub-desc">그림에서 맞는 단어까지 선을 그어 이어 봐!</span>
+      </button>
+      <button type="button" class="sub-card sc-mint2" data-go="words-soccer">
+        <span class="sub-art two" aria-hidden="true"><span class="sub-art-item" data-art="ball"></span><span class="sub-art-item" data-art="fish"></span></span>
+        <span class="sub-label">그림 단어 축구</span>
+        <span class="sub-desc">골대 위 낱말과 같은 그림 공을 차서 골을 넣어 보자!</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================== 생각·창의 놀이 (미니게임) 서브메뉴 ===================== -->
+  <section class="screen submenu" id="screen-minigames" data-route="minigames" hidden>
+    <div class="sub-head">
+      <span class="sub-char" data-char="pinky" aria-hidden="true"></span>
+      <div class="sub-bubble">
+        <span class="badge badge-lav">생각·창의 놀이</span>
+        <h2>재미있는 미니게임을 해볼까?</h2>
+        <p>규칙 맞추기, 기억력 카드, 크기와 개수 비교까지 세 가지 놀이! 넘버블록스와 점 잇기는 숫자 놀이에 있어.</p>
+        <button type="button" class="speak-pill mg-menu-listen" id="mgMenuListen" aria-label="미니게임 안내 듣기">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 8.5c1.5 1.6 1.5 5.4 0 7M18 6c2.8 3 2.8 9 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <span>듣기</span>
+        </button>
+      </div>
+    </div>
+    <div class="sub-grid mg-grid mg-grid-3">
+      <button type="button" class="sub-card mc-pattern" data-go="mg-pattern">
+        <span class="sub-art pat-art" aria-hidden="true">
+          <span class="pat-mini pat-mini-char" data-char="dino"></span>
+          <span class="pat-mini" data-art="star"></span>
+          <span class="pat-mini pat-mini-char" data-char="dino"></span>
+          <span class="pat-mini pat-mini-q">?</span>
+        </span>
+        <span class="sub-label">규칙 맞추기</span>
+        <span class="sub-desc">그림의 순서를 살펴보고 다음에 올 그림을 찾아봐!</span>
+      </button>
+      <button type="button" class="sub-card mc-memory" data-go="mg-memory">
+        <span class="sub-art" aria-hidden="true">
+          <span class="pat-mini pat-mini-q">?</span>
+          <span class="pat-mini" data-art="apple"></span>
+          <span class="pat-mini" data-art="star"></span>
+        </span>
+        <span class="sub-label">기억력 카드 뒤집기</span>
+        <span class="sub-desc">카드를 뒤집어서 같은 그림 짝을 맞춰 봐! 6·8·10·12장</span>
+      </button>
+      <button type="button" class="sub-card mc-compare" data-go="mg-compare">
+        <span class="sub-art" aria-hidden="true">
+          <span class="cmp-mini-big" data-char="dino"></span>
+          <span class="cmp-mini-small" data-art="ball"></span>
+        </span>
+        <span class="sub-label">크기·개수 비교</span>
+        <span class="sub-desc">더 큰 것, 더 많은 쪽을 잘 살펴보고 골라 봐!</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================== 따라 쓰기 (한글·숫자·알파벳 공용) ===================== -->
+  <section class="screen trace-screen" id="screen-trace" hidden>
+    <div class="korean-tabs" id="koreanTabs" role="tablist" aria-label="자음·모음 고르기" hidden>
+      <button type="button" class="korean-tab selected" id="koreanTabConsonant" role="tab" data-set="consonant" aria-selected="true">자음 <small>ㄱ~ㅎ · 14자</small></button>
+      <button type="button" class="korean-tab" id="koreanTabVowel" role="tab" data-set="vowel" aria-selected="false">모음 <small>ㅏ~ㅣ · 10자</small></button>
+    </div>
+    <div class="trace-head">
+      <div class="trace-head-text">
+        <span class="badge" id="traceBadge">한글 놀이 · 크게 따라 쓰기</span>
+        <h2 id="traceTitle">ㄱ을 따라 써 봐!</h2>
+        <div class="progress-row">
+          <span class="progress-label" id="traceProgressText">1 / 24</span>
+          <div class="progress-track" id="traceProgressBar" role="progressbar" aria-valuemin="1" aria-valuemax="24" aria-valuenow="1"><i id="traceProgressFill"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 상단 가장 눈에 띄는 곳: 다음 글자(완성 전 잠금) · 그 아래쪽: 한 번 더 -->
+    <div class="trace-top-actions">
+      <button type="button" class="btn primary trace-next-btn locked" id="traceNext" disabled aria-disabled="true">
+        <span id="traceNextLabel">다음 글자</span>
+        <svg class="ic next-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="ic lock-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10.5" rx="3" fill="currentColor"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      </button>
+      <p class="trace-lock-hint" id="traceLockHint">글자 점선을 따라 써 보면 다음으로 가요!</p>
+      <button type="button" class="btn secondary trace-again-btn" id="traceAgain" disabled>한 번 더</button>
+    </div>
+
+    <div class="trace-grid">
+      <div class="trace-stage">
+        <!-- 캔버스 바깥 툴바: 글자·숫자·획순과 겹치지 않게 연습장 위쪽에 따로 둡니다 -->
+        <div class="nb-toolbar" id="traceToolbar" role="group" aria-label="따라 쓰기 도구">
+          <button type="button" class="btn trace-tool trace-listen" id="traceListen" aria-label="듣기">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 8.5c1.5 1.6 1.5 5.4 0 7M18 6c2.8 3 2.8 9 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span>듣기</span>
+          </button>
+          <button type="button" class="btn trace-tool trace-how" id="traceHowBtn" aria-label="어떻게 쓰는지 보기">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.2v13.6l11.5-6.8z" fill="currentColor"/></svg>
+            <span id="traceHowLabel">어떻게 쓸까?</span>
+          </button>
+          <button type="button" class="btn trace-tool trace-clear" id="traceClear" aria-label="다시 쓰기">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 15.6 12.9 6.7a2 2 0 0 1 2.9 0l3 3a2 2 0 0 1 0 2.9l-6.2 6.9H8.2L4.6 17.6a1.4 1.4 0 0 1 0-2Z" fill="currentColor"/><path d="M11.6 19.5H20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+            <span>다시 쓰기</span>
+          </button>
+          <button type="button" class="btn trace-tool trace-pick-toggle" id="tracePickToggle" aria-expanded="false" aria-controls="tracePicker">
+            <span id="tracePickLabel">골라 쓰기 ▾</span>
+          </button>
+        </div>
+        <div class="trace-picker" id="tracePicker" hidden></div>
+        <!-- 스프링 노트 연습장: 위쪽 링 제본 + 크림색 페이지 -->
+        <div class="canvas-wrap notebook" id="canvasWrap">
+          <div class="nb-binding" aria-hidden="true">
+            <svg class="nb-rings" viewBox="0 0 400 26" preserveAspectRatio="xMidYMid meet" focusable="false">
+              <defs>
+                <path id="nbRingPath" d="M 8 24 C -1 16 1 4 9 3 C 17 2 19 11 13 16"/>
+              </defs>
+              <g fill="none" stroke="#8C7B70" stroke-width="4.2" stroke-linecap="round">
+                <use href="#nbRingPath" transform="translate(14 0)"/>
+                <use href="#nbRingPath" transform="translate(50 0)"/>
+                <use href="#nbRingPath" transform="translate(86 0)"/>
+                <use href="#nbRingPath" transform="translate(122 0)"/>
+                <use href="#nbRingPath" transform="translate(158 0)"/>
+                <use href="#nbRingPath" transform="translate(194 0)"/>
+                <use href="#nbRingPath" transform="translate(230 0)"/>
+                <use href="#nbRingPath" transform="translate(266 0)"/>
+                <use href="#nbRingPath" transform="translate(302 0)"/>
+                <use href="#nbRingPath" transform="translate(338 0)"/>
+                <use href="#nbRingPath" transform="translate(372 0)"/>
+              </g>
+            </svg>
+          </div>
+          <div class="canvas-area" id="canvasArea">
+            <svg class="guide-svg" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+              <g id="strokeGuide" class="stroke-guide"></g>
+              <g id="strokeAnim" class="stroke-anim"></g>
+              <text id="guideText" x="200" y="212" text-anchor="middle" dominant-baseline="central">ㄱ</text>
+            </svg>
+            <svg class="shape-anim-svg" id="shapeAnim" viewBox="0 0 400 400" aria-hidden="true" focusable="false"></svg>
+            <canvas id="traceCanvas" aria-label="손가락으로 따라 쓰는 연습장"></canvas>
+          </div>
+        </div>
+      </div>
+      <aside class="trace-side">
+        <div class="trace-info" id="traceInfo"></div>
+        <div class="trace-controls" role="group" aria-label="따라 쓰기 조절">
+          <button type="button" class="btn nav-btn" id="tracePrev">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="tracePrevLabel">이전 글자</span>
+          </button>
+          <button type="button" class="btn replay-btn" id="traceReplay">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 1 2.2 5.3M4 5v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>다시 보기</span>
+          </button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================== 그림 보고 자음·모음 고르기 ===================== -->
+  <section class="screen" id="screen-quiz" hidden>
+    <div class="quiz-wrap">
+      <div class="screen-head">
+        <span class="badge badge-pink" id="quizBadge">한글 놀이 · 그림 보고 자음 찾기</span>
+        <span class="progress-label" id="quizProgressText">문제 1 / 4</span>
+      </div>
+      <div class="quiz-card">
+        <div class="quiz-visual">
+          <div class="quiz-kind" id="quizKind">첫소리 자음</div>
+          <div class="quiz-art" id="quizArt"></div>
+          <div class="quiz-word" id="quizWord"></div>
+        </div>
+        <div class="quiz-main">
+          <div class="quiz-prompt-row">
+            <h2 id="quizPrompt">고양이의 첫소리 자음을 찾아봐!</h2>
+            <button type="button" class="btn speak-btn" id="quizListen">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 8.5c1.5 1.6 1.5 5.4 0 7M18 6c2.8 3 2.8 9 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+              <span>듣기</span>
+            </button>
+          </div>
+          <p class="quiz-tip" id="quizTip">첫소리는 낱말의 맨 앞에서 나는 소리야.</p>
+          <div class="quiz-options" id="quizOptions" role="group" aria-label="보기 고르기"></div>
+          <div class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite">
+            <span id="quizFeedbackText"></span>
+            <span class="quiz-feedback-btns">
+              <button type="button" class="btn speak-btn small" id="quizAnswerListen" hidden>낱말 듣기</button>
+              <button type="button" class="btn primary small" id="quizNextBtn" hidden>다음 문제 →</button>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 자동차 놀이 (세로형 2차선) ===================== -->
+  <section class="screen" id="screen-car" hidden>
+    <div class="car-wrap">
+      <div class="car-head">
+        <span class="badge badge-yellow">숫자 놀이 · 자동차 놀이</span>
+        <div class="car-target-row">
+          <div class="car-target-num" id="carTargetNum" aria-label="목표 숫자">1</div>
+          <span class="car-target-art" id="carTargetArt" aria-hidden="true"></span>
+          <div class="car-target-text">
+            <h2 id="carGoalText">별 1개를 찾아보자!</h2>
+            <p class="car-progress" id="carProgressText">문제 1 / 3</p>
+          </div>
+        </div>
+      </div>
+      <div class="number-picker car-picker" id="carPicker" role="group" aria-label="목표 숫자 고르기"></div>
+      <div class="road" id="carRoad" aria-label="자동차 도로">
+        <div class="road-flow" aria-hidden="true"></div>
+        <div class="road-center" aria-hidden="true"></div>
+        <button type="button" class="lane lane-left" id="carLane0" data-lane="0" aria-label="왼쪽 차선">
+          <span class="lane-items" id="carLaneItems0"></span>
+          <span class="lane-name">왼쪽 차선</span>
+        </button>
+        <button type="button" class="lane lane-right" id="carLane1" data-lane="1" aria-label="오른쪽 차선">
+          <span class="lane-items" id="carLaneItems1"></span>
+          <span class="lane-name">오른쪽 차선</span>
+        </button>
+        <div class="car-sprite" id="carSprite" aria-hidden="true"></div>
+        <!-- 놀이 시작 전: 목표를 먼저 보여 주고 '놀이 시작' 탭을 기다립니다 -->
+        <div class="car-start" id="carStart">
+          <div class="car-start-card">
+            <p class="car-start-kicker">오늘의 목표</p>
+            <p class="car-start-goal" id="carStartGoal">별 1개를 찾아보자!</p>
+            <p class="car-start-sub">왼쪽·오른쪽 차선 중 목표 개수와 똑같은 곳을 찾아 출발!</p>
+            <button type="button" class="btn primary car-start-btn" id="carStartBtn">놀이 시작</button>
+          </div>
+        </div>
+      </div>
+      <p class="car-hint" id="carHint" role="status" aria-live="polite">놀이 시작을 누르면 목표를 알려 줄게!</p>
+      <button type="button" class="btn primary car-next-btn" id="carNextBtn" hidden>다음 문제 →</button>
+      <div class="car-controls">
+        <button type="button" class="drive-btn" id="carLeft" aria-label="왼쪽 차선으로 이동">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>왼쪽</span>
+        </button>
+        <button type="button" class="drive-btn" id="carRight" aria-label="오른쪽 차선으로 이동">
+          <span>오른쪽</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 그림 단어 먼저 보기 ===================== -->
+  <section class="screen" id="screen-learn" hidden>
+    <div class="learn-wrap">
+      <div class="screen-head">
+        <span class="badge badge-mint">그림 단어 놀이 · 그림 단어 먼저 보기</span>
+        <span class="progress-label" id="learnProgress">1 / 40</span>
+      </div>
+      <div class="learn-cats" id="learnCats" role="tablist" aria-label="낱말 종류 고르기">
+        <button type="button" class="learn-cat selected" data-cat="all" role="tab" aria-selected="true" aria-pressed="true">전체 <small>40</small></button>
+        <button type="button" class="learn-cat" data-cat="animal" role="tab" aria-selected="false" aria-pressed="false">동물 <small>10</small></button>
+        <button type="button" class="learn-cat" data-cat="fruit" role="tab" aria-selected="false" aria-pressed="false">과일 <small>10</small></button>
+        <button type="button" class="learn-cat" data-cat="veg" role="tab" aria-selected="false" aria-pressed="false">야채 <small>10</small></button>
+        <button type="button" class="learn-cat" data-cat="thing" role="tab" aria-selected="false" aria-pressed="false">사물 <small>10</small></button>
+      </div>
+      <div class="learn-card" id="learnCard">
+        <div class="learn-art" id="learnArt"></div>
+        <div class="learn-word" id="learnWord">사과</div>
+        <button type="button" class="btn speak-btn" id="learnListen">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 8.5c1.5 1.6 1.5 5.4 0 7M18 6c2.8 3 2.8 9 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <span>듣기</span>
+        </button>
+      </div>
+      <div class="learn-nav">
+        <button type="button" class="btn nav-btn" id="learnPrev">이전 단어</button>
+        <button type="button" class="btn primary nav-btn" id="learnNext">다음 단어</button>
+      </div>
+      <div class="learn-shortcuts">
+        <button type="button" class="btn secondary" id="learnGoMatch">그림 잇기 해보기</button>
+        <button type="button" class="btn secondary" id="learnGoSoccer">축구 놀이 해보기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 그림 잇기 놀이 (그림 카드와 단어 카드를 선으로 이어요) ===================== -->
+  <section class="screen" id="screen-match" hidden>
+    <div class="link-wrap">
+      <div class="link-head">
+        <div>
+          <span class="badge badge-mint">그림 단어 놀이 · 그림 잇기 놀이</span>
+          <h2>그림과 단어를 선으로 이어 보자!</h2>
+        </div>
+        <span class="link-progress" id="linkProgress">0 / 4</span>
+      </div>
+      <p class="link-hint" id="linkHint" role="status" aria-live="polite">그림에서 맞는 단어까지 선을 이어 보자! 그림을 누르고 단어를 눌러도 돼!</p>
+      <div class="link-board" id="linkBoard">
+        <svg class="link-lines" id="linkLines" aria-hidden="true" focusable="false"></svg>
+        <div class="link-col link-pics" id="linkPics" role="group" aria-label="그림"></div>
+        <div class="link-col link-words" id="linkWords" role="group" aria-label="단어"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 그림 단어 축구 ===================== -->
+  <section class="screen" id="screen-soccer" hidden>
+    <div class="soccer-wrap">
+      <div class="soccer-head">
+        <div class="soccer-head-text">
+          <span class="badge badge-mint">그림 단어 놀이 · 축구</span>
+          <h2 id="soccerPrompt">수박을 찾아 골을 넣어 보자!</h2>
+        </div>
+        <div class="soccer-stats">
+          <span class="stat">맞힌 골 <b id="soccerScore">0</b></span>
+          <span class="stat">남은 문제 <b id="soccerLeft">5</b></span>
+        </div>
+      </div>
+      <div class="soccer-target" id="soccerTarget" aria-label="목표 낱말"></div>
+      <div class="field" id="soccerField">
+        <div class="goal" id="soccerGoal" aria-hidden="true"></div>
+        <div class="soccer-banner" id="soccerBanner" role="status" aria-live="polite"></div>
+        <div class="soccer-result" id="soccerResult" hidden>
+          <span class="result-art" id="soccerResultArt"></span>
+          <div class="result-text">
+            <strong class="result-word" id="soccerResultWord"></strong>
+            <p class="result-praise" id="soccerResultPraise"></p>
+          </div>
+          <div class="result-btns">
+            <button type="button" class="btn speak-btn small" id="soccerResultListen">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 8.5c1.5 1.6 1.5 5.4 0 7M18 6c2.8 3 2.8 9 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+              <span>듣기</span>
+            </button>
+            <button type="button" class="btn primary small" id="soccerNextBtn">다음 문제 →</button>
+          </div>
+        </div>
+        <div class="balls" id="soccerBalls"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 미니게임 1: 규칙(패턴) 맞추기 ===================== -->
+  <section class="screen mg-screen" id="screen-pattern" hidden>
+    <div class="mg-wrap">
+      <div class="mg-head">
+        <div class="mg-head-text">
+          <span class="badge badge-lav">미니게임 · 규칙 맞추기</span>
+          <h2 id="patternPrompt">다음에 올 그림은 무엇일까?</h2>
+        </div>
+        <div class="mg-head-side">
+          <button type="button" class="btn speak-btn small mg-listen" id="patternListen">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 8.5c1.5 1.6 1.5 5.4 0 7M18 6c2.8 3 2.8 9 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span>듣기</span>
+          </button>
+          <span class="mg-progress" id="patternProgress">1 / 4</span>
+        </div>
+      </div>
+      <div class="pattern-board">
+        <div class="pattern-seq" id="patternSeq" role="group" aria-label="그림 순서"></div>
+      </div>
+      <div class="pattern-choices" id="patternChoices" role="group" aria-label="보기 고르기"></div>
+      <p class="mg-hint" id="patternHint" role="status" aria-live="polite">그림이 어떤 순서로 반복되는지 살펴봐!</p>
+    </div>
+  </section>
+
+  <!-- ===================== 미니게임 2: 기억력 카드 뒤집기 ===================== -->
+  <section class="screen mg-screen" id="screen-memory" hidden>
+    <div class="mg-wrap">
+      <div class="mg-head">
+        <div class="mg-head-text">
+          <span class="badge badge-pink">미니게임 · 기억력 카드</span>
+          <h2 id="memoryPrompt">카드를 뒤집어 같은 짝을 찾아봐!</h2>
+        </div>
+        <div class="mg-head-side">
+          <button type="button" class="btn speak-btn small mg-listen" id="memoryListen">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 8.5c1.5 1.6 1.5 5.4 0 7M18 6c2.8 3 2.8 9 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span>듣기</span>
+          </button>
+          <span class="mg-progress" id="memoryProgress">맞춘 짝 0 / 3</span>
+        </div>
+      </div>
+      <div class="mem-count-row" id="memoryCounts" role="group" aria-label="카드 수 고르기">
+        <span class="mem-count-label">카드 수</span>
+        <button type="button" class="mem-count-chip selected" data-count="6" aria-pressed="true" aria-label="6장, 3쌍">6장<small>3쌍</small></button>
+        <button type="button" class="mem-count-chip" data-count="8" aria-pressed="false" aria-label="8장, 4쌍">8장<small>4쌍</small></button>
+        <button type="button" class="mem-count-chip" data-count="10" aria-pressed="false" aria-label="10장, 5쌍">10장<small>5쌍</small></button>
+        <button type="button" class="mem-count-chip" data-count="12" aria-pressed="false" aria-label="12장, 6쌍">12장<small>6쌍</small></button>
+      </div>
+      <div class="memory-grid mem-6" id="memoryGrid" role="group" aria-label="기억력 카드판"></div>
+      <p class="mg-hint" id="memoryHint" role="status" aria-live="polite">카드를 눌러 뒤집어 보자!</p>
+    </div>
+  </section>
+
+  <!-- ===================== 미니게임 3: 넘버블록스 합치기 ===================== -->
+  <section class="screen mg-screen" id="screen-add" hidden>
+    <div class="mg-wrap">
+      <div class="mg-head">
+        <div class="mg-head-text">
+          <span class="badge badge-yellow">숫자 놀이 · 넘버블록스 합치기</span>
+          <h2 id="addPrompt">블록을 세어 더한 숫자를 골라 봐!</h2>
+        </div>
+        <div class="mg-head-side">
+          <button type="button" class="btn speak-btn small mg-listen" id="addListen">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 8.5c1.5 1.6 1.5 5.4 0 7M18 6c2.8 3 2.8 9 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span>듣기</span>
+          </button>
+          <span class="mg-progress" id="addProgress">1 / 5</span>
+        </div>
+      </div>
+      <div class="add-stage" id="addStage" aria-label="넘버블록스 덧셈"></div>
+      <div class="add-choices" id="addChoices" role="group" aria-label="답 고르기"></div>
+      <p class="mg-hint" id="addHint" role="status" aria-live="polite">블록을 하나씩 세어 보자!</p>
+    </div>
+  </section>
+
+  <!-- ===================== 미니게임 4: 숫자 점 잇기 & 색칠하기 ===================== -->
+  <section class="screen mg-screen" id="screen-dot" hidden>
+    <div class="mg-wrap mg-dot-wrap">
+      <div class="mg-head">
+        <div class="mg-head-text">
+          <span class="badge badge-mint">숫자 놀이 · 점 잇기와 색칠</span>
+          <h2 id="dotPrompt">1부터 8까지 차례로 점을 이어 봐!</h2>
+        </div>
+        <div class="mg-head-side">
+          <button type="button" class="btn speak-btn small mg-listen" id="dotListen">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 8.5c1.5 1.6 1.5 5.4 0 7M18 6c2.8 3 2.8 9 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span>듣기</span>
+          </button>
+          <span class="mg-progress" id="dotProgress">1 / 8</span>
+        </div>
+      </div>
+      <div class="dot-levels" id="dotLevels" role="group" aria-label="점 개수 고르기">
+        <span class="dot-levels-label">점 개수</span>
+        <button type="button" class="dot-level-chip" data-level="5">1~5</button>
+        <button type="button" class="dot-level-chip selected" data-level="8">1~8</button>
+        <button type="button" class="dot-level-chip" data-level="10">1~10</button>
+        <button type="button" class="dot-level-chip" data-level="12">1~12</button>
+        <button type="button" class="dot-level-chip" data-level="15">1~15</button>
+        <button type="button" class="dot-level-chip" data-level="20">1~20</button>
+        <button type="button" class="dot-level-chip dot-other-btn" id="dotOther" aria-label="같은 단계의 다른 그림 보기">다른 그림 ⟳</button>
+      </div>
+      <div class="dot-stage" id="dotStage">
+        <svg class="dot-svg dot-svg-back" id="dotSvgBack" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+          <path id="dotOutlineGhost" class="dot-ghost" d=""/>
+        </svg>
+        <canvas id="dotPaint" class="dot-paint" aria-label="색칠하는 캔버스"></canvas>
+        <svg class="dot-svg dot-svg-front" id="dotSvgFront" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+          <path id="dotPreview" class="dot-preview" d=""/>
+          <path id="dotDrag" class="dot-drag" d=""/>
+          <g id="dotDetail" class="dot-detail"></g>
+          <path id="dotOutline" class="dot-outline" d=""/>
+        </svg>
+        <div class="dot-points" id="dotPoints" role="group" aria-label="번호 점"></div>
+        <div class="dot-done-badge" id="dotDoneBadge" hidden>그림 완성!</div>
+      </div>
+      <div class="dot-tools" id="dotTools" hidden>
+        <div class="dot-cover" id="dotCover" role="progressbar" aria-label="색칠 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span class="dot-cover-label">색칠한 정도</span>
+          <div class="dot-cover-track"><i id="dotCoverFill"></i></div>
+          <b class="dot-cover-pct" id="dotCoverPct">0%</b>
+        </div>
+        <div class="dot-palette" id="dotPalette" role="group" aria-label="색깔 고르기"></div>
+        <div class="dot-actions">
+          <button type="button" class="btn small dot-tool-btn dot-eraser-btn" id="dotEraser">지우개</button>
+          <button type="button" class="btn small dot-tool-btn dot-reset-btn" id="dotReset">다시 칠하기</button>
+          <button type="button" class="btn primary small dot-finish-btn" id="dotFinish">다 칠했어!</button>
+        </div>
+      </div>
+      <p class="mg-hint" id="dotHint" role="status" aria-live="polite">1번 점부터 차례대로 눌러 이어 보자!</p>
+    </div>
+  </section>
+
+  <!-- ===================== 미니게임 5: 크기·개수 비교 놀이 ===================== -->
+  <section class="screen mg-screen" id="screen-compare" hidden>
+    <div class="mg-wrap">
+      <div class="mg-head">
+        <div class="mg-head-text">
+          <span class="badge badge-sky">미니게임 · 크기·개수 비교</span>
+          <h2 id="comparePrompt">알맞은 쪽을 골라 봐!</h2>
+        </div>
+        <div class="mg-head-side">
+          <button type="button" class="btn speak-btn small mg-listen" id="compareListen">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 8.5c1.5 1.6 1.5 5.4 0 7M18 6c2.8 3 2.8 9 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span>듣기</span>
+          </button>
+          <span class="mg-progress" id="compareProgress">1 / 5</span>
+        </div>
+      </div>
+      <div class="compare-cards" id="compareCards">
+        <button type="button" class="compare-card" id="compareLeft" data-side="left" aria-label="왼쪽 그림 고르기">
+          <span class="compare-visual" id="compareVisLeft"></span>
+          <span class="compare-tag">왼쪽</span>
+        </button>
+        <div class="compare-vs" aria-hidden="true">VS</div>
+        <button type="button" class="compare-card" id="compareRight" data-side="right" aria-label="오른쪽 그림 고르기">
+          <span class="compare-visual" id="compareVisRight"></span>
+          <span class="compare-tag">오른쪽</span>
+        </button>
+      </div>
+      <p class="mg-hint" id="compareHint" role="status" aria-live="polite">두 그림을 잘 살펴보고 알맞은 쪽을 골라 봐!</p>
+    </div>
+  </section>
+  <!-- ===================== 알파벳 1: 대문자–소문자 짝꿍 찾기 ===================== -->
+  <section class="screen mg-screen abc-screen" id="screen-abc-case" hidden>
+    <div class="mg-wrap abc-wrap">
+      <div class="mg-head">
+        <div class="mg-head-text">
+          <span class="badge badge-sky">알파벳 놀이 · 대문자–소문자 짝꿍</span>
+          <h2 id="abcCasePrompt">대문자와 짝꿍인 소문자를 찾아봐!</h2>
+        </div>
+        <div class="mg-head-side">
+          <button type="button" class="btn speak-btn small mg-listen" id="abcCaseListen" aria-label="듣기">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 8.5c1.5 1.6 1.5 5.4 0 7M18 6c2.8 3 2.8 9 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span>듣기</span>
+          </button>
+          <span class="mg-progress" id="abcCaseProgress">1 / 5</span>
+        </div>
+      </div>
+      <div class="abc-case-stage">
+        <div class="abc-case-target" id="abcCaseTarget" aria-live="polite"></div>
+      </div>
+      <div class="abc-options abc-case-options" id="abcCaseOptions" role="group" aria-label="소문자 보기"></div>
+      <p class="mg-hint" id="abcCaseHint" role="status" aria-live="polite">대문자와 모양이 닮은 소문자를 골라 봐!</p>
+    </div>
+  </section>
+
+  <!-- ===================== 알파벳 2: 첫 글자(파닉스) 찾기 ===================== -->
+  <section class="screen mg-screen abc-screen" id="screen-abc-phonics" hidden>
+    <div class="mg-wrap abc-wrap">
+      <div class="mg-head">
+        <div class="mg-head-text">
+          <span class="badge badge-sky">알파벳 놀이 · 첫 글자(파닉스) 찾기</span>
+          <h2 id="abcPhonicsPrompt">그림과 낱말을 듣고, 첫 글자를 찾아봐!</h2>
+        </div>
+        <div class="mg-head-side">
+          <button type="button" class="btn speak-btn small mg-listen" id="abcPhonicsListen" aria-label="듣기">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 8.5c1.5 1.6 1.5 5.4 0 7M18 6c2.8 3 2.8 9 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span>듣기</span>
+          </button>
+          <span class="mg-progress" id="abcPhonicsProgress">1 / 5</span>
+        </div>
+      </div>
+      <div class="abc-phonics-stage">
+        <div class="abc-phonics-pic" id="abcPhonicsPic"></div>
+        <div class="abc-phonics-word">
+          <div class="abc-phonics-en" id="abcPhonicsEn">Apple</div>
+          <div class="abc-phonics-ko" id="abcPhonicsKo">애플</div>
+        </div>
+        <div class="abc-phonics-solved" id="abcPhonicsSolved" hidden></div>
+      </div>
+      <div class="abc-options abc-phonics-options" id="abcPhonicsOptions" role="group" aria-label="알파벳 보기"></div>
+      <p class="mg-hint" id="abcPhonicsHint" role="status" aria-live="polite">소리를 잘 듣고, 첫 글자를 골라 봐!</p>
+    </div>
+  </section>
+
+  <!-- ===================== 알파벳 3: 소리 듣고 알파벳 터뜨리기 ===================== -->
+  <section class="screen mg-screen abc-screen" id="screen-abc-pop" hidden>
+    <div class="mg-wrap abc-wrap">
+      <div class="mg-head">
+        <div class="mg-head-text">
+          <span class="badge badge-sky">알파벳 놀이 · 소리 듣고 터뜨리기</span>
+          <h2 id="abcPopPrompt">알파벳 소리를 듣고, 맞는 풍선을 톡 터뜨려 봐!</h2>
+        </div>
+        <div class="mg-head-side">
+          <button type="button" class="btn speak-btn small mg-listen" id="abcPopListen" aria-label="듣기">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 8.5c1.5 1.6 1.5 5.4 0 7M18 6c2.8 3 2.8 9 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span>듣기</span>
+          </button>
+          <span class="mg-progress" id="abcPopProgress">1 / 5</span>
+        </div>
+      </div>
+      <div class="abc-pop-stage" id="abcPopStage" aria-label="알파벳 풍선"></div>
+      <p class="mg-hint" id="abcPopHint" role="status" aria-live="polite">소리를 잘 듣고, 같은 알파벳 풍선을 톡 눌러 터뜨려 봐!</p>
+    </div>
+  </section>
+
+  <!-- ===================== 알파벳 4: 알파벳 순서 기차 ===================== -->
+  <section class="screen mg-screen abc-screen" id="screen-abc-train" hidden>
+    <div class="mg-wrap abc-wrap">
+      <div class="mg-head">
+        <div class="mg-head-text">
+          <span class="badge badge-sky">알파벳 놀이 · 알파벳 순서 기차</span>
+          <h2 id="abcTrainPrompt">빈칸에 들어갈 알파벳을 골라 기차를 완성해 봐!</h2>
+        </div>
+        <div class="mg-head-side">
+          <button type="button" class="btn speak-btn small mg-listen" id="abcTrainListen" aria-label="듣기">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 8.5c1.5 1.6 1.5 5.4 0 7M18 6c2.8 3 2.8 9 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span>듣기</span>
+          </button>
+          <span class="mg-progress" id="abcTrainProgress">1 / 5</span>
+        </div>
+      </div>
+      <div class="abc-train-stage" id="abcTrainStage"></div>
+      <div class="abc-options abc-train-options" id="abcTrainOptions" role="group" aria-label="알파벳 보기"></div>
+      <p class="mg-hint" id="abcTrainHint" role="status" aria-live="polite">기차 칸의 알파벳 순서를 따라가며 빈칸에 올 글자를 골라 봐!</p>
+    </div>
+  </section>
+
+
+  <!-- ===================== 색칠공부 (독립 메뉴) ===================== -->
+  <section class="screen coloring-screen" id="screen-coloring" hidden>
+    <div class="col-wrap">
+      <div class="mg-head">
+        <div class="mg-head-text">
+          <span class="badge badge-pink">미술 놀이 · 색칠공부</span>
+          <h2 id="coloringTitle">공룡을 색칠해 봐!</h2>
+        </div>
+        <div class="mg-head-side">
+          <button type="button" class="btn speak-btn small mg-listen" id="coloringListen" aria-label="듣기">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 8.5c1.5 1.6 1.5 5.4 0 7M18 6c2.8 3 2.8 9 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span>듣기</span>
+          </button>
+          <span class="mg-progress" id="coloringProgress">1 / 30</span>
+        </div>
+      </div>
+      <div class="col-bar">
+        <button type="button" class="btn small col-nav-btn" id="coloringPrev" aria-label="이전 도안">◀ 이전</button>
+        <button type="button" class="btn small col-pick-toggle" id="coloringPickToggle" aria-expanded="false" aria-controls="coloringPicker">도안 고르기 ▾</button>
+        <button type="button" class="btn small col-nav-btn" id="coloringNext" aria-label="다음 도안">다음 ▶</button>
+      </div>
+      <div class="col-picker" id="coloringPicker" hidden></div>
+      <div class="col-body">
+        <div class="col-stage-wrap">
+          <div class="col-stage" id="coloringStage">
+            <svg class="col-svg col-svg-back" id="coloringBackSvg" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+              <path id="coloringOutlineStroke" class="col-outline-stroke" d=""/>
+              <path id="coloringOutlineFill" class="col-outline-fill" d=""/>
+            </svg>
+            <canvas id="coloringPaint" class="col-paint" aria-label="색칠하는 캔버스"></canvas>
+            <svg class="col-svg col-svg-front" id="coloringFrontSvg" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+              <g id="coloringDetail"></g>
+            </svg>
+          </div>
+        </div>
+        <div class="col-side">
+          <div class="col-palette" id="coloringPalette" role="group" aria-label="색깔 고르기"></div>
+          <div class="col-brush-row">
+            <span class="col-tools-label">붓 굵기</span>
+            <div class="col-brushes" id="coloringBrushes" role="group" aria-label="붓 굵기 고르기">
+              <button type="button" class="col-brush" data-brush="0" aria-label="붓 굵기 1 아주 얇게"><i style="width:8px;height:8px"></i></button>
+              <button type="button" class="col-brush" data-brush="1" aria-label="붓 굵기 2 얇게"><i style="width:14px;height:14px"></i></button>
+              <button type="button" class="col-brush selected" data-brush="2" aria-label="붓 굵기 3 보통"><i style="width:20px;height:20px"></i></button>
+              <button type="button" class="col-brush" data-brush="3" aria-label="붓 굵기 4 굵게"><i style="width:27px;height:27px"></i></button>
+              <button type="button" class="col-brush" data-brush="4" aria-label="붓 굵기 5 아주 굵게"><i style="width:34px;height:34px"></i></button>
+            </div>
+          </div>
+          <div class="col-actions">
+            <button type="button" class="btn small col-eraser-btn" id="coloringEraser">지우개</button>
+            <button type="button" class="btn small secondary" id="coloringReset">다시 칠하기</button>
+            <button type="button" class="btn small primary col-finish-btn" id="coloringFinish">다 칠했어!</button>
+          </div>
+        </div>
+      </div>
+      <p class="mg-hint" id="coloringHint" role="status" aria-live="polite">색깔을 고르고, 그림을 쓱쓱 칠해 보자!</p>
+    </div>
+  </section>
+
+  <!-- ===================== 색깔 섞기 놀이 (독립 메뉴) ===================== -->
+  <section class="screen colormix-screen" id="screen-color-mix" hidden>
+    <div class="cmx-wrap">
+      <div class="mg-head">
+        <div class="mg-head-text">
+          <span class="badge badge-sky">미술 놀이 · 색깔 섞기</span>
+          <h2 id="colorMixTitle">기본 물감 두 가지를 골라 섞어 봐!</h2>
+        </div>
+        <div class="mg-head-side">
+          <button type="button" class="btn speak-btn small mg-listen" id="colorMixListen" aria-label="듣기">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 8.5c1.5 1.6 1.5 5.4 0 7M18 6c2.8 3 2.8 9 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span>듣기</span>
+          </button>
+          <span class="mg-progress" id="colorMixProgress">섞은 색 0 / 15</span>
+        </div>
+      </div>
+      <div class="cmx-body">
+        <div class="cmx-left">
+          <div class="cmx-bases" id="colorMixBases" role="group" aria-label="기본 물감 고르기"></div>
+          <div class="cmx-stage" id="colorMixStage">
+            <div class="cmx-cup" id="cmxCupA"><span>?</span></div>
+            <span class="cmx-op">+</span>
+            <div class="cmx-cup" id="cmxCupB"><span>?</span></div>
+            <span class="cmx-op">=</span>
+            <div class="cmx-result" id="cmxResult"><span id="cmxResultName">?</span></div>
+          </div>
+          <p class="cmx-result-text" id="cmxResultText">기본 물감 두 가지를 차례로 골라 봐!</p>
+          <div class="cmx-actions">
+            <button type="button" class="btn small secondary" id="cmxAgain">다시 섞기</button>
+            <button type="button" class="btn small primary" id="cmxNext">다음 조합 도전</button>
+          </div>
+        </div>
+        <div class="cmx-right">
+          <div class="cmx-canvas-head">
+            <span id="cmxCanvasTitle">만든 색으로 칠해 보자!</span>
+            <button type="button" class="btn small secondary" id="cmxCanvasNext">다른 도안</button>
+          </div>
+          <div class="cmx-canvas-stage" id="cmxCanvasStage">
+            <svg class="cmx-svg cmx-svg-back" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+              <path id="cmxOutlineStroke" class="col-outline-stroke" d=""/>
+              <path id="cmxOutlineFill" class="col-outline-fill" d=""/>
+            </svg>
+            <canvas id="colorMixPaint" class="cmx-paint" aria-label="만든 색으로 색칠하는 캔버스"></canvas>
+            <svg class="cmx-svg cmx-svg-front" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+              <g id="cmxDetail"></g>
+            </svg>
+          </div>
+          <div class="cmx-canvas-tools">
+            <button type="button" class="btn small secondary" id="cmxErase">지우개</button>
+            <button type="button" class="btn small secondary" id="cmxClear">지우기</button>
+          </div>
+        </div>
+      </div>
+      <p class="mg-hint" id="colorMixHint" role="status" aria-live="polite">빨강을 고르면 무슨 색을 섞을까?</p>
+    </div>
+  </section>
+  <!-- ===================== 자동차 마을 메뉴 ===================== -->
+  <section class="screen submenu ct-submenu" id="screen-cartown" data-route="car-town" hidden>
+    <div class="sub-head">
+      <span class="sub-char ct-menu-hero" id="ctMenuHero" aria-hidden="true"></span>
+      <div class="sub-bubble">
+        <span class="badge badge-yellow">자동차 마을</span>
+        <h2>어떤 자동차 친구와 놀아 볼까?</h2>
+        <p class="sub-desc">배달도 하고, 안전 운전도 하고, 동네도 깨끗하게!<br>마음에 드는 자동차를 한 번 눌러 골라 보자.</p>
+      </div>
+    </div>
+    <div class="ct-menu-grid">
+      <button type="button" class="ct-menu-card ct-mc-delivery" data-go="town-delivery">
+        <span class="ct-menu-art" data-ct-art="menuDelivery" aria-hidden="true"></span>
+        <span class="ct-menu-label">숫자 배달 자동차</span>
+        <span class="ct-menu-sub">물건을 하나씩 싣고 1~20까지 세어 보자!</span>
+        <span class="ct-menu-go">배달 출발! →</span>
+      </button>
+      <button type="button" class="ct-menu-card ct-mc-traffic" data-go="town-traffic">
+        <span class="ct-menu-art" data-ct-art="menuTraffic" aria-hidden="true"></span>
+        <span class="ct-menu-label">꼬마 교통안전 운전사</span>
+        <span class="ct-menu-sub">빨간불·초록불·횡단보도에서 안전하게!</span>
+        <span class="ct-menu-go">안전 운전 출발! →</span>
+      </button>
+      <button type="button" class="ct-menu-card ct-mc-cleaner" data-go="town-cleaner">
+        <span class="ct-menu-art" data-ct-art="menuCleaner" aria-hidden="true"></span>
+        <span class="ct-menu-label">꼬마 환경미화원</span>
+        <span class="ct-menu-sub">종이·플라스틱·캔을 알맞게 분리해 보자!</span>
+        <span class="ct-menu-go">청소차 출동! →</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================== 자동차 마을 1 · 숫자 배달 자동차 ===================== -->
+  <section class="screen ct-game-screen" id="screen-town-delivery" hidden>
+    <div class="ct-head">
+      <div class="ct-head-text">
+        <span class="badge badge-yellow">자동차 마을 · 숫자 배달 자동차</span>
+        <h2 id="townDeliveryTitle">숫자 배달 자동차</h2>
+      </div>
+      <div class="ct-head-side">
+        <span class="ct-progress" id="townDeliveryProgress">배달 0 / 3</span>
+        <button type="button" class="btn small ct-bgm-btn" data-bgm-toggle aria-pressed="true"><span class="ct-bgm-label">배경음 켜짐</span></button>
+      </div>
+    </div>
+    <div class="ct-start-view" id="townDeliveryStartView">
+      <div class="ct-start-art ct-start-art-delivery" id="townDeliveryStartArt"></div>
+      <div class="ct-start-card">
+        <p class="ct-start-kicker">배달할 숫자를 골라 봐!</p>
+        <h3>숫자 배달 자동차</h3>
+        <p class="ct-start-sub">물건을 하나씩 실으며 숫자를 세어 보자!</p>
+        <div class="ct-range-row" id="townDeliveryRanges" role="group" aria-label="숫자 범위 고르기"></div>
+        <button type="button" class="ct-big-start" id="townDeliveryStartBtn"><span aria-hidden="true">🚚</span> 배달 출발!</button>
+      </div>
+    </div>
+    <div class="ct-game-view" id="townDeliveryGameView" hidden>
+      <div class="ct-delivery-grid">
+        <div class="ct-stage ct-delivery-stage" id="townDeliveryStage">
+          <div class="ct-backdrop" id="townDeliveryBackdrop" aria-hidden="true"></div>
+          <div class="ct-car ct-delivery-car" id="townDeliveryCar" data-mood="smile">
+            <div class="ct-car-art" id="townDeliveryCarArt" aria-hidden="true"></div>
+            <div class="ct-cargo" id="townDeliveryCargo" aria-label="적재함"></div>
+          </div>
+          <div class="ct-fly-layer" id="townDeliveryFly" aria-hidden="true"></div>
+          <div class="ct-burst-layer" id="townDeliveryBurst" aria-hidden="true"></div>
+          <div class="ct-arrive-bubble" id="townDeliveryBubble" hidden></div>
+        </div>
+        <div class="ct-panel">
+          <div class="ct-goal-card">
+            <span class="ct-goal-art" id="townDeliveryGoalArt" aria-hidden="true"></span>
+            <div class="ct-goal-text">
+              <p class="ct-kicker">오늘의 배달</p>
+              <h3 id="townDeliveryPrompt">사과 3개를 실어 보자!</h3>
+              <p class="ct-sub" id="townDeliveryHint">물건 버튼을 눌러 하나씩 실어 보자!</p>
+            </div>
+          </div>
+          <div class="ct-count-card">
+            <span class="ct-count-label">적재함에 실은 개수</span>
+            <div class="ct-count-row"><b id="townDeliveryCount">0</b><span id="townDeliveryTarget"> / 3</span></div>
+            <div class="ct-count-dots" id="townDeliveryDots" aria-hidden="true"></div>
+          </div>
+          <button type="button" class="ct-load-btn" id="townDeliveryLoadBtn">
+            <span class="ct-load-art" id="townDeliveryLoadArt" aria-hidden="true"></span>
+            <span class="ct-load-label" id="townDeliveryLoadLabel">사과 싣기</span>
+            <span class="ct-load-plus">＋1</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 자동차 마을 2 · 꼬마 교통안전 운전사 ===================== -->
+  <section class="screen ct-game-screen" id="screen-town-traffic" hidden>
+    <div class="ct-head">
+      <div class="ct-head-text">
+        <span class="badge badge-mint">자동차 마을 · 꼬마 교통안전 운전사</span>
+        <h2 id="townTrafficTitle">꼬마 교통안전 운전사</h2>
+      </div>
+      <div class="ct-head-side">
+        <span class="ct-progress" id="townTrafficProgress">상황 0 / 6</span>
+        <button type="button" class="btn small ct-bgm-btn" data-bgm-toggle aria-pressed="true"><span class="ct-bgm-label">배경음 켜짐</span></button>
+      </div>
+    </div>
+    <div class="ct-start-view" id="townTrafficStartView">
+      <div class="ct-start-art ct-start-art-traffic" id="townTrafficStartArt"></div>
+      <div class="ct-start-card">
+        <p class="ct-start-kicker">교통경찰 강아지와 함께!</p>
+        <h3>꼬마 교통안전 운전사</h3>
+        <p class="ct-start-sub">신호등과 횡단보도를 잘 보고 안전하게 운전해 보자!</p>
+        <button type="button" class="ct-big-start" id="townTrafficStartBtn"><span aria-hidden="true">🚦</span> 안전 운전 출발!</button>
+      </div>
+    </div>
+    <div class="ct-game-view" id="townTrafficGameView" hidden>
+      <div class="ct-traffic-wrap">
+        <div class="ct-stage ct-traffic-stage" id="townTrafficStage" data-sc="red">
+          <div class="ct-backdrop" id="townTrafficBackdrop" aria-hidden="true"></div>
+          <div class="ct-zebra" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="ct-stopline" aria-hidden="true"></div>
+          <div class="ct-school-sign" aria-hidden="true"><span>어린이 보호구역</span><b>30</b></div>
+          <div class="ct-signal" id="townTrafficSignal" aria-hidden="true">
+            <span class="ct-lamp ct-lamp-red"></span>
+            <span class="ct-lamp ct-lamp-yellow"></span>
+            <span class="ct-lamp ct-lamp-green"></span>
+          </div>
+          <div class="ct-crossing-friend" id="townTrafficFriend" aria-hidden="true"></div>
+          <div class="ct-car ct-traffic-car" id="townTrafficCar" data-mood="smile">
+            <div class="ct-car-art" id="townTrafficCarArt" aria-hidden="true"></div>
+          </div>
+          <div class="ct-burst-layer" id="townTrafficBurst" aria-hidden="true"></div>
+        </div>
+        <div class="ct-traffic-panel">
+          <div class="ct-prompt-card">
+            <span class="ct-prompt-icon" id="townTrafficPromptIcon" aria-hidden="true"></span>
+            <div class="ct-prompt-text">
+              <p class="ct-kicker" id="townTrafficKicker">어떻게 해야 할까?</p>
+              <h3 id="townTrafficPrompt">빨간불이야! 자동차를 멈춰 주세요!</h3>
+              <p class="ct-sub" id="townTrafficHint">아래에서 알맞은 버튼을 한 번 눌러 보자!</p>
+            </div>
+          </div>
+          <div class="ct-traffic-actions" role="group" aria-label="운전 조작 고르기">
+            <button type="button" class="ct-action-btn ct-act-stop" id="townTrafficStop"><span class="ct-action-ic" aria-hidden="true">✋</span><span>정지</span><small>멈춰요</small></button>
+            <button type="button" class="ct-action-btn ct-act-go" id="townTrafficGo"><span class="ct-action-ic" aria-hidden="true">▶</span><span>출발</span><small>가요</small></button>
+            <button type="button" class="ct-action-btn ct-act-slow" id="townTrafficSlow"><span class="ct-action-ic" aria-hidden="true">🐢</span><span>천천히</span><small>조심조심</small></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 자동차 마을 3 · 꼬마 환경미화원 ===================== -->
+  <section class="screen ct-game-screen" id="screen-town-cleaner" hidden>
+    <div class="ct-head">
+      <div class="ct-head-text">
+        <span class="badge badge-mint">자동차 마을 · 꼬마 환경미화원</span>
+        <h2 id="townCleanerTitle">꼬마 환경미화원</h2>
+      </div>
+      <div class="ct-head-side">
+        <span class="ct-progress" id="townCleanerProgress">수거 0 / 3</span>
+        <button type="button" class="btn small ct-bgm-btn" data-bgm-toggle aria-pressed="true"><span class="ct-bgm-label">배경음 켜짐</span></button>
+      </div>
+    </div>
+    <div class="ct-start-view" id="townCleanerStartView">
+      <div class="ct-start-art ct-start-art-cleaner" id="townCleanerStartArt"></div>
+      <div class="ct-start-card">
+        <p class="ct-start-kicker">오늘은 어떤 쓰레기를 모아 볼까?</p>
+        <h3>꼬마 환경미화원</h3>
+        <p class="ct-start-sub">수거함의 색깔·그림·글자를 보고 알맞게 넣어 보자!</p>
+        <div class="ct-stage-row" id="townCleanerStages" role="group" aria-label="분리수거 단계 고르기"></div>
+        <button type="button" class="ct-big-start" id="townCleanerStartBtn"><span aria-hidden="true">🚛</span> 청소차 출동!</button>
+      </div>
+    </div>
+    <div class="ct-game-view" id="townCleanerGameView" hidden>
+      <div class="ct-stage ct-cleaner-stage" id="townCleanerStage">
+        <div class="ct-backdrop" id="townCleanerBackdrop" aria-hidden="true"></div>
+        <div class="ct-car ct-cleaner-truck" id="townCleanerTruck" data-mood="smile">
+          <div class="ct-car-art" id="townCleanerTruckArt" aria-hidden="true"></div>
+        </div>
+        <div class="ct-pickup-item" id="townCleanerItem" aria-hidden="true"></div>
+        <div class="ct-fly-layer" id="townCleanerFly" aria-hidden="true"></div>
+        <div class="ct-burst-layer" id="townCleanerBurst" aria-hidden="true"></div>
+        <div class="ct-cleaner-friends" id="townCleanerFriends" aria-hidden="true"></div>
+      </div>
+      <div class="ct-cleaner-panel">
+        <div class="ct-prompt-card ct-cleaner-prompt">
+          <span class="ct-prompt-icon" id="townCleanerPromptIcon" aria-hidden="true"></span>
+          <div class="ct-prompt-text">
+            <p class="ct-kicker" id="townCleanerKicker">어느 수거함에 넣을까?</p>
+            <h3 id="townCleanerPrompt">페트병이 나왔어! 어디에 넣으면 좋을까?</h3>
+            <p class="ct-sub" id="townCleanerHint">아래 수거함을 한 번 눌러 보자!</p>
+          </div>
+        </div>
+        <div class="ct-bins" id="townCleanerBins" role="group" aria-label="분리수거함 고르기">
+          <button type="button" class="ct-bin ct-bin-paper" data-bin="paper"><span class="ct-bin-icon" data-ct-bin="paper" aria-hidden="true"></span><span class="ct-bin-name">종이</span><small>신문지 · 상자</small></button>
+          <button type="button" class="ct-bin ct-bin-plastic" data-bin="plastic"><span class="ct-bin-icon" data-ct-bin="plastic" aria-hidden="true"></span><span class="ct-bin-name">플라스틱</span><small>페트병 · 용기</small></button>
+          <button type="button" class="ct-bin ct-bin-can" data-bin="can"><span class="ct-bin-icon" data-ct-bin="can" aria-hidden="true"></span><span class="ct-bin-name">캔</span><small>음료 · 알루미늄</small></button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== 보상 화면 ===================== -->
+<div class="overlay" id="rewardOverlay" hidden>
+  <div class="reward-card" id="rewardCard" role="dialog" aria-modal="true" aria-labelledby="rewardTitle">
+    <div class="reward-burst" id="rewardBurst" aria-hidden="true"></div>
+    <div class="reward-char" id="rewardChar" aria-hidden="true"></div>
+    <h2 id="rewardTitle">오늘 ㄱ을 따라 써 봤어!</h2>
+    <p class="reward-sub" id="rewardSub"></p>
+    <div class="reward-sticker" id="rewardSticker"></div>
+    <div class="reward-buttons" id="rewardButtons"></div>
+  </div>
+</div>
+
+<div id="pwaToast" class="pwa-toast" role="status" aria-live="polite" hidden></div>
+<div id="srLive" class="sr-only" aria-live="polite"></div>
+<script src="audio/bank-01.js"></script>
+<script src="audio/bank-02.js"></script>
+<script src="audio/bank-03.js"></script>
+<script src="audio/bank-04.js"></script>
+<script src="audio/bank-05.js"></script>
+<script src="audio/bank-06.js"></script>
+<script src="audio/bank-07.js"></script>
+<script src="audio/bank-08.js"></script>
+<script src="audio/bank-09.js"></script>
+<script src="audio/bank-10.js"></script>
+<script src="audio/clips.js"></script>
+<script src="app.js"></script>
+<script src="car-town.js"></script>
+<script src="pwa.js"></script>
+</body>
+</html>

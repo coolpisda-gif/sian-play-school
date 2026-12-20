@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#FFE3EE"/>
+  <rect x="30" y="30" width="452" height="452" rx="108" fill="#FFF6E4" stroke="#40304D" stroke-width="18"/>
+  <rect x="58" y="58" width="396" height="396" rx="88" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-dasharray="18 16" stroke-linecap="round"/>
+  <circle cx="118" cy="120" r="34" fill="#FFD65A" stroke="#40304D" stroke-width="12"/>
+  <g stroke="#40304D" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M330 148 L344 102 L378 136 Z" fill="#FFD65A"/>
+    <path d="M376 170 L410 140 L412 192 Z" fill="#FFD65A"/>
+    <path d="M394 226 L438 220 L416 262 Z" fill="#FFD65A"/>
+    <path d="M300 362 C300 270 338 208 396 208 C440 208 466 250 466 310 C466 372 432 414 380 414 L348 414 Z" fill="#8FD98B"/>
+    <circle cx="410" cy="296" r="15" fill="#40304D" stroke="none"/>
+    <circle cx="415" cy="291" r="5" fill="#FFFDF8" stroke="none"/>
+    <path d="M410 344 Q428 366 446 344" fill="none" stroke-width="12"/>
+    <circle cx="452" cy="330" r="12" fill="#FF8FB0" stroke="none" opacity=".7"/>
+    <path d="M116 198 L96 142 L162 168 Z" fill="#FF8FB4"/>
+    <path d="M246 198 L266 142 L200 168 Z" fill="#FF8FB4"/>
+    <ellipse cx="181" cy="310" rx="144" ry="132" fill="#FF8FB4"/>
+    <ellipse cx="181" cy="292" rx="58" ry="43" fill="#FFC0D2"/>
+    <ellipse cx="162" cy="290" rx="9" ry="13" fill="#40304D" stroke="none"/>
+    <ellipse cx="200" cy="290" rx="9" ry="13" fill="#40304D" stroke="none"/>
+    <circle cx="126" cy="258" r="15" fill="#40304D" stroke="none"/>
+    <circle cx="236" cy="258" r="15" fill="#40304D" stroke="none"/>
+    <circle cx="131" cy="252" r="5" fill="#FFFDF8" stroke="none"/>
+    <circle cx="241" cy="252" r="5" fill="#FFFDF8" stroke="none"/>
+    <path d="M164 354 Q191 384 218 354" fill="none" stroke-width="13"/>
+  </g>
+  <g fill="#FFD65A" stroke="#40304D" stroke-width="8" stroke-linejoin="round">
+    <path d="M82 398 l10 20 22 3 -16 16 4 23 -20 -11 -20 11 4 -23 -16 -16 22 -3 z"/>
+  </g>
+</svg>
