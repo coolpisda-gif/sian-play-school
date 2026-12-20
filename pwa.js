@@ -6,6 +6,18 @@
    · file:// 또는 SW 미지원: 안전하게 안내 토스트만 표시
    ============================================================ */
 (function () {
+  /* GitHub Pages(*.github.io) 에서만 manifest 링크를 붙입니다.
+     Pickle 미니앱 폴더에는 webmanifest 형식이 업로드되지 않으므로,
+     미니앱 안에서는 불필요한 manifest 요청이 생기지 않게 합니다. */
+  try {
+    if (window.location.protocol === 'https:' && /\.github\.io$/i.test(window.location.hostname)) {
+      const link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = 'manifest.webmanifest';
+      document.head.appendChild(link);
+    }
+  } catch (e) {}
+
   let swReg = null;
   let toastTimer = 0;
   let pendingReload = false;

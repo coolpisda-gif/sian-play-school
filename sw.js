@@ -1,7 +1,7 @@
 /* 시안이의 놀이학교 — 오프라인 Service Worker
    APP_VERSION 을 바꾸면 새 캐시가 설치되고, 앱 안 [업데이트] 버튼이
    새 버전이 준비됐을 때 SKIP_WAITING → 새로고침을 실행합니다. */
-const APP_VERSION = '2026-12-20-v3-cartown';
+const APP_VERSION = '2026-12-20-v3-cartown2';
 const CACHE_NAME = 'sian-play-school-' + APP_VERSION;
 
 const PRECACHE = [
@@ -22,8 +22,7 @@ const PRECACHE = [
   './audio/bank-08.js',
   './audio/bank-09.js',
   './audio/bank-10.js',
-  './fonts/Jua-Regular.woff2',
-  './fonts/OFL-Jua.txt',
+  './fonts/Jua-Regular.woff',
   './icons/icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png'
