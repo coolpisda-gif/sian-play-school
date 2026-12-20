@@ -3936,10 +3936,10 @@ button.nb-block { font-size: clamp(1rem, 2.8vw, 1.6rem); }
 .ct-bin-paper { background: #D6EBFF; }
 .ct-bin-plastic { background: #FFE6C2; }
 .ct-bin-can { background: #D9F3D5; }
-.ct-bin-icon { display: block; width: clamp(48px, 6.8vw, 66px); height: clamp(48px, 6.8vw, 66px); flex: none; }
+.ct-bin-icon { display: block; width: clamp(36px, 4.4vw, 50px); height: clamp(36px, 4.4vw, 50px); flex: none; }
 .ct-bin-icon svg { width: 100%; height: 100%; display: block; }
-.ct-bin-name { font-size: clamp(1.15rem, 2.9vw, 1.55rem); line-height: 1.1; }
-.ct-bin small { font-family: var(--font-body); font-size: clamp(.64rem, 1.5vw, .78rem); font-weight: 800; color: var(--ink-soft); white-space: nowrap; }
+.ct-bin-name { font-size: clamp(.98rem, 2.2vw, 1.26rem); line-height: 1.05; }
+.ct-bin small { font-family: var(--font-body); font-size: clamp(.58rem, 1.3vw, .7rem); font-weight: 800; color: var(--ink-soft); white-space: nowrap; line-height: 1.1; }
 .ct-bin.correct { outline: 4px solid var(--ink); outline-offset: 2px; transform: translateY(3px); box-shadow: none; filter: saturate(1.14); }
 
 /* --- 자동차 마을 반응형 --- */
@@ -4020,3 +4020,291 @@ button.nb-block { font-size: clamp(1rem, 2.8vw, 1.6rem); }
   .ct-bin-icon { width: 42px; height: 42px; }
 }
 
+
+/* ============================================================
+   자동차 마을 v4 — 조작형 고도화 (미션 배너 · 배지 · 말풍선 · 드래그 트레이)
+   ============================================================ */
+.ct-game-view { min-width: 0; }
+.ct-delivery-wrap, .ct-traffic-wrap, .ct-cleaner-wrap { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ct-cleaner-wrap { gap: 6px; }
+
+/* --- 미션 배너 (기존 카드 디자인 유지, 상단에 크게) --- */
+.ct-mission { width: 100%; min-width: 0; padding: 5px 12px; border-radius: 24px; }
+.ct-mission .ct-goal-art, .ct-mission .ct-prompt-icon { width: clamp(46px, 5.2vw, 60px); height: clamp(46px, 5.2vw, 60px); border-radius: 16px; }
+.ct-mission .ct-goal-text h3, .ct-mission .ct-prompt-text h3 { font-size: clamp(1.18rem, 2.9vw, 1.6rem); line-height: 1.14; }
+.ct-mission .ct-kicker { font-size: clamp(.76rem, 1.7vw, .86rem); }
+.ct-mission .ct-sub { font-size: clamp(.74rem, 1.7vw, .86rem); margin-top: 2px; }
+.ct-goal-mini { display: flex; align-items: center; justify-content: flex-end; gap: 4px; flex-wrap: wrap; flex: none; max-width: 40%; padding-left: 6px; }
+.ct-goal-mini-ic { width: clamp(26px, 3.2vw, 38px); height: clamp(26px, 3.2vw, 38px); display: flex; align-items: center; justify-content: center; background: #FFFDF8; border: 2.5px solid var(--ink); border-radius: 50%; padding: 2px; }
+.ct-goal-mini-ic svg { width: 92%; height: 92%; display: block; }
+.ct-goal-mini-more { display: inline-flex; align-items: center; gap: 3px; font-family: var(--font-title); font-size: clamp(1rem, 2.4vw, 1.3rem); }
+.ct-goal-mini-more > svg { width: clamp(30px, 3.4vw, 40px); height: clamp(30px, 3.4vw, 40px); }
+
+/* --- 들어보기 말풍선 (장면 왼쪽 위) --- */
+.ct-speech { position: absolute; left: 10px; top: 10px; z-index: 10; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; max-width: 47%; pointer-events: none; }
+.ct-listen-btn { pointer-events: auto; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 56px; min-width: 104px; padding: 8px 15px; border: 3px solid var(--ink); border-radius: 999px; background: #8E7CF0; color: #FFFDF8; font-family: var(--font-title); font-size: clamp(.88rem, 2vw, 1.04rem); line-height: 1; text-shadow: 0 1.5px 0 rgba(64, 48, 77, .45); box-shadow: 0 4px 0 rgba(64, 48, 77, .24); touch-action: manipulation; transition: transform .08s ease, box-shadow .08s ease; }
+.ct-listen-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(64, 48, 77, .24); }
+.ct-speech-bubble { position: relative; max-width: 100%; padding: 6px 12px; background: #FFFDF8; border: 3px solid var(--ink); border-radius: 18px; font-family: var(--font-title); font-size: clamp(.84rem, 2vw, 1.06rem); line-height: 1.22; color: var(--ink); box-shadow: 0 3px 0 rgba(64, 48, 77, .14); word-break: keep-all; }
+.ct-speech-bubble::after { content: ''; position: absolute; left: 22px; bottom: -10px; width: 14px; height: 14px; background: #FFFDF8; border-right: 3px solid var(--ink); border-bottom: 3px solid var(--ink); transform: rotate(45deg) skew(8deg, 8deg); border-bottom-right-radius: 4px; }
+.ct-speech-bubble.ct-bump { animation: ctSpeechBump .35s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes ctSpeechBump { 0% { transform: scale(1); } 45% { transform: scale(1.07); } 100% { transform: scale(1); } }
+
+/* --- 진행 배지 (장면 위 가운데) --- */
+.ct-badge-pill { position: absolute; left: 50%; top: 9px; transform: translateX(-50%); z-index: 11; display: inline-flex; align-items: center; justify-content: center; min-width: 92px; padding: 4px 18px 5px; background: #6C55B8; color: #FFE066; border: 3.5px solid #FFFDF8; outline: 3px solid var(--ink); outline-offset: 0; border-radius: 999px; font-family: var(--font-title); font-size: clamp(1.15rem, 2.8vw, 1.65rem); line-height: 1; box-shadow: 0 4px 0 rgba(64, 48, 77, .2); pointer-events: none; white-space: nowrap; }
+
+/* --- 보라색 물건 트레이 --- */
+.ct-tray-wrap { position: relative; z-index: 6; margin: 0 10px 10px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ct-tray-label { align-self: flex-start; padding-left: 10px; font-family: var(--font-title); font-size: .72rem; color: var(--ink-soft); }
+.ct-tray { display: grid; grid-template-columns: repeat(var(--tray-cols, 5), minmax(0, var(--tray-cell, 56px))); justify-content: center; width: fit-content; max-width: 100%; margin: 0 auto; gap: 4px; align-items: center; justify-items: center; padding: 5px 8px; border: 3.5px solid var(--ink); border-radius: 22px; background: #EDE4FF; box-shadow: 0 4px 0 rgba(64, 48, 77, .16); touch-action: none; overscroll-behavior: contain; }
+.ct-tray-big { --tray-cell: clamp(68px, 9vw, 96px); }
+.ct-tray-big .ct-tray-item { max-width: 96px; border-radius: 20px; }
+.ct-tray-many { --tray-cell: clamp(42px, 4.6vw, 50px); }
+.ct-tray { --tray-cell: clamp(46px, 5.6vw, 60px); }
+.ct-tray.ct-tray-big { --tray-cell: clamp(68px, 9vw, 96px); }
+.ct-tray.ct-tray-many { --tray-cell: clamp(42px, 4.6vw, 50px); }
+.ct-tray-item { --tx: 0px; --ty: 0px; --ds: 1; position: relative; z-index: 1; width: 100%; max-width: 60px; min-width: 44px; min-height: 44px; aspect-ratio: 1 / 1; padding: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #FFFDF8; border: 3px solid var(--ink); border-radius: 16px; box-shadow: 0 3px 0 rgba(64, 48, 77, .18); color: var(--ink); font-family: var(--font-body); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transform: translate(var(--tx), var(--ty)) scale(var(--ds)); cursor: grab; transition: box-shadow .12s ease, border-color .12s ease, opacity .15s ease; }
+.ct-tray-item .ct-tray-art { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.ct-tray-item .ct-tray-art svg { width: 88%; height: 88%; display: block; }
+.ct-trash-item .ct-tray-art { height: 70%; }
+.ct-trash-name { font-weight: 800; font-size: clamp(.5rem, 1.3vw, .66rem); line-height: 1.05; white-space: nowrap; pointer-events: none; color: var(--ink-soft); }
+.ct-tray-item.selected { outline: 4px solid #FFB347; outline-offset: 2px; border-color: var(--ink); box-shadow: 0 0 0 4px rgba(255, 214, 90, .55), 0 4px 0 rgba(64, 48, 77, .18); transform: translate(var(--tx), var(--ty)) scale(1.06); }
+.ct-tray-item.ct-pressing { filter: brightness(.97); }
+.ct-tray-item.ct-dragging { z-index: 45; cursor: grabbing; box-shadow: 0 12px 18px rgba(64, 48, 77, .26); transition: none; }
+.ct-tray-item.ct-hint-glow { border-color: #FF8A5C; animation: ctHintGlowItem 1s ease-in-out infinite; }
+@keyframes ctHintGlowItem { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 214, 90, .9), 0 3px 0 rgba(64, 48, 77, .18); } 50% { box-shadow: 0 0 0 8px rgba(255, 214, 90, 0), 0 3px 0 rgba(64, 48, 77, .18); } }
+.ct-tray-item.ct-used { opacity: 0; pointer-events: none; }
+.ct-tray-item.ct-soft-tap { animation: ctSoftTap .28s ease; }
+body.ct-dragging-body { touch-action: none; overflow-x: hidden; user-select: none; -webkit-user-select: none; }
+.ct-stage, .ct-tray { overscroll-behavior: contain; }
+
+/* --- 1) 숫자 배달 자동차 --- */
+.ct-delivery-stage { display: flex; flex-direction: column; min-height: clamp(270px, 39vh, 400px); height: auto; }
+.ct-delivery-scene { position: relative; flex: 1 1 auto; min-height: clamp(126px, 18vh, 190px); }
+.ct-delivery-car { left: 40%; bottom: 2%; width: min(58%, 310px); transform: translateX(-50%); transition: none; z-index: 4; touch-action: none; }
+.ct-delivery-car.driving { animation: none; }
+.ct-delivery-car.driving .ct-car-art { animation: ctCarBobbing .26s ease-in-out infinite alternate; }
+.ct-delivery-car.departed { animation: ctDeliveryDrive 1.75s cubic-bezier(.3, .72, .4, 1) forwards; }
+.ct-delivery-car.departed .ct-wheel { animation: ctWheelSpin .52s linear infinite; transform-box: fill-box; transform-origin: center; }
+.ct-delivery-car.arrived .ct-car-art { animation: ctCarArriveSoft .45s ease; }
+@keyframes ctCarBobbing { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+@keyframes ctDeliveryDrive { 0% { transform: translateX(-50%) translateY(0); } 35% { transform: translateX(-34%) translateY(-4px); } 100% { transform: translateX(8%) translateY(0); } }
+@keyframes ctCarArriveSoft { 0% { transform: translateY(0); } 45% { transform: translateY(-5px) rotate(-1deg); } 100% { transform: translateY(0); } }
+.ct-delivery-stage .ct-cargo { left: 7.2%; top: 27%; width: 40%; height: 39%; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 2px; padding: 3px; }
+.ct-cargo-slot { width: 78%; max-width: 32px; aspect-ratio: 1 / 1; height: auto; max-height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 2.5px dashed rgba(64, 48, 77, .35); background: rgba(255, 253, 248, .45); overflow: hidden; transition: border-color .15s ease, background .15s ease, opacity .25s ease; }
+.ct-cargo-slot.filled { border: 2px solid var(--ink); border-style: solid; background: #FFFDF8; animation: ctSlotPop .28s cubic-bezier(.3, 1.6, .5, 1); }
+.ct-cargo-slot.filled svg { width: 92%; height: 92%; display: block; }
+.ct-cargo-slot.given { opacity: 0; }
+.ct-road-motion { position: absolute; left: 0; right: 0; bottom: 4%; height: 12%; z-index: 2; pointer-events: none; opacity: 0; background-image: repeating-linear-gradient(90deg, #FFFDF8 0 38px, transparent 38px 78px); background-size: 116px 8px; background-repeat: repeat-x; background-position-y: 50%; }
+.ct-delivery-stage.driving .ct-road-motion { opacity: .92; animation: ctRoadMove .42s linear infinite; }
+@keyframes ctRoadMove { from { background-position-x: 0; } to { background-position-x: -116px; } }
+.ct-dest-anchor { position: absolute; right: 6%; top: 28%; width: 17%; height: 30%; z-index: 3; pointer-events: none; }
+.ct-dest-friend { position: absolute; right: 3.5%; bottom: 4%; width: clamp(54px, 9vw, 92px); z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none; }
+.ct-dest-friend > svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 4px 0 rgba(64, 48, 77, .12)); }
+.ct-dest-bubble { display: inline-block; padding: 2px 8px; background: #FFFDF8; border: 2.5px solid var(--ink); border-radius: 999px; font-family: var(--font-title); font-size: clamp(.62rem, 1.4vw, .76rem); white-space: nowrap; }
+.ct-delivery-stage .ct-bubble { z-index: 9; }
+.ct-delivery-stage.arrived .ct-dest-friend { animation: ctFriendCheer .5s ease; }
+@keyframes ctFriendCheer { 0% { transform: translateY(0); } 50% { transform: translateY(-8px) rotate(-3deg); } 100% { transform: translateY(0); } }
+.ct-delivery-bottom { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 10px; align-items: stretch; }
+.ct-delivery-bottom .ct-count-card { padding: 4px 8px; gap: 1px; justify-content: center; border-radius: 20px; }
+.ct-delivery-bottom .ct-count-row b { font-size: clamp(2rem, 5vw, 2.9rem); }
+.ct-delivery-bottom .ct-count-dots { display: none; }
+.ct-go-btn { margin-top: 0; min-height: clamp(64px, 9vh, 84px); border-radius: 22px; }
+.ct-go-btn:active { transform: none; }
+.ct-go-btn.ready { animation: ctReadyPulse 1s ease-in-out infinite; }
+@keyframes ctReadyPulse { 0%, 100% { box-shadow: 0 6px 0 rgba(64, 48, 77, .24), 0 0 0 0 rgba(255, 214, 90, .8); } 50% { box-shadow: 0 6px 0 rgba(64, 48, 77, .24), 0 0 0 10px rgba(255, 214, 90, 0); } }
+.ct-go-btn:not(.ready):not(.done) { opacity: .55; filter: grayscale(.25); }
+.ct-go-btn.ready { opacity: 1; filter: none; }
+.ct-go-btn.done { opacity: .55; filter: none; }
+.ct-load-ic { font-size: clamp(1.9rem, 4.4vw, 2.6rem); line-height: 1; }
+
+/* --- 2) 꼬마 교통안전 운전사 --- */
+.ct-traffic-stage { height: clamp(220px, 35vh, 360px); }
+.ct-traffic-stage .ct-backdrop { transform: translateX(calc(var(--ct-road-shift, 0px) * -1)) scale(1.1); transform-origin: 50% 60%; }
+.ct-road-stripes { position: absolute; left: 0; right: 0; bottom: 16.4%; height: 9px; z-index: 2; pointer-events: none; background-image: repeating-linear-gradient(90deg, #FFFDF8 0 34px, transparent 34px 62px); background-repeat: repeat-x; opacity: .95; border-radius: 4px; }
+.ct-traffic-car { left: 5%; bottom: 6%; width: clamp(104px, 17vw, 170px); z-index: 4; will-change: transform; }
+.ct-traffic-car.braking .ct-car-art { animation: ctBrakeRock .5s ease; }
+@keyframes ctBrakeRock { 0% { transform: translateX(0) rotate(0); } 35% { transform: translateX(3px) rotate(1.2deg); } 100% { transform: translateX(0) rotate(0); } }
+.ct-traffic-stage .ct-signal { top: 10px; right: 5%; }
+.ct-traffic-stage .ct-zebra { right: 10%; bottom: 6%; width: 26%; height: 24%; }
+.ct-crossing-friend { right: 17%; bottom: 8%; width: clamp(54px, 8vw, 84px); z-index: 3; }
+.ct-traffic-stage.friend-cross .ct-crossing-friend { animation: ctFriendCross 1.9s ease-in-out forwards; }
+@keyframes ctFriendCross { 0% { transform: translate(30px, 0); } 30% { transform: translate(-16px, -4px); } 65% { transform: translate(-64px, 0); } 100% { transform: translate(-118px, 0); } }
+.ct-obstacle { position: absolute; right: 15%; bottom: 8%; width: clamp(88px, 13vw, 148px); z-index: 3; display: none; }
+.ct-traffic-stage[data-sc="obstacle"] .ct-obstacle { display: block; }
+.ct-obstacle svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 4px 0 rgba(64, 48, 77, .12)); }
+.ct-school-kids { position: absolute; left: 37%; bottom: 7%; width: clamp(68px, 10vw, 108px); display: flex; align-items: flex-end; gap: 2px; z-index: 3; pointer-events: none; }
+.ct-school-kids:empty { display: none; }
+.ct-school-kid { flex: 1; display: block; }
+.ct-school-kid svg { width: 100%; height: auto; display: block; }
+.ct-traffic-stage .ct-school-sign { top: 10px; right: 5%; z-index: 6; }
+.ct-principle-banner { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 12; display: flex; align-items: center; justify-content: center; gap: 8px; width: max-content; max-width: 92%; padding: 6px 16px; background: #FFF7E3; border: 3.5px solid var(--ink); border-radius: 22px; box-shadow: 0 4px 0 rgba(64, 48, 77, .2); font-family: var(--font-title); font-size: clamp(.92rem, 2.1vw, 1.18rem); line-height: 1.2; text-align: center; animation: ctPopIn2 .32s ease; }
+.ct-principle-banner[hidden] { display: none; }
+.ct-principle-tag { flex: none; padding: 1px 9px; background: #FFD65A; border: 2.5px solid var(--ink); border-radius: 999px; font-size: .72em; white-space: nowrap; }
+.ct-principle-banner b { font-weight: 400; }
+@keyframes ctPopIn2 { from { transform: translateX(-50%) scale(.82); opacity: 0; } to { transform: translateX(-50%) scale(1); opacity: 1; } }
+.ct-traffic-actions { gap: 12px; }
+.ct-traffic-actions .ct-action-btn { min-height: clamp(74px, 10.5vh, 100px); border-radius: 24px; font-size: clamp(1.38rem, 3.5vw, 1.88rem); }
+.ct-traffic-actions .ct-action-btn.hint-glow { outline: 4px solid #FFB347; outline-offset: 2px; animation: ctHintGlowBtn 1s ease-in-out infinite; }
+@keyframes ctHintGlowBtn { 0%, 100% { box-shadow: 0 6px 0 rgba(64, 48, 77, .22), 0 0 0 0 rgba(255, 214, 90, .9); } 50% { box-shadow: 0 6px 0 rgba(64, 48, 77, .22), 0 0 0 10px rgba(255, 214, 90, 0); } }
+
+/* --- 3) 꼬마 환경미화원 --- */
+.ct-cleaner-stage { display: flex; flex-direction: column; height: auto; min-height: clamp(270px, 36vh, 380px); }
+.ct-cleaner-scene { position: relative; flex: 1 1 auto; min-height: clamp(72px, 9.6vh, 118px); }
+.ct-cleaner-truck { left: auto; right: 2.5%; bottom: 0; width: clamp(98px, 13.5vw, 146px); z-index: 4; }
+.ct-cleaner-truck.driving { animation: ctTruckDrive .6s ease; }
+.ct-cleaner-truck.collecting { animation: ctTruckRev .5s ease 2; }
+@keyframes ctTruckRev { 0%, 100% { transform: translateX(0); } 30% { transform: translateX(-5px) rotate(-1deg); } 60% { transform: translateX(3px); } }
+.ct-cleaner-stage.cleaning .ct-cleaner-truck { animation: ctTruckNeighborhood 1.65s ease-in-out forwards; }
+@keyframes ctTruckNeighborhood { 0% { transform: translateX(0); } 100% { transform: translateX(-430%); } }
+.ct-cleaner-stage.clean .ct-cleaner-truck { opacity: 0; }
+.ct-truck-load { position: absolute; left: 7%; top: 27%; width: 38%; height: 34%; display: flex; flex-wrap: wrap; gap: 2px; align-items: center; justify-content: center; pointer-events: none; z-index: 2; }
+.ct-truck-load-ic { width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; }
+.ct-truck-load-ic svg { width: 100%; height: 100%; display: block; }
+.ct-cleaner-friends { left: 2%; right: auto; bottom: 0; width: 21%; max-width: 150px; z-index: 3; }
+.ct-clean-road-motion { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; z-index: 2; pointer-events: none; opacity: 0; background-image: repeating-linear-gradient(90deg, #FFFDF8 0 32px, transparent 32px 60px); background-repeat: repeat-x; }
+.ct-cleaner-stage.cleaning .ct-clean-road-motion { opacity: .85; animation: ctRoadMove .4s linear infinite; }
+.ct-cleaner-stage .ct-bins { position: relative; z-index: 6; width: min(680px, 94%); margin: 0 auto 6px; gap: clamp(6px, 1.6vw, 12px); }
+.ct-cleaner-stage .ct-bin { position: relative; min-height: clamp(74px, 9.6vh, 98px); padding: 16px 4px 4px; overflow: visible; }
+.ct-bin-paper { background: #BEE0FF; }
+.ct-bin-plastic { background: #FFE07A; }
+.ct-bin-can { background: #FF8E8E; }
+.ct-bin-count { position: absolute; top: -9px; right: -5px; min-width: 30px; height: 30px; padding: 0 6px; display: flex; align-items: center; justify-content: center; background: #40304D; color: #FFFDF8; border: 2.5px solid #FFFDF8; border-radius: 999px; font-family: var(--font-title); font-size: .92rem; line-height: 1; z-index: 3; box-shadow: 0 2px 0 rgba(64, 48, 77, .2); }
+.ct-bin-count[hidden] { display: none; }
+.ct-bin-stack { position: absolute; left: 6px; right: 6px; top: 2px; height: 18px; display: flex; align-items: center; justify-content: center; gap: 1px; pointer-events: none; }
+.ct-bin-stack i { width: 18px; height: 18px; flex: none; display: flex; align-items: center; justify-content: center; background: #FFFDF8; border: 1.5px solid var(--ink); border-radius: 6px; font-style: normal; }
+.ct-bin-stack i:nth-child(n+5) { display: none; }
+.ct-bin-stack i svg { width: 92%; height: 92%; display: block; }
+.ct-bin.hint-glow { outline: 4px solid #FFB347; outline-offset: 2px; animation: ctHintGlowBtn 1s ease-in-out infinite; }
+.ct-bin.wrong { animation: ctBinWiggle .4s ease; }
+@keyframes ctBinWiggle { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px) rotate(-1deg); } 75% { transform: translateX(4px) rotate(1deg); } }
+.ct-bin.emptying .ct-bin-stack { animation: ctStackEmpty .42s ease forwards; }
+@keyframes ctStackEmpty { to { opacity: 0; transform: translateY(-12px) scale(.7); } }
+.ct-bin.emptied { animation: ctBinEmpty .5s ease; }
+@keyframes ctBinEmpty { 0% { transform: scale(1); } 45% { transform: scale(.94) translateY(3px); } 100% { transform: scale(1); } }
+.ct-trash-ground { margin: 0; }
+.ct-cleaner-wrap .ct-rule-tip { margin-top: 0; }
+.ct-rule-tip { display: flex; align-items: center; gap: 6px; padding: 2px 9px; background: #FFF7E3; border: 2.5px solid var(--ink); border-radius: 16px; font-weight: 800; font-size: clamp(.76rem, 1.7vw, .88rem); color: var(--ink-soft); line-height: 1.3; word-break: keep-all; }
+.ct-clean-banner { position: absolute; left: 50%; top: 44px; transform: translateX(-50%); z-index: 13; width: max-content; max-width: 92%; padding: 6px 16px; background: #FFFDF8; border: 3.5px solid var(--ink); border-radius: 999px; font-family: var(--font-title); font-size: clamp(1rem, 2.6vw, 1.35rem); line-height: 1.2; box-shadow: 0 4px 0 rgba(64, 48, 77, .2); text-align: center; animation: ctPopIn2 .35s ease; }
+.ct-clean-banner[hidden] { display: none; }
+.ct-cleaner-stage.clean .ct-backdrop { filter: saturate(1.14) brightness(1.06); }
+.ct-cleaner-stage.clean .ct-cleaner-friends { animation: ctFriendsCheer .6s ease 2; }
+.ct-cleaner-stage.clean::after { content: ''; position: absolute; inset: 0; z-index: 8; pointer-events: none; background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, .55), transparent 62%); animation: ctCleanFlash .9s ease forwards; }
+
+/* --- 자동차 마을 스티커 도감 --- */
+.ct-book-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 52px; padding: 8px 18px; margin-top: 6px; border: 3px solid var(--ink); border-radius: 999px; background: #FFF0BF; font-family: var(--font-title); font-size: clamp(.92rem, 2vw, 1.05rem); color: var(--ink); box-shadow: 0 4px 0 rgba(64, 48, 77, .18); touch-action: manipulation; transition: transform .08s ease, box-shadow .08s ease; }
+.ct-book-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(64, 48, 77, .18); }
+.ct-book-card { position: relative; width: min(720px, 96vw); max-height: 88vh; overflow-y: auto; padding: clamp(16px, 3vw, 28px); background: var(--paper); border: 4px solid var(--ink); border-radius: 28px; box-shadow: var(--shadow-deep); text-align: center; animation: ctPopIn2 .28s ease; }
+.ct-book-close { position: absolute; top: 10px; right: 10px; width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; border: 3px solid var(--ink); border-radius: 50%; background: #FFD1D8; font-family: var(--font-title); font-size: 1.2rem; color: var(--ink); box-shadow: 0 3px 0 rgba(64, 48, 77, .2); touch-action: manipulation; }
+.ct-book-kicker { margin: 0; font-family: var(--font-title); font-size: .86rem; color: var(--ink-soft); }
+.ct-book-card h2 { margin: 2px 0 4px; font-family: var(--font-title); font-weight: 400; font-size: clamp(1.35rem, 3.4vw, 1.85rem); }
+.ct-book-sub { margin: 0 0 12px; font-weight: 800; font-size: clamp(.8rem, 1.9vw, .94rem); color: var(--ink-soft); }
+.ct-book-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.ct-book-item { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 12px 8px 10px; border: 3.5px solid var(--ink); border-radius: 22px; background: #FFF7E3; min-width: 0; }
+.ct-book-item.locked { background: #EFEAF5; border-style: dashed; opacity: .86; }
+.ct-book-art { position: relative; width: clamp(58px, 9vw, 86px); height: clamp(58px, 9vw, 86px); display: flex; align-items: center; justify-content: center; background: #FFFDF8; border: 3px solid var(--ink); border-radius: 20px; overflow: hidden; }
+.ct-book-art svg { width: 84%; height: 84%; display: block; }
+.ct-book-item.locked .ct-book-art svg { filter: grayscale(1); opacity: .35; }
+.ct-book-q { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-title); font-size: 2rem; color: var(--ink-soft); }
+.ct-book-name { font-family: var(--font-title); font-weight: 400; font-size: clamp(.92rem, 2.1vw, 1.1rem); line-height: 1.15; }
+.ct-book-game { font-weight: 800; font-size: clamp(.62rem, 1.5vw, .74rem); color: var(--ink-soft); }
+.ct-book-how { font-weight: 700; font-size: clamp(.64rem, 1.5vw, .76rem); color: var(--ink-soft); line-height: 1.25; word-break: keep-all; }
+.ct-book-check { position: absolute; top: -8px; right: -6px; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; background: #6CCB7A; border: 2.5px solid var(--ink); border-radius: 50%; color: #FFFDF8; font-family: var(--font-title); font-size: 1rem; }
+.ct-book-ok { min-height: 64px; min-width: min(100%, 220px); padding: 10px 28px; font-family: var(--font-title); font-size: 1.2rem; }
+
+/* --- 자동차 마을 v4 반응형 --- */
+@media (max-width: 760px) {
+  .ct-delivery-wrap, .ct-traffic-wrap, .ct-cleaner-wrap { gap: 7px; }
+  .ct-mission { padding: 8px 10px; gap: 8px; border-width: 3.5px; border-radius: 22px; }
+  .ct-mission .ct-goal-art, .ct-mission .ct-prompt-icon { width: 50px; height: 50px; border-radius: 15px; }
+  .ct-mission .ct-goal-text h3, .ct-mission .ct-prompt-text h3 { font-size: 1.12rem; }
+  .ct-mission .ct-sub { font-size: .74rem; margin-top: 2px; }
+  .ct-goal-mini { display: none; }
+  .ct-speech { left: 7px; top: 7px; max-width: 52%; gap: 3px; }
+  .ct-listen-btn { min-height: 52px; min-width: 92px; padding: 6px 12px; font-size: .84rem; }
+  .ct-speech-bubble { padding: 5px 9px; font-size: .78rem; border-radius: 15px; }
+  .ct-badge-pill { top: 6px; min-width: 76px; padding: 3px 13px 4px; font-size: 1.1rem; border-width: 3px; }
+  .ct-delivery-stage { min-height: 0; }
+  .ct-delivery-scene { min-height: 128px; }
+  .ct-delivery-car { width: min(60%, 220px); left: 39%; }
+  .ct-tray-wrap { margin: 0 7px 7px; }
+  .ct-tray { padding: 5px 6px; gap: 4px; border-width: 3px; border-radius: 18px; }
+  .ct-tray-item { border-width: 2.5px; border-radius: 13px; padding: 3px; max-width: 56px; }
+  .ct-tray-big .ct-tray-item { max-width: 74px; }
+  .ct-trash-name { font-size: .5rem; }
+  .ct-delivery-bottom { gap: 7px; }
+  .ct-delivery-bottom .ct-count-card { padding: 4px 7px; border-width: 3.5px; border-radius: 18px; }
+  .ct-delivery-bottom .ct-count-label { font-size: .68rem; }
+  .ct-delivery-bottom .ct-count-row b { font-size: 2rem; }
+  .ct-delivery-bottom .ct-count-row span { font-size: 1rem; }
+  .ct-go-btn { min-height: 72px; border-width: 3.5px; border-radius: 20px; padding: 6px 10px; }
+  .ct-load-label { font-size: 1.2rem; }
+  .ct-load-ic { font-size: 1.7rem; }
+  .ct-traffic-stage { height: clamp(230px, 38vh, 300px); }
+  .ct-traffic-car { width: clamp(96px, 28vw, 132px); left: 4%; bottom: 6%; }
+  .ct-traffic-stage .ct-signal { width: 44px; padding: 5px; border-width: 3.5px; right: 4%; top: 8px; }
+  .ct-traffic-stage .ct-school-sign { right: 4%; top: 8px; padding: 4px 8px; border-width: 3.5px; }
+  .ct-traffic-stage .ct-school-sign span { font-size: .58rem; }
+  .ct-traffic-stage .ct-school-sign b { font-size: 1.2rem; }
+  .ct-crossing-friend { width: 50px; right: 18%; }
+  .ct-obstacle { width: 82px; right: 12%; }
+  .ct-school-kids { width: 64px; left: 34%; }
+  .ct-traffic-actions { gap: 7px; }
+  .ct-traffic-actions .ct-action-btn { min-height: 86px; border-width: 3.5px; border-radius: 20px; font-size: 1.3rem; padding: 6px 4px; }
+  .ct-traffic-actions .ct-action-btn small { font-size: .66rem; }
+  .ct-principle-banner { bottom: 8px; padding: 5px 10px; font-size: .82rem; border-width: 3px; border-radius: 16px; }
+  .ct-cleaner-stage { min-height: 0; }
+  .ct-cleaner-scene { min-height: 78px; }
+  .ct-cleaner-truck { width: clamp(112px, 34vw, 160px); right: 1.5%; }
+  .ct-cleaner-friends { width: 20%; max-width: 96px; }
+  .ct-cleaner-stage .ct-bins { gap: 6px; width: 96%; margin-bottom: 5px; }
+  .ct-cleaner-stage .ct-bin { min-height: 104px; padding: 24px 2px 6px; border-width: 3.5px; border-radius: 20px; }
+  .ct-bin-icon { width: 40px; height: 40px; }
+  .ct-bin-name { font-size: 1.06rem; }
+  .ct-bin small { font-size: .58rem; }
+  .ct-bin-stack i { width: 15px; height: 15px; }
+  .ct-bin-count { min-width: 26px; height: 26px; font-size: .82rem; top: -7px; right: -3px; }
+  .ct-clean-banner { top: 38px; padding: 5px 12px; font-size: 1rem; }
+  .ct-rule-tip { padding: 5px 9px; font-size: .72rem; border-width: 2.5px; border-radius: 14px; }
+  .ct-book-grid { grid-template-columns: 1fr; }
+  .ct-book-item { display: grid; grid-template-columns: 62px 1fr; grid-template-rows: auto auto auto; text-align: left; column-gap: 10px; padding: 9px 10px; }
+  .ct-book-art { grid-row: 1 / 4; width: 62px; height: 62px; }
+  .ct-book-name { font-size: 1rem; }
+  .ct-book-close { width: 48px; height: 48px; }
+}
+@media (max-width: 420px) {
+  .ct-mission { padding: 7px 8px; gap: 7px; }
+  .ct-mission .ct-goal-art, .ct-mission .ct-prompt-icon { width: 44px; height: 44px; }
+  .ct-mission .ct-goal-text h3, .ct-mission .ct-prompt-text h3 { font-size: 1.02rem; }
+  .ct-mission .ct-kicker { font-size: .66rem; }
+  .ct-mission .ct-sub { font-size: .68rem; }
+  .ct-listen-btn { min-height: 52px; min-width: 86px; padding: 5px 10px; font-size: .78rem; }
+  .ct-speech-bubble { font-size: .72rem; padding: 4px 8px; }
+  .ct-badge-pill { min-width: 68px; padding: 3px 10px; font-size: 1rem; }
+  .ct-delivery-bottom .ct-count-label { display: none; }
+  .ct-delivery-bottom .ct-count-card { padding: 4px 6px; }
+  .ct-delivery-bottom .ct-go-btn { min-height: 66px; }
+  .ct-load-label { font-size: 1.08rem; }
+  .ct-load-ic { font-size: 1.5rem; }
+  .ct-traffic-stage { height: clamp(212px, 35vh, 270px); }
+  .ct-traffic-actions .ct-action-btn { min-height: 80px; font-size: 1.18rem; }
+  .ct-cleaner-scene { min-height: 76px; }
+  .ct-cleaner-stage .ct-bin { min-height: 98px; padding-top: 22px; }
+  .ct-bin-icon { width: 36px; height: 36px; }
+  .ct-bin small { font-size: .54rem; }
+  .ct-rule-tip { font-size: .68rem; padding: 4px 8px; }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .ct-mission { padding: 6px 10px; }
+  .ct-mission .ct-goal-art, .ct-mission .ct-prompt-icon { width: 46px; height: 46px; }
+  .ct-mission .ct-goal-text h3, .ct-mission .ct-prompt-text h3 { font-size: 1.12rem; }
+  .ct-mission .ct-sub { display: none; }
+  .ct-delivery-scene { min-height: 110px; }
+  .ct-delivery-car { width: min(50%, 240px); }
+  .ct-traffic-stage { height: 200px; }
+  .ct-traffic-actions .ct-action-btn { min-height: 66px; }
+  .ct-cleaner-scene { min-height: 74px; }
+  .ct-cleaner-stage .ct-bin { min-height: 90px; padding-top: 22px; }
+  .ct-bin-icon { width: 38px; height: 38px; }
+  .ct-listen-btn { min-height: 46px; }
+}
+.ct-trash-ground { width: fit-content; min-width: min(100%, 220px); margin: 0 auto; }

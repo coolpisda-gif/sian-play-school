@@ -1097,6 +1097,7 @@
         <span class="badge badge-yellow">자동차 마을</span>
         <h2>어떤 자동차 친구와 놀아 볼까?</h2>
         <p class="sub-desc">배달도 하고, 안전 운전도 하고, 동네도 깨끗하게!<br>마음에 드는 자동차를 한 번 눌러 골라 보자.</p>
+        <button type="button" class="ct-book-btn" id="ctStickerBookBtn"><span aria-hidden="true">⭐</span> 스티커 도감</button>
       </div>
     </div>
     <div class="ct-menu-grid">
@@ -1144,35 +1145,49 @@
       </div>
     </div>
     <div class="ct-game-view" id="townDeliveryGameView" hidden>
-      <div class="ct-delivery-grid">
+      <div class="ct-delivery-wrap">
+        <div class="ct-mission ct-goal-card" id="townDeliveryMission">
+          <span class="ct-goal-art" id="townDeliveryGoalArt" aria-hidden="true"></span>
+          <div class="ct-goal-text">
+            <p class="ct-kicker">오늘의 배달</p>
+            <h3 id="townDeliveryPrompt">공 3개를 실어 보자!</h3>
+            <p class="ct-sub" id="townDeliveryHint">물건을 끌어다 트럭에 넣어 보자!</p>
+          </div>
+          <div class="ct-goal-mini" id="townDeliveryGoalMini" aria-hidden="true"></div>
+        </div>
         <div class="ct-stage ct-delivery-stage" id="townDeliveryStage">
           <div class="ct-backdrop" id="townDeliveryBackdrop" aria-hidden="true"></div>
-          <div class="ct-car ct-delivery-car" id="townDeliveryCar" data-mood="smile">
-            <div class="ct-car-art" id="townDeliveryCarArt" aria-hidden="true"></div>
-            <div class="ct-cargo" id="townDeliveryCargo" aria-label="적재함"></div>
+          <div class="ct-delivery-scene">
+            <div class="ct-dest-anchor" id="townDeliveryDest" aria-hidden="true"></div>
+            <div class="ct-dest-friend" id="townDeliveryFriend" aria-hidden="true"></div>
+            <div class="ct-road-motion" aria-hidden="true"></div>
+            <div class="ct-car ct-delivery-car" id="townDeliveryCar" data-mood="smile">
+              <div class="ct-car-art" id="townDeliveryCarArt" aria-hidden="true"></div>
+              <div class="ct-cargo" id="townDeliveryCargo" aria-label="적재함"></div>
+            </div>
+          </div>
+          <div class="ct-speech ct-speech-left">
+            <button type="button" class="ct-listen-btn" id="townDeliveryRepeat" aria-label="다시 듣기"><span aria-hidden="true">🔊</span> 들어보기</button>
+            <div class="ct-speech-bubble" id="townDeliverySpeech">물건을 트럭에 실어 보자!</div>
+          </div>
+          <div class="ct-badge-pill" id="townDeliveryBadge" aria-live="polite">0 / 3</div>
+          <div class="ct-tray-wrap">
+            <span class="ct-tray-label">실을 물건</span>
+            <div class="ct-tray ct-tray-purple" id="townDeliveryTray" role="group" aria-label="배달할 물건 고르기"></div>
           </div>
           <div class="ct-fly-layer" id="townDeliveryFly" aria-hidden="true"></div>
           <div class="ct-burst-layer" id="townDeliveryBurst" aria-hidden="true"></div>
           <div class="ct-arrive-bubble" id="townDeliveryBubble" hidden></div>
         </div>
-        <div class="ct-panel">
-          <div class="ct-goal-card">
-            <span class="ct-goal-art" id="townDeliveryGoalArt" aria-hidden="true"></span>
-            <div class="ct-goal-text">
-              <p class="ct-kicker">오늘의 배달</p>
-              <h3 id="townDeliveryPrompt">사과 3개를 실어 보자!</h3>
-              <p class="ct-sub" id="townDeliveryHint">물건 버튼을 눌러 하나씩 실어 보자!</p>
-            </div>
-          </div>
+        <div class="ct-delivery-bottom">
           <div class="ct-count-card">
             <span class="ct-count-label">적재함에 실은 개수</span>
             <div class="ct-count-row"><b id="townDeliveryCount">0</b><span id="townDeliveryTarget"> / 3</span></div>
             <div class="ct-count-dots" id="townDeliveryDots" aria-hidden="true"></div>
           </div>
-          <button type="button" class="ct-load-btn" id="townDeliveryLoadBtn">
-            <span class="ct-load-art" id="townDeliveryLoadArt" aria-hidden="true"></span>
-            <span class="ct-load-label" id="townDeliveryLoadLabel">사과 싣기</span>
-            <span class="ct-load-plus">＋1</span>
+          <button type="button" class="ct-load-btn ct-go-btn" id="townDeliveryGo" aria-disabled="false">
+            <span class="ct-load-ic" aria-hidden="true">🚚</span>
+            <span class="ct-load-label" id="townDeliveryGoLabel">배달 출발!</span>
           </button>
         </div>
       </div>
@@ -1202,36 +1217,44 @@
     </div>
     <div class="ct-game-view" id="townTrafficGameView" hidden>
       <div class="ct-traffic-wrap">
-        <div class="ct-stage ct-traffic-stage" id="townTrafficStage" data-sc="red">
+        <div class="ct-mission ct-prompt-card" id="townTrafficMission">
+          <span class="ct-prompt-icon" id="townTrafficPromptIcon" aria-hidden="true"></span>
+          <div class="ct-prompt-text">
+            <p class="ct-kicker" id="townTrafficKicker">어떻게 해야 할까?</p>
+            <h3 id="townTrafficPrompt">빨간불이야! 멈춰요!</h3>
+            <p class="ct-sub" id="townTrafficHint">아래에서 알맞은 버튼을 한 번 눌러 보자!</p>
+          </div>
+        </div>
+        <div class="ct-stage ct-traffic-stage" id="townTrafficStage" data-sc="red" data-moving="idle">
           <div class="ct-backdrop" id="townTrafficBackdrop" aria-hidden="true"></div>
-          <div class="ct-zebra" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="ct-road-stripes" id="townTrafficStripes" aria-hidden="true"></div>
+          <div class="ct-zebra" id="townTrafficZebra" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
           <div class="ct-stopline" aria-hidden="true"></div>
           <div class="ct-school-sign" aria-hidden="true"><span>어린이 보호구역</span><b>30</b></div>
+          <div class="ct-school-kids" id="townTrafficKids" aria-hidden="true"></div>
           <div class="ct-signal" id="townTrafficSignal" aria-hidden="true">
             <span class="ct-lamp ct-lamp-red"></span>
             <span class="ct-lamp ct-lamp-yellow"></span>
             <span class="ct-lamp ct-lamp-green"></span>
           </div>
           <div class="ct-crossing-friend" id="townTrafficFriend" aria-hidden="true"></div>
+          <div class="ct-obstacle" id="townTrafficObstacle" aria-hidden="true"></div>
           <div class="ct-car ct-traffic-car" id="townTrafficCar" data-mood="smile">
             <div class="ct-car-art" id="townTrafficCarArt" aria-hidden="true"></div>
           </div>
+          <div class="ct-speech ct-speech-left">
+            <button type="button" class="ct-listen-btn" id="townTrafficRepeat" aria-label="다시 듣기"><span aria-hidden="true">🔊</span> 들어보기</button>
+            <div class="ct-speech-bubble" id="townTrafficSpeech">신호를 잘 보고 출발해요!</div>
+          </div>
+          <div class="ct-badge-pill" id="townTrafficBadge" aria-live="polite">1 / 6</div>
+          <div class="ct-principle-banner" id="townTrafficPrinciple" hidden></div>
+          <div class="ct-fly-layer" id="townTrafficFly" aria-hidden="true"></div>
           <div class="ct-burst-layer" id="townTrafficBurst" aria-hidden="true"></div>
         </div>
-        <div class="ct-traffic-panel">
-          <div class="ct-prompt-card">
-            <span class="ct-prompt-icon" id="townTrafficPromptIcon" aria-hidden="true"></span>
-            <div class="ct-prompt-text">
-              <p class="ct-kicker" id="townTrafficKicker">어떻게 해야 할까?</p>
-              <h3 id="townTrafficPrompt">빨간불이야! 자동차를 멈춰 주세요!</h3>
-              <p class="ct-sub" id="townTrafficHint">아래에서 알맞은 버튼을 한 번 눌러 보자!</p>
-            </div>
-          </div>
-          <div class="ct-traffic-actions" role="group" aria-label="운전 조작 고르기">
-            <button type="button" class="ct-action-btn ct-act-stop" id="townTrafficStop"><span class="ct-action-ic" aria-hidden="true">✋</span><span>정지</span><small>멈춰요</small></button>
-            <button type="button" class="ct-action-btn ct-act-go" id="townTrafficGo"><span class="ct-action-ic" aria-hidden="true">▶</span><span>출발</span><small>가요</small></button>
-            <button type="button" class="ct-action-btn ct-act-slow" id="townTrafficSlow"><span class="ct-action-ic" aria-hidden="true">🐢</span><span>천천히</span><small>조심조심</small></button>
-          </div>
+        <div class="ct-traffic-actions" role="group" aria-label="운전 조작 고르기">
+          <button type="button" class="ct-action-btn ct-act-stop" id="townTrafficStop"><span class="ct-action-ic" aria-hidden="true">✋</span><span>멈춰요</span><small>정지</small></button>
+          <button type="button" class="ct-action-btn ct-act-slow" id="townTrafficSlow"><span class="ct-action-ic" aria-hidden="true">🐢</span><span>천천히</span><small>조심조심</small></button>
+          <button type="button" class="ct-action-btn ct-act-go" id="townTrafficGo"><span class="ct-action-ic" aria-hidden="true">▶</span><span>출발!</span><small>가요</small></button>
         </div>
       </div>
     </div>
@@ -1260,18 +1283,8 @@
       </div>
     </div>
     <div class="ct-game-view" id="townCleanerGameView" hidden>
-      <div class="ct-stage ct-cleaner-stage" id="townCleanerStage">
-        <div class="ct-backdrop" id="townCleanerBackdrop" aria-hidden="true"></div>
-        <div class="ct-car ct-cleaner-truck" id="townCleanerTruck" data-mood="smile">
-          <div class="ct-car-art" id="townCleanerTruckArt" aria-hidden="true"></div>
-        </div>
-        <div class="ct-pickup-item" id="townCleanerItem" aria-hidden="true"></div>
-        <div class="ct-fly-layer" id="townCleanerFly" aria-hidden="true"></div>
-        <div class="ct-burst-layer" id="townCleanerBurst" aria-hidden="true"></div>
-        <div class="ct-cleaner-friends" id="townCleanerFriends" aria-hidden="true"></div>
-      </div>
-      <div class="ct-cleaner-panel">
-        <div class="ct-prompt-card ct-cleaner-prompt">
+      <div class="ct-cleaner-wrap">
+        <div class="ct-mission ct-prompt-card" id="townCleanerMission">
           <span class="ct-prompt-icon" id="townCleanerPromptIcon" aria-hidden="true"></span>
           <div class="ct-prompt-text">
             <p class="ct-kicker" id="townCleanerKicker">어느 수거함에 넣을까?</p>
@@ -1279,11 +1292,35 @@
             <p class="ct-sub" id="townCleanerHint">아래 수거함을 한 번 눌러 보자!</p>
           </div>
         </div>
-        <div class="ct-bins" id="townCleanerBins" role="group" aria-label="분리수거함 고르기">
-          <button type="button" class="ct-bin ct-bin-paper" data-bin="paper"><span class="ct-bin-icon" data-ct-bin="paper" aria-hidden="true"></span><span class="ct-bin-name">종이</span><small>신문지 · 상자</small></button>
-          <button type="button" class="ct-bin ct-bin-plastic" data-bin="plastic"><span class="ct-bin-icon" data-ct-bin="plastic" aria-hidden="true"></span><span class="ct-bin-name">플라스틱</span><small>페트병 · 용기</small></button>
-          <button type="button" class="ct-bin ct-bin-can" data-bin="can"><span class="ct-bin-icon" data-ct-bin="can" aria-hidden="true"></span><span class="ct-bin-name">캔</span><small>음료 · 알루미늄</small></button>
+        <div class="ct-stage ct-cleaner-stage" id="townCleanerStage">
+          <div class="ct-backdrop" id="townCleanerBackdrop" aria-hidden="true"></div>
+          <div class="ct-cleaner-scene">
+            <div class="ct-clean-road-motion" aria-hidden="true"></div>
+            <div class="ct-car ct-cleaner-truck" id="townCleanerTruck" data-mood="smile">
+              <div class="ct-car-art" id="townCleanerTruckArt" aria-hidden="true"></div>
+              <div class="ct-truck-load" id="townCleanerTruckLoad" aria-hidden="true"></div>
+            </div>
+            <div class="ct-cleaner-friends" id="townCleanerFriends" aria-hidden="true"></div>
+          </div>
+          <div class="ct-speech ct-speech-left">
+            <button type="button" class="ct-listen-btn" id="townCleanerRepeat" aria-label="다시 듣기"><span aria-hidden="true">🔊</span> 들어보기</button>
+            <div class="ct-speech-bubble" id="townCleanerSpeech">종이는 파란 통에 쏙!</div>
+          </div>
+          <div class="ct-badge-pill" id="townCleanerBadge" aria-live="polite">0 / 3</div>
+          <div class="ct-bins" id="townCleanerBins" role="group" aria-label="분리수거함 고르기">
+            <button type="button" class="ct-bin ct-bin-paper" data-bin="paper"><span class="ct-bin-count" data-bin-count="paper" hidden>0</span><span class="ct-bin-icon" data-ct-bin="paper" aria-hidden="true"></span><span class="ct-bin-name">종이</span><small>신문지 · 상자 · 봉투</small><span class="ct-bin-stack" data-bin-stack="paper" aria-hidden="true"></span></button>
+            <button type="button" class="ct-bin ct-bin-plastic" data-bin="plastic"><span class="ct-bin-count" data-bin-count="plastic" hidden>0</span><span class="ct-bin-icon" data-ct-bin="plastic" aria-hidden="true"></span><span class="ct-bin-name">플라스틱</span><small>페트병 · 용기</small><span class="ct-bin-stack" data-bin-stack="plastic" aria-hidden="true"></span></button>
+            <button type="button" class="ct-bin ct-bin-can" data-bin="can"><span class="ct-bin-count" data-bin-count="can" hidden>0</span><span class="ct-bin-icon" data-ct-bin="can" aria-hidden="true"></span><span class="ct-bin-name">캔</span><small>음료 · 알루미늄</small><span class="ct-bin-stack" data-bin-stack="can" aria-hidden="true"></span></button>
+          </div>
+          <div class="ct-tray-wrap">
+            <span class="ct-tray-label">쓰레기</span>
+            <div class="ct-tray ct-tray-purple ct-trash-ground" id="townCleanerGround" role="group" aria-label="분리배출할 물건 고르기"></div>
+          </div>
+          <div class="ct-fly-layer" id="townCleanerFly" aria-hidden="true"></div>
+          <div class="ct-burst-layer" id="townCleanerBurst" aria-hidden="true"></div>
+          <div class="ct-clean-banner" id="townCleanerBanner" hidden>✨ 우리 동네가 깨끗해졌어! ✨</div>
         </div>
+        <div class="ct-rule-tip" id="townCleanerRule"><span aria-hidden="true">📌</span> <span id="townCleanerRuleText">분리배출 약속: 우유팩과 종이컵은 일반 종이와 따로 모아요!</span></div>
       </div>
     </div>
   </section>
@@ -1298,6 +1335,18 @@
     <p class="reward-sub" id="rewardSub"></p>
     <div class="reward-sticker" id="rewardSticker"></div>
     <div class="reward-buttons" id="rewardButtons"></div>
+  </div>
+</div>
+
+<!-- ===================== 자동차 마을 스티커 도감 ===================== -->
+<div class="overlay ct-book-overlay" id="ctStickerOverlay" hidden>
+  <div class="ct-book-card" role="dialog" aria-modal="true" aria-labelledby="ctStickerBookTitle">
+    <button type="button" class="ct-book-close" id="ctStickerClose" aria-label="닫기">✕</button>
+    <p class="ct-book-kicker">자동차 마을</p>
+    <h2 id="ctStickerBookTitle">⭐ 내 스티커 도감</h2>
+    <p class="ct-book-sub" id="ctStickerSub">별을 모으고 자동차 마을 스티커를 모아 보자!</p>
+    <div class="ct-book-grid" id="ctStickerGrid"></div>
+    <button type="button" class="btn primary ct-book-ok" id="ctStickerOk">확인</button>
   </div>
 </div>
 
