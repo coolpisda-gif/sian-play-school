@@ -6460,38 +6460,38 @@ function dotListen() {
 }
 
 const COLORING_PAGES = [
-  { id: "dino", name: "공룡", cat: "동물", path: "M 46 213 C 72.6 193.5 100.9 181.1 127.4 172.3 L 134.5 135.1 L 154 156.3 L 175.2 120.9 L 196.5 149.2 L 215.9 122.7 L 235.4 145.7 C 242.5 103.2 263.7 78.4 290.3 74.9 C 325.7 73.1 354 103.2 354 140.4 C 354 172.3 329.2 195.3 295.6 200.6 C 288.5 202.3 281.4 213 276.1 225.4 C 279.7 243.1 279.7 262.5 269 276.7 C 274.3 287.3 272.6 305 262 315.6 C 253.1 326.3 231.9 328 219.5 320.9 C 212.4 315.6 210.6 306.8 212.4 297.9 L 196.5 297.9 C 196.5 312.1 185.8 324.5 168.1 324.5 C 152.2 324.5 139.8 313.9 139.8 299.7 C 122.1 283.8 113.3 262.5 115 239.5 C 95.6 236 70.8 227.1 46 213 Z", detail: "<path class=\"dot-detail-line\" d=\"M 291.2 115.6 A 11.5 11.5 0 1 1 314.2 115.6 A 11.5 11.5 0 1 1 291.2 115.6 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 300 117.4 A 4.4 4.4 0 1 1 308.9 117.4 A 4.4 4.4 0 1 1 300 117.4 Z\"/><path class=\"dot-detail-line\" d=\"M 302.7 159.9 Q 318.6 172.3 334.5 158.1\"/><path class=\"dot-detail-line\" d=\"M 141.6 225.4 Q 187.6 246.6 240.7 218.3\"/><path class=\"dot-detail-line\" d=\"M 132.7 253.7 Q 187.6 278.5 247.8 248.4\"/><path class=\"dot-detail-line\" d=\"M 139.8 282 Q 191.1 305 246 276.7\"/><path class=\"dot-detail-line\" d=\"M 240.7 214.7 Q 258.4 225.4 251.3 243.1\"/><path class=\"dot-detail-line\" d=\"M 161.1 301.5 L 158.4 313.9\"/><path class=\"dot-detail-line\" d=\"M 179.6 301.5 L 181.4 313.9\"/><path class=\"dot-detail-line\" d=\"M 228.3 299.7 L 227.4 313.9\"/><path class=\"dot-detail-line\" d=\"M 248.7 301.5 L 250.4 313.9\"/>" },
-  { id: "ball", name: "축구공", cat: "운동", path: "M 200 50 A 150 150 0 1 1 199.99 350 A 150 150 0 1 1 200 50 Z", detail: "<path class=\"dot-detail-line\" d=\"M 200 145 L 252.3 183 L 232.3 244.5 L 167.7 244.5 L 147.7 183 Z\"/><path class=\"dot-detail-line\" d=\"M 200 145 L 200 50\"/><path class=\"dot-detail-line\" d=\"M 252.3 183 L 342.7 153.6\"/><path class=\"dot-detail-line\" d=\"M 232.3 244.5 L 288.2 321.4\"/><path class=\"dot-detail-line\" d=\"M 167.7 244.5 L 111.8 321.4\"/><path class=\"dot-detail-line\" d=\"M 147.7 183 L 57.3 153.6\"/><path class=\"dot-detail-line\" d=\"M 237 149 L 221.8 102.1 L 261.7 73.1 L 301.7 102.1 L 286.4 149 Z\"/><path class=\"dot-detail-line\" d=\"M 259.9 219.5 L 299.9 190.4 L 339.8 219.5 L 324.5 266.4 L 275.2 266.4 Z\"/><path class=\"dot-detail-line\" d=\"M 200 263 L 239.9 292 L 224.7 339 L 175.3 339 L 160.1 292 Z\"/><path class=\"dot-detail-line\" d=\"M 140.1 219.5 L 124.8 266.4 L 75.5 266.4 L 60.2 219.5 L 100.1 190.4 Z\"/><path class=\"dot-detail-line\" d=\"M 163 149 L 113.6 149 L 98.3 102.1 L 138.3 73.1 L 178.2 102.1 Z\"/>" },
-  { id: "car", name: "자동차", cat: "탈것", path: "M 46 248.8 L 46 218 C 46 197.4 61.4 187.2 85.4 183.7 L 112.8 180.3 C 136.7 129 184.6 110.1 241.1 110.1 C 287.3 110.1 318.1 135.8 335.3 173.5 L 345.5 187.2 C 354.1 192.3 355.8 206 352.4 218 L 349 248.8 L 316.4 248.8 A 41.1 41.1 0 1 1 234.3 248.8 L 136.7 248.8 A 41.1 41.1 0 1 1 54.6 248.8 Z", detail: "<path class=\"dot-detail-line\" d=\"M 147 175.2 L 164.1 141 L 215.4 127.3 L 218.9 175.2 Z\"/><path class=\"dot-detail-line\" d=\"M 232.6 175.2 L 237.7 129 L 273.6 132.4 L 314.7 168.3 L 310.4 175.2 Z\"/><path class=\"dot-detail-line\" d=\"M 225.7 182 L 224 236.8\"/><path class=\"dot-detail-line\" d=\"M 143.6 183.7 L 140.1 235.1\"/><path class=\"dot-detail-line\" d=\"M 237.7 195.7 L 256.5 195.7\"/><path class=\"dot-detail-line\" d=\"M 152.1 197.4 L 170.9 197.4\"/><path class=\"dot-detail-line\" d=\"M 72.5 248.8 A 23.1 23.1 0 1 1 118.7 248.8 A 23.1 23.1 0 1 1 72.5 248.8 Z\"/><path class=\"dot-detail-line\" d=\"M 252.2 248.8 A 23.1 23.1 0 1 1 298.5 248.8 A 23.1 23.1 0 1 1 252.2 248.8 Z\"/><path class=\"dot-detail-line\" d=\"M 86.2 248.8 A 9.4 9.4 0 1 1 105 248.8 A 9.4 9.4 0 1 1 86.2 248.8 Z\"/><path class=\"dot-detail-line\" d=\"M 265.9 248.8 A 9.4 9.4 0 1 1 284.8 248.8 A 9.4 9.4 0 1 1 265.9 248.8 Z\"/><path class=\"dot-detail-line\" d=\"M 328.4 200.9 A 7.7 7.7 0 1 1 343.8 200.9 A 7.7 7.7 0 1 1 328.4 200.9 Z\"/>" },
-  { id: "train", name: "기차", cat: "탈것", path: "M 52 176 L 214 176 C 226.2 176 236 185.8 236 198 L 236 266 C 236 278.2 226.2 288 214 288 L 52 288 C 39.8 288 30 278.2 30 266 L 30 198 C 30 185.8 39.8 176 52 176 ZM 246 116 L 350 116 C 361 116 370 125 370 136 L 370 268 C 370 279 361 288 350 288 L 246 288 C 235 288 226 279 226 268 L 226 136 C 226 125 235 116 246 116 ZM 228 92 L 368 92 C 375.7 92 382 98.3 382 106 L 382 114 C 382 121.7 375.7 128 368 128 L 228 128 C 220.3 128 214 121.7 214 114 L 214 106 C 214 98.3 220.3 92 228 92 ZM 80 112 L 106 112 C 111.5 112 116 116.5 116 122 L 116 172 C 116 177.5 111.5 182 106 182 L 80 182 C 74.5 182 70 177.5 70 172 L 70 122 C 70 116.5 74.5 112 80 112 ZM 67 94 L 119 94 C 125.1 94 130 98.9 130 105 L 130 109 C 130 115.1 125.1 120 119 120 L 67 120 C 60.9 120 56 115.1 56 109 L 56 105 C 56 98.9 60.9 94 67 94 ZM 70 300 A 38 38 0 1 1 146 300 A 38 38 0 1 1 70 300 ZM 156 300 A 38 38 0 1 1 232 300 A 38 38 0 1 1 156 300 ZM 274 300 A 26 26 0 1 1 326 300 A 26 26 0 1 1 274 300 Z", detail: "<path class=\"dot-detail-line\" d=\"M 264 140 L 332 140 C 338.6 140 344 145.4 344 152 L 344 194 C 344 200.6 338.6 206 332 206 L 264 206 C 257.4 206 252 200.6 252 194 L 252 152 C 252 145.4 257.4 140 264 140 Z\"/><path class=\"dot-detail-line\" d=\"M 298 140 L 298 206\"/><path class=\"dot-detail-line\" d=\"M 84 190 L 84 274\"/><path class=\"dot-detail-line\" d=\"M 140 190 L 140 274\"/><path class=\"dot-detail-line\" d=\"M 196 190 L 196 274\"/><path class=\"dot-detail-line\" d=\"M 91 300 A 17 17 0 1 1 125 300 A 17 17 0 1 1 91 300 Z\"/><path class=\"dot-detail-line\" d=\"M 177 300 A 17 17 0 1 1 211 300 A 17 17 0 1 1 177 300 Z\"/><path class=\"dot-detail-line\" d=\"M 289 300 A 11 11 0 1 1 311 300 A 11 11 0 1 1 289 300 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 296 300 A 4 4 0 1 1 304 300 A 4 4 0 1 1 296 300 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 225 208 A 11 11 0 1 1 247 208 A 11 11 0 1 1 225 208 Z\"/><path class=\"dot-detail-line\" d=\"M 26 344 L 374 344\"/><path class=\"dot-detail-line\" d=\"M 44 352 L 356 352\"/><path class=\"dot-detail-line\" d=\"M 71 64 A 15 15 0 1 1 101 64 A 15 15 0 1 1 71 64 Z\"/><path class=\"dot-detail-line\" d=\"M 99 46 A 19 19 0 1 1 137 46 A 19 19 0 1 1 99 46 Z\"/><path class=\"dot-detail-line\" d=\"M 141 40 A 13 13 0 1 1 167 40 A 13 13 0 1 1 141 40 Z\"/><path class=\"dot-detail-line\" d=\"M 46 210 L 230 210\"/><path class=\"dot-detail-line\" d=\"M 46 250 L 230 250\"/>" },
-  { id: "excavator", name: "포크레인", cat: "탈것", path: "M 63 282 L 249 282 C 263.9 282 276 294.1 276 309 L 276 309 C 276 323.9 263.9 336 249 336 L 63 336 C 48.1 336 36 323.9 36 309 L 36 309 C 36 294.1 48.1 282 63 282 ZM 132 198 L 244 198 C 255 198 264 207 264 218 L 264 272 C 264 283 255 292 244 292 L 132 292 C 121 292 112 283 112 272 L 112 218 C 112 207 121 198 132 198 ZM 192 126 L 252 126 C 260.8 126 268 133.2 268 142 L 268 214 C 268 222.8 260.8 230 252 230 L 192 230 C 183.2 230 176 222.8 176 214 L 176 142 C 176 133.2 183.2 126 192 126 ZM 214 214 L 338 128 L 362 158 L 250 258 ZM 342 156 L 394 194 L 370 218 L 322 176 ZM 356 214 L 398 228 L 388 282 L 340 268 Z", detail: "<path class=\"dot-detail-line\" d=\"M 203 142 L 241 142 C 246 142 250 146 250 151 L 250 179 C 250 184 246 188 241 188 L 203 188 C 198 188 194 184 194 179 L 194 151 C 194 146 198 142 203 142 Z\"/><path class=\"dot-detail-line\" d=\"M 222 142 L 222 188\"/><path class=\"dot-detail-line\" d=\"M 58 309 A 18 18 0 1 1 94 309 A 18 18 0 1 1 58 309 Z\"/><path class=\"dot-detail-line\" d=\"M 102 309 A 18 18 0 1 1 138 309 A 18 18 0 1 1 102 309 Z\"/><path class=\"dot-detail-line\" d=\"M 146 309 A 18 18 0 1 1 182 309 A 18 18 0 1 1 146 309 Z\"/><path class=\"dot-detail-line\" d=\"M 190 309 A 18 18 0 1 1 226 309 A 18 18 0 1 1 190 309 Z\"/><path class=\"dot-detail-line\" d=\"M 226 309 A 18 18 0 1 1 262 309 A 18 18 0 1 1 226 309 Z\"/><path class=\"dot-detail-line\" d=\"M 215 232 A 13 13 0 1 1 241 232 A 13 13 0 1 1 215 232 Z\"/><path class=\"dot-detail-line\" d=\"M 332 160 A 12 12 0 1 1 356 160 A 12 12 0 1 1 332 160 Z\"/><path class=\"dot-detail-line\" d=\"M 372 232 L 392 236\"/><path class=\"dot-detail-line\" d=\"M 366 250 L 388 254\"/><path class=\"dot-detail-line\" d=\"M 360 266 L 382 272\"/><path class=\"dot-detail-line\" d=\"M 150 226 L 236 226\"/><path class=\"dot-detail-line\" d=\"M 196.1 220.4 A 34 34 0 0 1 259.9 220.4\"/>" },
-  { id: "firetruck", name: "소방차", cat: "탈것", path: "M 50 186 L 248 186 C 259 186 268 195 268 206 L 268 284 C 268 295 259 304 248 304 L 50 304 C 39 304 30 295 30 284 L 30 206 C 30 195 39 186 50 186 ZM 270 136 L 352 136 C 364.2 136 374 145.8 374 158 L 374 282 C 374 294.2 364.2 304 352 304 L 270 304 C 257.8 304 248 294.2 248 282 L 248 158 C 248 145.8 257.8 136 270 136 ZM 304 110 L 328 110 C 334.6 110 340 115.4 340 122 L 340 126 C 340 132.6 334.6 138 328 138 L 304 138 C 297.4 138 292 132.6 292 126 L 292 122 C 292 115.4 297.4 110 304 110 ZM 66 308 A 36 36 0 1 1 138 308 A 36 36 0 1 1 66 308 ZM 266 308 A 36 36 0 1 1 338 308 A 36 36 0 1 1 266 308 Z", detail: "<path class=\"dot-detail-line\" d=\"M 280 158 L 340 158 C 345.5 158 350 162.5 350 168 L 350 202 C 350 207.5 345.5 212 340 212 L 280 212 C 274.5 212 270 207.5 270 202 L 270 168 C 270 162.5 274.5 158 280 158 Z\"/><path class=\"dot-detail-line\" d=\"M 310 158 L 310 212\"/><path class=\"dot-detail-line\" d=\"M 50 230 L 246 230\"/><path class=\"dot-detail-line\" d=\"M 50 262 L 246 262\"/><path class=\"dot-detail-line\" d=\"M 60 160 L 258 116\"/><path class=\"dot-detail-line\" d=\"M 60 180 L 258 138\"/><path class=\"dot-detail-line\" d=\"M 92 166 L 98 184\"/><path class=\"dot-detail-line\" d=\"M 132 154 L 138 172\"/><path class=\"dot-detail-line\" d=\"M 172 144 L 178 162\"/><path class=\"dot-detail-line\" d=\"M 212 132 L 218 150\"/><path class=\"dot-detail-line\" d=\"M 86 308 A 16 16 0 1 1 118 308 A 16 16 0 1 1 86 308 Z\"/><path class=\"dot-detail-line\" d=\"M 286 308 A 16 16 0 1 1 318 308 A 16 16 0 1 1 286 308 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 97 308 A 5 5 0 1 1 107 308 A 5 5 0 1 1 97 308 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 297 308 A 5 5 0 1 1 307 308 A 5 5 0 1 1 297 308 Z\"/><path class=\"dot-detail-line\" d=\"M 350 244 A 10 10 0 1 1 370 244 A 10 10 0 1 1 350 244 Z\"/><path class=\"dot-detail-line\" d=\"M 46 196 L 234 196 C 237.3 196 240 198.7 240 202 L 240 206 C 240 209.3 237.3 212 234 212 L 46 212 C 42.7 212 40 209.3 40 206 L 40 202 C 40 198.7 42.7 196 46 196 Z\"/>" },
-  { id: "plane", name: "비행기", cat: "탈것", path: "M 46 212 A 150 46 0 1 1 346 212 A 150 46 0 1 1 46 212 ZM 150 190 L 74 86 L 128 86 L 232 190 ZM 232 234 L 134 338 L 80 338 L 150 234 ZM 300 186 L 360 118 L 378 146 L 342 204 ZM 318 222 L 382 250 L 360 270 L 304 246 ZM 14 212 A 34 34 0 1 1 82 212 A 34 34 0 1 1 14 212 Z", detail: "<path class=\"dot-detail-line\" d=\"M 28 212 A 20 20 0 1 1 68 212 A 20 20 0 1 1 28 212 Z\"/><path class=\"dot-detail-line\" d=\"M 48 178 L 48 246\"/><path class=\"dot-detail-line\" d=\"M 14 212 L 82 212\"/><path class=\"dot-detail-line\" d=\"M 109 196 A 11 11 0 1 1 131 196 A 11 11 0 1 1 109 196 Z\"/><path class=\"dot-detail-line\" d=\"M 147 190 A 11 11 0 1 1 169 190 A 11 11 0 1 1 147 190 Z\"/><path class=\"dot-detail-line\" d=\"M 185 184 A 11 11 0 1 1 207 184 A 11 11 0 1 1 185 184 Z\"/><path class=\"dot-detail-line\" d=\"M 223 178 A 11 11 0 1 1 245 178 A 11 11 0 1 1 223 178 Z\"/><path class=\"dot-detail-line\" d=\"M 150 122 L 210 122\"/><path class=\"dot-detail-line\" d=\"M 168 122 L 192 190\"/><path class=\"dot-detail-line\" d=\"M 156.2 235 A 46 46 0 0 1 156.2 189\"/><path class=\"dot-detail-line\" d=\"M 300 186 L 330 172\"/><path class=\"dot-detail-line\" d=\"M 304 232 L 330 242\"/>" },
-  { id: "rocket", name: "로켓", cat: "우주", path: "M 200 26 C 242 66 250 148 242 252 L 158 252 C 150 148 158 66 200 26 ZM 164 272 L 100 312 L 88 286 L 160 196 ZM 240 196 L 312 286 L 300 312 L 236 272 ZM 200 254 C 232 296 226 336 200 374 C 174 336 168 296 200 254 ZM 184 250 L 216 250 C 220.4 250 224 253.6 224 258 L 224 268 C 224 272.4 220.4 276 216 276 L 184 276 C 179.6 276 176 272.4 176 268 L 176 258 C 176 253.6 179.6 250 184 250 Z", detail: "<path class=\"dot-detail-line\" d=\"M 166 138 A 34 34 0 1 1 234 138 A 34 34 0 1 1 166 138 Z\"/><path class=\"dot-detail-line\" d=\"M 181 138 A 19 19 0 1 1 219 138 A 19 19 0 1 1 181 138 Z\"/><path class=\"dot-detail-line\" d=\"M 150 200 L 250 200\"/><path class=\"dot-detail-line\" d=\"M 152 224 L 248 224\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 58 70 A 8 8 0 1 1 74 70 A 8 8 0 1 1 58 70 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 320 58 A 10 10 0 1 1 340 58 A 10 10 0 1 1 320 58 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 69 330 A 7 7 0 1 1 83 330 A 7 7 0 1 1 69 330 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 318 320 A 8 8 0 1 1 334 320 A 8 8 0 1 1 318 320 Z\"/><path class=\"dot-detail-line\" d=\"M 104 292 L 120 300\"/><path class=\"dot-detail-line\" d=\"M 296 292 L 280 300\"/><path class=\"dot-detail-line\" d=\"M 186 320 C 188.3 325 195.3 350 200 350 C 204.7 350 211.7 325 214 320\"/>" },
-  { id: "saturn", name: "토성", cat: "우주", path: "M 104 192 A 96 96 0 1 1 296 192 A 96 96 0 1 1 104 192 ZM 37 268.6 A 168 42 -14 1 1 363 187.4 A 168 42 -14 1 1 37 268.6 ZM 66 58 L 72.5 75.1 L 90.7 76 L 76.5 87.4 L 81.3 105 L 66 95 L 50.7 105 L 55.5 87.4 L 41.3 76 L 59.5 75.1 ZM 338 54 L 343.9 69.9 L 360.8 70.6 L 347.5 81.1 L 352.1 97.4 L 338 88 L 323.9 97.4 L 328.5 81.1 L 315.2 70.6 L 332.1 69.9 ZM 340 316 L 345.3 330.7 L 360.9 331.2 L 348.6 340.8 L 352.9 355.8 L 340 347 L 327.1 355.8 L 331.4 340.8 L 319.1 331.2 L 334.7 330.7 ZM 64 322 L 68.7 333.5 L 81.1 334.4 L 71.6 342.5 L 74.6 354.6 L 64 348 L 53.4 354.6 L 56.4 342.5 L 46.9 334.4 L 59.3 333.5 Z", detail: "<path class=\"dot-detail-line\" d=\"M 104 192 A 96 96 0 1 1 296 192 A 96 96 0 1 1 104 192 Z\"/>M 37 268.6 A 168 42 -14 1 1 363 187.4 A 168 42 -14 1 1 37 268.6 Z<path class=\"dot-detail-line\" d=\"M 348.7 259.6 A 152 152 0 0 1 51.3 259.6\"/><path class=\"dot-detail-line\" d=\"M 51.3 196.4 A 152 152 0 0 1 348.7 196.4\"/><path class=\"dot-detail-line\" d=\"M 151 158 A 17 17 0 1 1 185 158 A 17 17 0 1 1 151 158 Z\"/><path class=\"dot-detail-line\" d=\"M 224 204 A 12 12 0 1 1 248 204 A 12 12 0 1 1 224 204 Z\"/><path class=\"dot-detail-line\" d=\"M 161 230 A 9 9 0 1 1 179 230 A 9 9 0 1 1 161 230 Z\"/><path class=\"dot-detail-line\" d=\"M 112 150 C 116.7 143.7 127.7 119.7 140 112 C 152.3 104.3 178.3 105.3 186 104\"/>" },
-  { id: "ufo", name: "비행접시", cat: "우주", path: "M 38 232 A 162 44 0 1 1 362 232 A 162 44 0 1 1 38 232 ZM 116 190 A 84 66 0 1 1 284 190 A 84 66 0 1 1 116 190 ZM 186 98 A 14 14 0 1 1 214 98 A 14 14 0 1 1 186 98 ZM 82 300 A 16 16 0 1 1 114 300 A 16 16 0 1 1 82 300 ZM 138 322 A 20 20 0 1 1 178 322 A 20 20 0 1 1 138 322 ZM 222 322 A 20 20 0 1 1 262 322 A 20 20 0 1 1 222 322 ZM 286 300 A 16 16 0 1 1 318 300 A 16 16 0 1 1 286 300 Z", detail: "<path class=\"dot-detail-line\" d=\"M 116 190 A 84 84 0 0 1 284 190\"/><path class=\"dot-detail-line\" d=\"M 200 98 L 200 124\"/><path class=\"dot-detail-line\" d=\"M 174 172 A 26 26 0 1 1 226 172 A 26 26 0 1 1 174 172 Z\"/><path class=\"dot-detail-line\" d=\"M 103 226 A 9 9 0 1 1 121 226 A 9 9 0 1 1 103 226 Z\"/><path class=\"dot-detail-line\" d=\"M 147 242 A 9 9 0 1 1 165 242 A 9 9 0 1 1 147 242 Z\"/><path class=\"dot-detail-line\" d=\"M 191 248 A 9 9 0 1 1 209 248 A 9 9 0 1 1 191 248 Z\"/><path class=\"dot-detail-line\" d=\"M 235 242 A 9 9 0 1 1 253 242 A 9 9 0 1 1 235 242 Z\"/><path class=\"dot-detail-line\" d=\"M 279 226 A 9 9 0 1 1 297 226 A 9 9 0 1 1 279 226 Z\"/><path class=\"dot-detail-line\" d=\"M 88 200 C 95 198 118 189.7 130 188 C 142 186.3 155 189.7 160 190\"/><path class=\"dot-detail-line\" d=\"M 312 200 C 305 198 282 189.7 270 188 C 258 186.3 245 189.7 240 190\"/>" },
-  { id: "cat", name: "고양이", cat: "동물", path: "M 78 246 A 122 108 0 1 1 322 246 A 122 108 0 1 1 78 246 ZM 96 196 L 88 66 L 186 146 ZM 214 146 L 312 66 L 304 196 Z", detail: "<path class=\"dot-detail-line\" d=\"M 104 176 L 100 94 L 164 142\"/><path class=\"dot-detail-line\" d=\"M 296 176 L 300 94 L 236 142\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 144 238 A 12 12 0 1 1 168 238 A 12 12 0 1 1 144 238 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 155.8 234.4 A 3.6 3.6 0 1 1 163 234.4 A 3.6 3.6 0 1 1 155.8 234.4 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 232 238 A 12 12 0 1 1 256 238 A 12 12 0 1 1 232 238 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 243.8 234.4 A 3.6 3.6 0 1 1 251 234.4 A 3.6 3.6 0 1 1 243.8 234.4 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 187 272 A 13 9 0 1 1 213 272 A 13 9 0 1 1 187 272 Z\"/><path class=\"dot-detail-line\" d=\"M 164 286 C 170 288.5 188 301.1 200 301.1 C 212 301.1 230 288.5 236 286\"/><path class=\"dot-detail-line\" d=\"M 126 262 L 60 246\"/><path class=\"dot-detail-line\" d=\"M 126 272 L 58 276\"/><path class=\"dot-detail-line\" d=\"M 126 282 L 64 304\"/><path class=\"dot-detail-line\" d=\"M 274 262 L 340 246\"/><path class=\"dot-detail-line\" d=\"M 274 272 L 342 276\"/><path class=\"dot-detail-line\" d=\"M 274 282 L 336 304\"/><path class=\"dot-detail-line\" d=\"M 115 280 A 13 9 0 1 1 141 280 A 13 9 0 1 1 115 280 Z\"/><path class=\"dot-detail-line\" d=\"M 259 280 A 13 9 0 1 1 285 280 A 13 9 0 1 1 259 280 Z\"/>" },
-  { id: "dog", name: "강아지", cat: "동물", path: "M 84 244 A 116 104 0 1 1 316 244 A 116 104 0 1 1 84 244 ZM 52.3 204.2 A 46 86 -18 1 1 139.7 175.8 A 46 86 -18 1 1 52.3 204.2 ZM 260.3 175.8 A 46 86 18 1 1 347.7 204.2 A 46 86 18 1 1 260.3 175.8 ZM 134 292 A 66 50 0 1 1 266 292 A 66 50 0 1 1 134 292 Z", detail: "<path class=\"dot-detail-line\" d=\"M 79.2 203.4 A 24 56 -18 1 1 124.8 188.6 A 24 56 -18 1 1 79.2 203.4 Z\"/><path class=\"dot-detail-line\" d=\"M 275.2 188.6 A 24 56 18 1 1 320.8 203.4 A 24 56 18 1 1 275.2 188.6 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 147 224 A 11 11 0 1 1 169 224 A 11 11 0 1 1 147 224 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 157.8 220.7 A 3.3 3.3 0 1 1 164.4 220.7 A 3.3 3.3 0 1 1 157.8 220.7 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 231 224 A 11 11 0 1 1 253 224 A 11 11 0 1 1 231 224 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 241.8 220.7 A 3.3 3.3 0 1 1 248.4 220.7 A 3.3 3.3 0 1 1 241.8 220.7 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 183 276 A 17 12 0 1 1 217 276 A 17 12 0 1 1 183 276 Z\"/><path class=\"dot-detail-line\" d=\"M 200 288 L 200 302\"/><path class=\"dot-detail-line\" d=\"M 170 314 C 172.7 315.7 181 326 186 324 C 191 322 197.7 305.7 200 302\"/><path class=\"dot-detail-line\" d=\"M 230 314 C 227.3 315.7 219 326 214 324 C 209 322 202.3 305.7 200 302\"/><path class=\"dot-detail-line\" d=\"M 186 330 C 188.3 333 195.3 348 200 348 C 204.7 348 211.7 333 214 330\"/><path class=\"dot-detail-line\" d=\"M 114 262 A 12 8 0 1 1 138 262 A 12 8 0 1 1 114 262 Z\"/><path class=\"dot-detail-line\" d=\"M 262 262 A 12 8 0 1 1 286 262 A 12 8 0 1 1 262 262 Z\"/>" },
-  { id: "rabbit", name: "토끼", cat: "동물", path: "M 96 262 A 104 94 0 1 1 304 262 A 104 94 0 1 1 96 262 ZM 118.4 127 A 36 92 -8 1 1 189.6 117 A 36 92 -8 1 1 118.4 127 ZM 210.4 117 A 36 92 8 1 1 281.6 127 A 36 92 8 1 1 210.4 117 Z", detail: "<path class=\"dot-detail-line\" d=\"M 137.2 128.4 A 17 62 -8 1 1 170.8 123.6 A 17 62 -8 1 1 137.2 128.4 Z\"/><path class=\"dot-detail-line\" d=\"M 229.2 123.6 A 17 62 8 1 1 262.8 128.4 A 17 62 8 1 1 229.2 123.6 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 149 246 A 11 11 0 1 1 171 246 A 11 11 0 1 1 149 246 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 159.8 242.7 A 3.3 3.3 0 1 1 166.4 242.7 A 3.3 3.3 0 1 1 159.8 242.7 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 229 246 A 11 11 0 1 1 251 246 A 11 11 0 1 1 229 246 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 239.8 242.7 A 3.3 3.3 0 1 1 246.4 242.7 A 3.3 3.3 0 1 1 239.8 242.7 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 188 270 L 212 270 L 200 280\"/><path class=\"dot-detail-line\" d=\"M 170 286 C 175 288.1 190 298.6 200 298.6 C 210 298.6 225 288.1 230 286\"/><path class=\"dot-detail-line\" d=\"M 158 278 L 96 266\"/><path class=\"dot-detail-line\" d=\"M 158 286 L 94 292\"/><path class=\"dot-detail-line\" d=\"M 242 278 L 304 266\"/><path class=\"dot-detail-line\" d=\"M 242 286 L 306 292\"/><path class=\"dot-detail-line\" d=\"M 115 282 A 13 9 0 1 1 141 282 A 13 9 0 1 1 115 282 Z\"/><path class=\"dot-detail-line\" d=\"M 259 282 A 13 9 0 1 1 285 282 A 13 9 0 1 1 259 282 Z\"/>" },
-  { id: "bear", name: "곰돌이", cat: "동물", path: "M 88 240 A 112 112 0 1 1 312 240 A 112 112 0 1 1 88 240 ZM 66 142 A 46 46 0 1 1 158 142 A 46 46 0 1 1 66 142 ZM 242 142 A 46 46 0 1 1 334 142 A 46 46 0 1 1 242 142 ZM 134 282 A 66 50 0 1 1 266 282 A 66 50 0 1 1 134 282 Z", detail: "<path class=\"dot-detail-line\" d=\"M 88 142 A 24 24 0 1 1 136 142 A 24 24 0 1 1 88 142 Z\"/><path class=\"dot-detail-line\" d=\"M 264 142 A 24 24 0 1 1 312 142 A 24 24 0 1 1 264 142 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 149 226 A 11 11 0 1 1 171 226 A 11 11 0 1 1 149 226 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 159.8 222.7 A 3.3 3.3 0 1 1 166.4 222.7 A 3.3 3.3 0 1 1 159.8 222.7 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 229 226 A 11 11 0 1 1 251 226 A 11 11 0 1 1 229 226 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 239.8 222.7 A 3.3 3.3 0 1 1 246.4 222.7 A 3.3 3.3 0 1 1 239.8 222.7 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 183 270 A 17 12 0 1 1 217 270 A 17 12 0 1 1 183 270 Z\"/><path class=\"dot-detail-line\" d=\"M 200 282 L 200 296\"/><path class=\"dot-detail-line\" d=\"M 172 306 C 174.3 307.7 181.3 317.7 186 316 C 190.7 314.3 197.7 299.3 200 296\"/><path class=\"dot-detail-line\" d=\"M 228 306 C 225.7 307.7 218.7 317.7 214 316 C 209.3 314.3 202.3 299.3 200 296\"/><path class=\"dot-detail-line\" d=\"M 116 258 A 12 8 0 1 1 140 258 A 12 8 0 1 1 116 258 Z\"/><path class=\"dot-detail-line\" d=\"M 260 258 A 12 8 0 1 1 284 258 A 12 8 0 1 1 260 258 Z\"/>" },
-  { id: "lion", name: "사자", cat: "동물", path: "M 62 224 A 138 138 0 1 1 338 224 A 138 138 0 1 1 62 224 ZM 154 96 A 46 46 0 1 1 246 96 A 46 46 0 1 1 154 96 ZM 229.2 120.4 A 46 46 0 1 1 321.2 120.4 A 46 46 0 1 1 229.2 120.4 ZM 275.7 184.4 A 46 46 0 1 1 367.7 184.4 A 46 46 0 1 1 275.7 184.4 ZM 275.7 263.6 A 46 46 0 1 1 367.7 263.6 A 46 46 0 1 1 275.7 263.6 ZM 229.2 327.6 A 46 46 0 1 1 321.2 327.6 A 46 46 0 1 1 229.2 327.6 ZM 154 352 A 46 46 0 1 1 246 352 A 46 46 0 1 1 154 352 ZM 78.8 327.6 A 46 46 0 1 1 170.8 327.6 A 46 46 0 1 1 78.8 327.6 ZM 32.3 263.6 A 46 46 0 1 1 124.3 263.6 A 46 46 0 1 1 32.3 263.6 ZM 32.3 184.4 A 46 46 0 1 1 124.3 184.4 A 46 46 0 1 1 32.3 184.4 ZM 78.8 120.4 A 46 46 0 1 1 170.8 120.4 A 46 46 0 1 1 78.8 120.4 Z", detail: "M 102 224 A 98 98 0 1 1 298 224 A 98 98 0 1 1 102 224 Z<path class=\"dot-detail-line\" d=\"M 116 160 A 26 26 0 1 1 168 160 A 26 26 0 1 1 116 160 Z\"/><path class=\"dot-detail-line\" d=\"M 232 160 A 26 26 0 1 1 284 160 A 26 26 0 1 1 232 160 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 155 212 A 11 11 0 1 1 177 212 A 11 11 0 1 1 155 212 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 165.8 208.7 A 3.3 3.3 0 1 1 172.4 208.7 A 3.3 3.3 0 1 1 165.8 208.7 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 223 212 A 11 11 0 1 1 245 212 A 11 11 0 1 1 223 212 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 233.8 208.7 A 3.3 3.3 0 1 1 240.4 208.7 A 3.3 3.3 0 1 1 233.8 208.7 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 184 240 L 216 240 L 200 254\"/><path class=\"dot-detail-line\" d=\"M 170 262 C 175 264.1 190 274.6 200 274.6 C 210 274.6 225 264.1 230 262\"/><path class=\"dot-detail-line\" d=\"M 150 250 L 84 238\"/><path class=\"dot-detail-line\" d=\"M 150 260 L 82 266\"/><path class=\"dot-detail-line\" d=\"M 250 250 L 316 238\"/><path class=\"dot-detail-line\" d=\"M 250 260 L 318 266\"/><path class=\"dot-detail-line\" d=\"M 170 248 L 160 262\"/><path class=\"dot-detail-line\" d=\"M 230 248 L 240 262\"/>" },
-  { id: "elephant", name: "코끼리", cat: "동물", path: "M 96 226 A 104 104 0 1 1 304 226 A 104 104 0 1 1 96 226 ZM 34.6 222.6 A 62 96 -8 1 1 157.4 205.4 A 62 96 -8 1 1 34.6 222.6 ZM 242.6 205.4 A 62 96 8 1 1 365.4 222.6 A 62 96 8 1 1 242.6 205.4 ZM 168 300 C 168 352 194 388 228 380 C 252 374 252 340 226 332 C 210 327 204 318 208 304 Z", detail: "<path class=\"dot-detail-line\" d=\"M 68.3 224.7 A 34 66 -8 1 1 135.7 215.3 A 34 66 -8 1 1 68.3 224.7 Z\"/><path class=\"dot-detail-line\" d=\"M 264.3 215.3 A 34 66 8 1 1 331.7 224.7 A 34 66 8 1 1 264.3 215.3 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 151 204 A 11 11 0 1 1 173 204 A 11 11 0 1 1 151 204 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 161.8 200.7 A 3.3 3.3 0 1 1 168.4 200.7 A 3.3 3.3 0 1 1 161.8 200.7 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 227 204 A 11 11 0 1 1 249 204 A 11 11 0 1 1 227 204 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 237.8 200.7 A 3.3 3.3 0 1 1 244.4 200.7 A 3.3 3.3 0 1 1 237.8 200.7 Z\"/><path class=\"dot-detail-line\" d=\"M 190 300 L 190 326\"/><path class=\"dot-detail-line\" d=\"M 210 300 L 210 326\"/><path class=\"dot-detail-line\" d=\"M 190 338 L 214 342\"/><path class=\"dot-detail-line\" d=\"M 192 354 L 218 358\"/><path class=\"dot-detail-line\" d=\"M 156 280 C 158.3 282.7 164.7 294 170 296 C 175.3 298 185 292.7 188 292\"/><path class=\"dot-detail-line\" d=\"M 244 280 C 241.7 282.7 235.3 294 230 296 C 224.7 298 215 292.7 212 292\"/><path class=\"dot-detail-line\" d=\"M 115 254 A 13 9 0 1 1 141 254 A 13 9 0 1 1 115 254 Z\"/><path class=\"dot-detail-line\" d=\"M 259 254 A 13 9 0 1 1 285 254 A 13 9 0 1 1 259 254 Z\"/>" },
-  { id: "fish", name: "물고기", cat: "동물", path: "M 52 204 C 104 128 204 100 286 146 C 320 164 344 190 360 204 C 344 218 320 244 286 262 C 204 308 104 280 52 204 ZM 330 204 L 388 148 L 388 260 ZM 149.7 132 A 58 34 -14 1 1 262.3 104 A 58 34 -14 1 1 149.7 132 ZM 146.3 269.8 A 46 26 18 1 1 233.7 298.2 A 46 26 18 1 1 146.3 269.8 Z", detail: "<path class=\"dot-detail-line\" d=\"M 121 188 A 19 19 0 1 1 159 188 A 19 19 0 1 1 121 188 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 135 188 A 9 9 0 1 1 153 188 A 9 9 0 1 1 135 188 Z\"/><path class=\"dot-detail-line\" d=\"M 135.7 226.6 A 40 40 0 0 1 84.3 226.6\"/><path class=\"dot-detail-line\" d=\"M 220 150 C 224.3 157.7 246 179.3 246 196 C 246 212.7 224.3 241 220 250\"/><path class=\"dot-detail-line\" d=\"M 256 160 C 259.7 166.7 278 186 278 200 C 278 214 259.7 236.7 256 244\"/><path class=\"dot-detail-line\" d=\"M 386 206 L 336 190\"/><path class=\"dot-detail-line\" d=\"M 386 206 L 344 206\"/><path class=\"dot-detail-line\" d=\"M 386 206 L 336 222\"/><path class=\"dot-detail-line\" d=\"M 84 222 C 88.3 225 100.7 237.3 110 240 C 119.3 242.7 135 238.3 140 238\"/><path class=\"dot-detail-line\" d=\"M 176 136 L 200 112\"/><path class=\"dot-detail-line\" d=\"M 204 132 L 226 106\"/>" },
-  { id: "whale", name: "고래", cat: "동물", path: "M 42 248 C 70 176 140 132 224 134 C 296 136 342 180 356 222 C 342 262 292 294 216 296 C 140 298 72 284 42 248 ZM 342 226 L 392 160 L 392 220 L 362 236 ZM 362 232 L 392 238 L 392 292 L 342 226 ZM 158.8 270.6 A 54 26 10 1 1 265.2 289.4 A 54 26 10 1 1 158.8 270.6 Z", detail: "<path class=\"dot-detail-line\" d=\"M 158.8 270.6 A 54 26 10 1 1 265.2 289.4 A 54 26 10 1 1 158.8 270.6 Z\"/><path class=\"dot-detail-line\" d=\"M 113 232 A 15 15 0 1 1 143 232 A 15 15 0 1 1 113 232 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 125 232 A 7 7 0 1 1 139 232 A 7 7 0 1 1 125 232 Z\"/><path class=\"dot-detail-line\" d=\"M 84 250 C 90 253 105.7 266 120 268 C 134.3 270 161.7 263 170 262\"/><path class=\"dot-detail-line\" d=\"M 150 286 L 176 296\"/><path class=\"dot-detail-line\" d=\"M 196 290 L 222 298\"/><path class=\"dot-detail-line\" d=\"M 244 288 L 266 294\"/><path class=\"dot-detail-line\" d=\"M 190 136 C 191.7 129.3 204 107 200 96 C 196 85 171.7 74.3 166 70\"/><path class=\"dot-detail-line\" d=\"M 200 136 C 201 130 199.7 109.3 206 100 C 212.3 90.7 232.7 83.3 238 80\"/><path class=\"dot-detail-line\" d=\"M 110 190 C 116.7 185 135 166.7 150 160 C 165 153.3 191.7 151.7 200 150\"/>" },
-  { id: "butterfly", name: "나비", cat: "동물", path: "M 174 210 A 26 112 0 1 1 226 210 A 26 112 0 1 1 174 210 ZM 49.2 175.4 A 86 76 -20 1 1 210.8 116.6 A 86 76 -20 1 1 49.2 175.4 ZM 189.2 116.6 A 86 76 20 1 1 350.8 175.4 A 86 76 20 1 1 189.2 116.6 ZM 83.9 270.5 A 64 60 14 1 1 208.1 301.5 A 64 60 14 1 1 83.9 270.5 ZM 191.9 301.5 A 64 60 -14 1 1 316.1 270.5 A 64 60 -14 1 1 191.9 301.5 ZM 156 72 A 10 10 0 1 1 176 72 A 10 10 0 1 1 156 72 ZM 224 72 A 10 10 0 1 1 244 72 A 10 10 0 1 1 224 72 Z", detail: "<path class=\"dot-detail-line\" d=\"M 200 100 L 176 78\"/><path class=\"dot-detail-line\" d=\"M 200 100 L 224 78\"/><path class=\"dot-detail-line\" d=\"M 90 140 A 22 22 0 1 1 134 140 A 22 22 0 1 1 90 140 Z\"/><path class=\"dot-detail-line\" d=\"M 266 140 A 22 22 0 1 1 310 140 A 22 22 0 1 1 266 140 Z\"/><path class=\"dot-detail-line\" d=\"M 132 288 A 16 16 0 1 1 164 288 A 16 16 0 1 1 132 288 Z\"/><path class=\"dot-detail-line\" d=\"M 236 288 A 16 16 0 1 1 268 288 A 16 16 0 1 1 236 288 Z\"/><path class=\"dot-detail-line\" d=\"M 86.8 161.7 A 46 34 -20 1 1 173.2 130.3 A 46 34 -20 1 1 86.8 161.7 Z\"/><path class=\"dot-detail-line\" d=\"M 226.8 130.3 A 46 34 20 1 1 313.2 161.7 A 46 34 20 1 1 226.8 130.3 Z\"/><path class=\"dot-detail-line\" d=\"M 200 120 L 200 300\"/><path class=\"dot-detail-line\" d=\"M 181.2 143.2 A 20 20 0 0 1 218.8 143.2\"/><path class=\"dot-detail-line\" d=\"M 181.2 183.2 A 20 20 0 0 1 218.8 183.2\"/><path class=\"dot-detail-line\" d=\"M 181.2 223.2 A 20 20 0 0 1 218.8 223.2\"/>" },
-  { id: "bee", name: "꿀벌", cat: "동물", path: "M 92 224 A 104 78 0 1 1 300 224 A 104 78 0 1 1 92 224 ZM 252 220 A 52 52 0 1 1 356 220 A 52 52 0 1 1 252 220 ZM 107 145.6 A 58 38 -24 1 1 213 98.4 A 58 38 -24 1 1 107 145.6 ZM 199 94.4 A 58 38 24 1 1 305 141.6 A 58 38 24 1 1 199 94.4 ZM 96 244 L 46 224 L 94 224 Z", detail: "<path class=\"dot-detail-line\" d=\"M 150 150 L 158 296\"/><path class=\"dot-detail-line\" d=\"M 200 148 L 206 298\"/><path class=\"dot-detail-line\" d=\"M 250 154 L 252 290\"/><path class=\"dot-detail-line\" d=\"M 306 208 A 10 10 0 1 1 326 208 A 10 10 0 1 1 306 208 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 316 208 A 4 4 0 1 1 324 208 A 4 4 0 1 1 316 208 Z\"/><path class=\"dot-detail-line\" d=\"M 322 236 C 324 237.7 330 246.3 334 246 C 338 245.7 344 236 346 234\"/><path class=\"dot-detail-line\" d=\"M 314 176 L 336 150\"/><path class=\"dot-detail-line\" d=\"M 324 180 L 350 158\"/><path class=\"dot-detail-line\" d=\"M 160 106 L 140 86\"/><path class=\"dot-detail-line\" d=\"M 246 102 L 262 80\"/><path class=\"dot-detail-line\" d=\"M 130.9 137.8 A 34 20 -24 1 1 193.1 110.2 A 34 20 -24 1 1 130.9 137.8 Z\"/><path class=\"dot-detail-line\" d=\"M 218.9 106.2 A 34 20 24 1 1 281.1 133.8 A 34 20 24 1 1 218.9 106.2 Z\"/>" },
-  { id: "turtle", name: "거북이", cat: "동물", path: "M 58 202 A 134 100 0 1 1 326 202 A 134 100 0 1 1 58 202 ZM 294 196 A 40 40 0 1 1 374 196 A 40 40 0 1 1 294 196 ZM 84 292 A 34 22 0 1 1 152 292 A 34 22 0 1 1 84 292 ZM 204 294 A 34 22 0 1 1 272 294 A 34 22 0 1 1 204 294 ZM 255.6 140.9 A 26 18 -20 1 1 304.4 123.1 A 26 18 -20 1 1 255.6 140.9 ZM 64 248 L 34 244 L 62 224 Z", detail: "<path class=\"dot-detail-line\" d=\"M 338 184 A 8 8 0 1 1 354 184 A 8 8 0 1 1 338 184 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 344 186 A 4 4 0 1 1 352 186 A 4 4 0 1 1 344 186 Z\"/><path class=\"dot-detail-line\" d=\"M 330 216 C 332.3 217.3 339.7 224.3 344 224 C 348.3 223.7 354 215.7 356 214\"/><path class=\"dot-detail-line\" d=\"M 132 150 L 176 128 L 220 150 L 220 190 L 176 214 L 132 190\"/><path class=\"dot-detail-line\" d=\"M 220 150 L 264 128 L 300 152 L 286 194 L 240 190\"/><path class=\"dot-detail-line\" d=\"M 132 190 L 98 210\"/><path class=\"dot-detail-line\" d=\"M 220 190 L 240 190\"/><path class=\"dot-detail-line\" d=\"M 176 214 L 170 262\"/><path class=\"dot-detail-line\" d=\"M 262 214 L 256 262\"/><path class=\"dot-detail-line\" d=\"M 118 250 L 150 262\"/><path class=\"dot-detail-line\" d=\"M 196 266 L 230 264\"/><path class=\"dot-detail-line\" d=\"M 86 178 C 93.3 171.7 112.7 149.7 130 140 C 147.3 130.3 180 123.3 190 120\"/>" },
-  { id: "apple", name: "사과", cat: "과일", path: "M 200 126 C 216.7 126 230 87.7 250 84 C 270 80.3 303.7 85.7 320 104 C 336.3 122.3 348.7 162.3 348 194 C 347.3 225.7 333.7 269.7 316 294 C 298.3 318.3 261.3 334.7 242 340 C 222.7 345.3 214 326 200 326 C 186 326 177.3 345.3 158 340 C 138.7 334.7 101.7 318.3 84 294 C 66.3 269.7 52.7 225.7 52 194 C 51.3 162.3 63.7 122.3 80 104 C 96.3 85.7 130 80.3 150 84 C 170 87.7 183.3 126 200 126 ZM 220.5 111.2 A 52 24 -24 1 1 315.5 68.8 A 52 24 -24 1 1 220.5 111.2 ZM 190 110 L 194 62 L 208 62 L 212 112 Z", detail: "<path class=\"dot-detail-line\" d=\"M 268 86 L 320 70\"/><path class=\"dot-detail-line\" d=\"M 290 168 C 292.7 171.7 303.7 181 306 190 C 308.3 199 304.3 216.7 304 222\"/><path class=\"dot-detail-line\" d=\"M 70 182 C 72 173.3 72.3 142.3 82 130 C 91.7 117.7 120.3 111.7 128 108\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 154 208 A 10 10 0 1 1 174 208 A 10 10 0 1 1 154 208 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 163.8 205 A 3 3 0 1 1 169.8 205 A 3 3 0 1 1 163.8 205 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 226 208 A 10 10 0 1 1 246 208 A 10 10 0 1 1 226 208 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 235.8 205 A 3 3 0 1 1 241.8 205 A 3 3 0 1 1 235.8 205 Z\"/><path class=\"dot-detail-line\" d=\"M 168 240 C 173.3 242.2 189.3 253.4 200 253.4 C 210.7 253.4 226.7 242.2 232 240\"/>" },
-  { id: "strawberry", name: "딸기", cat: "과일", path: "M 200 358 C 179.3 358 153.7 326.7 138 302 C 122.3 277.3 108.7 235.7 106 210 C 103.3 184.3 109.7 159.3 122 148 C 134.3 136.7 167 139.3 180 142 C 193 144.7 193.3 164 200 164 C 206.7 164 207 144.7 220 142 C 233 139.3 265.7 136.7 278 148 C 290.3 159.3 296.7 184.3 294 210 C 291.3 235.7 277.7 277.3 262 302 C 246.3 326.7 220.7 358 200 358 ZM 200 164 L 150 138 L 118 110 L 168 104 L 200 130 L 232 104 L 282 110 L 250 138 ZM 198 70 L 202 70 C 206.4 70 210 73.6 210 78 L 210 120 C 210 124.4 206.4 128 202 128 L 198 128 C 193.6 128 190 124.4 190 120 L 190 78 C 190 73.6 193.6 70 198 70 Z", detail: "<path class=\"dot-detail-line\" d=\"M 200 132 L 200 74\"/><path class=\"dot-detail-line\" d=\"M 140 122 C 145 121.7 160.7 117 170 120 C 179.3 123 191.7 136.7 196 140\"/><path class=\"dot-detail-line\" d=\"M 260 122 C 255 121.7 239.3 117 230 120 C 220.7 123 208.3 136.7 204 140\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 148 208 A 8 12 0 1 1 164 208 A 8 12 0 1 1 148 208 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 198 192 A 8 12 0 1 1 214 192 A 8 12 0 1 1 198 192 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 244 214 A 8 12 0 1 1 260 214 A 8 12 0 1 1 244 214 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 174 250 A 8 12 0 1 1 190 250 A 8 12 0 1 1 174 250 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 220 264 A 8 12 0 1 1 236 264 A 8 12 0 1 1 220 264 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 155 286 A 7 11 0 1 1 169 286 A 7 11 0 1 1 155 286 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 239 296 A 7 11 0 1 1 253 296 A 7 11 0 1 1 239 296 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 161 244 A 9 9 0 1 1 179 244 A 9 9 0 1 1 161 244 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 169.8 241.3 A 2.7 2.7 0 1 1 175.2 241.3 A 2.7 2.7 0 1 1 169.8 241.3 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 223 244 A 9 9 0 1 1 241 244 A 9 9 0 1 1 223 244 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 231.8 241.3 A 2.7 2.7 0 1 1 237.2 241.3 A 2.7 2.7 0 1 1 231.8 241.3 Z\"/><path class=\"dot-detail-line\" d=\"M 174 272 C 178.3 273.8 191.3 282.9 200 282.9 C 208.7 282.9 221.7 273.8 226 272\"/>" },
-  { id: "watermelon", name: "수박", cat: "과일", path: "M 36 156 C 36 296 110 362 200 362 C 290 362 364 296 364 156 Z", detail: "<path class=\"dot-detail-line\" d=\"M 346.6 174.6 A 148 148 0 0 1 53.4 174.6\"/><path class=\"dot-detail-line\" d=\"M 36 156 L 364 156\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 142 216 A 8 12 0 1 1 158 216 A 8 12 0 1 1 142 216 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 198 250 A 8 12 0 1 1 214 250 A 8 12 0 1 1 198 250 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 250 214 A 8 12 0 1 1 266 214 A 8 12 0 1 1 250 214 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 204 308 A 8 12 0 1 1 220 308 A 8 12 0 1 1 204 308 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 278 268 A 8 12 0 1 1 294 268 A 8 12 0 1 1 278 268 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 112 272 A 8 12 0 1 1 128 272 A 8 12 0 1 1 112 272 Z\"/><path class=\"dot-detail-line\" d=\"M 120 174 L 120 162\"/><path class=\"dot-detail-line\" d=\"M 200 172 L 200 160\"/><path class=\"dot-detail-line\" d=\"M 280 174 L 280 162\"/>" },
-  { id: "banana", name: "바나나", cat: "과일", path: "M 56 116 C 65.3 103 107.3 85.7 140 86 C 172.7 86.3 219 98 252 118 C 285 138 320 177 338 206 C 356 235 363.7 278 360 292 C 356.3 306 332.7 299.3 316 290 C 299.3 280.7 283.3 253.3 260 236 C 236.7 218.7 205.3 198 176 186 C 146.7 174 104 175.7 84 164 C 64 152.3 46.7 129 56 116 Z", detail: "<path class=\"dot-detail-line\" d=\"M 92 124 C 106 126.7 149.3 129.7 176 140 C 202.7 150.3 229.7 165.7 252 186 C 274.3 206.3 300.3 249.3 310 262\"/><path class=\"dot-detail-line\" d=\"M 74 142 C 86.7 143.3 125 142 150 150 C 175 158 202.3 174.3 224 190 C 245.7 205.7 270.7 235 280 244\"/><path class=\"dot-detail-line\" d=\"M 40 110 L 74 120\"/><path class=\"dot-detail-line\" d=\"M 40 110 L 66 150\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 187 170 A 9 9 0 1 1 205 170 A 9 9 0 1 1 187 170 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 195.8 167.3 A 2.7 2.7 0 1 1 201.2 167.3 A 2.7 2.7 0 1 1 195.8 167.3 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 227 190 A 9 9 0 1 1 245 190 A 9 9 0 1 1 227 190 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 235.8 187.3 A 2.7 2.7 0 1 1 241.2 187.3 A 2.7 2.7 0 1 1 235.8 187.3 Z\"/><path class=\"dot-detail-line\" d=\"M 186 196 C 189.3 198 199 205.7 206 208 C 213 210.3 224.3 209.7 228 210\"/>" },
-  { id: "icecream", name: "아이스크림", cat: "음식", path: "M 146 210 L 254 210 L 200 376 ZM 100 178 A 62 62 0 1 1 224 178 A 62 62 0 1 1 100 178 ZM 176 178 A 62 62 0 1 1 300 178 A 62 62 0 1 1 176 178 ZM 140 116 A 60 60 0 1 1 260 116 A 60 60 0 1 1 140 116 ZM 180 56 A 20 20 0 1 1 220 56 A 20 20 0 1 1 180 56 Z", detail: "<path class=\"dot-detail-line\" d=\"M 146 210 L 254 210\"/><path class=\"dot-detail-line\" d=\"M 166 232 L 200 320\"/><path class=\"dot-detail-line\" d=\"M 234 232 L 200 320\"/><path class=\"dot-detail-line\" d=\"M 186 232 L 172 280\"/><path class=\"dot-detail-line\" d=\"M 214 232 L 228 280\"/><path class=\"dot-detail-line\" d=\"M 200 250 L 200 300\"/><path class=\"dot-detail-line\" d=\"M 112 196 C 118.3 199 137 213.3 150 214 C 163 214.7 183.3 202.3 190 200\"/><path class=\"dot-detail-line\" d=\"M 210 200 C 216.7 202.3 237 214.7 250 214 C 263 213.3 281.7 199 288 196\"/><path class=\"dot-detail-line\" d=\"M 154 112 C 160 114.7 177.7 129 190 128 C 202.3 127 221.7 109.7 228 106\"/><path class=\"dot-detail-line\" d=\"M 200 36 L 214 14\"/><path class=\"dot-detail-line\" d=\"M 168 150 L 158 160\"/><path class=\"dot-detail-line\" d=\"M 236 146 L 246 156\"/><path class=\"dot-detail-line\" d=\"M 200 158 L 200 168\"/><path class=\"dot-detail-line\" d=\"M 130 130 L 124 138\"/><path class=\"dot-detail-line\" d=\"M 274 132 L 280 140\"/>" },
-  { id: "donut", name: "도넛", cat: "음식", path: "M 58 200 A 142 142 0 1 1 342 200 A 142 142 0 1 1 58 200 ZM 156 200 A 44 44 0 1 0 244 200 A 44 44 0 1 0 156 200 Z", detail: "M 156 200 A 44 44 0 1 1 244 200 A 44 44 0 1 1 156 200 ZM 200 92 C 219.2 91.2 256.3 96.7 272 106 C 287.7 115.3 312.7 145.2 318 162 C 323.3 178.8 319.2 215.2 312 232 C 304.8 248.8 279.5 278.1 264 288 C 248.5 297.9 213.6 306.8 196 306 C 178.4 305.2 146.7 292.9 132 282 C 117.3 271.1 92.1 240 86 224 C 79.9 208 80.4 176.9 86 162 C 91.6 147.1 112.8 121.3 128 112 C 143.2 102.7 180.8 92.8 200 92 Z<path class=\"dot-detail-line\" d=\"M 150 150 L 166 166\"/><path class=\"dot-detail-line\" d=\"M 206 122 L 212 144\"/><path class=\"dot-detail-line\" d=\"M 260 142 L 248 162\"/><path class=\"dot-detail-line\" d=\"M 282 196 L 262 206\"/><path class=\"dot-detail-line\" d=\"M 254 252 L 238 238\"/><path class=\"dot-detail-line\" d=\"M 186 270 L 186 250\"/><path class=\"dot-detail-line\" d=\"M 128 240 L 144 224\"/><path class=\"dot-detail-line\" d=\"M 118 176 L 138 184\"/><path class=\"dot-detail-line\" d=\"M 176 176 L 182 184\"/><path class=\"dot-detail-line\" d=\"M 224 176 L 218 184\"/><path class=\"dot-detail-line\" d=\"M 182 190 C 185 192 194 202 200 202 C 206 202 215 192 218 190\"/>" },
-  { id: "cupcake", name: "컵케이크", cat: "음식", path: "M 120 230 L 280 230 L 310 362 L 90 362 ZM 94 190 A 54 54 0 1 1 202 190 A 54 54 0 1 1 94 190 ZM 198 190 A 54 54 0 1 1 306 190 A 54 54 0 1 1 198 190 ZM 136 144 A 64 64 0 1 1 264 144 A 64 64 0 1 1 136 144 ZM 178 72 A 22 22 0 1 1 222 72 A 22 22 0 1 1 178 72 Z", detail: "<path class=\"dot-detail-line\" d=\"M 120 230 L 280 230\"/><path class=\"dot-detail-line\" d=\"M 138 242 L 118 352\"/><path class=\"dot-detail-line\" d=\"M 176 242 L 166 352\"/><path class=\"dot-detail-line\" d=\"M 224 242 L 234 352\"/><path class=\"dot-detail-line\" d=\"M 262 242 L 282 352\"/><path class=\"dot-detail-line\" d=\"M 132 296 L 280 296\"/><path class=\"dot-detail-line\" d=\"M 104 196 C 110 199 127.3 213.3 140 214 C 152.7 214.7 173.3 202.3 180 200\"/><path class=\"dot-detail-line\" d=\"M 220 200 C 226.7 202.3 247.3 214.7 260 214 C 272.7 213.3 290 199 296 196\"/><path class=\"dot-detail-line\" d=\"M 150 118 C 156.7 121 176.3 137 190 136 C 203.7 135 225 116 232 112\"/><path class=\"dot-detail-line\" d=\"M 200 52 L 212 30\"/><path class=\"dot-detail-line\" d=\"M 176 168 L 168 178\"/><path class=\"dot-detail-line\" d=\"M 228 166 L 236 176\"/><path class=\"dot-detail-line\" d=\"M 202 170 L 202 180\"/>" },
-  { id: "house", name: "집", cat: "탈것", path: "M 98 184 L 302 184 C 307.5 184 312 188.5 312 194 L 312 342 C 312 347.5 307.5 352 302 352 L 98 352 C 92.5 352 88 347.5 88 342 L 88 194 C 88 188.5 92.5 184 98 184 ZM 54 194 L 200 66 L 346 194 ZM 278 86 L 308 86 C 311.3 86 314 88.7 314 92 L 314 158 C 314 161.3 311.3 164 308 164 L 278 164 C 274.7 164 272 161.3 272 158 L 272 92 C 272 88.7 274.7 86 278 86 ZM 310 70 A 28 28 0 1 1 366 70 A 28 28 0 1 1 310 70 Z", detail: "<path class=\"dot-detail-line\" d=\"M 182 268 L 220 268 C 225.5 268 230 272.5 230 278 L 230 342 C 230 347.5 225.5 352 220 352 L 182 352 C 176.5 352 172 347.5 172 342 L 172 278 C 172 272.5 176.5 268 182 268 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 213 314 A 5 5 0 1 1 223 314 A 5 5 0 1 1 213 314 Z\"/><path class=\"dot-detail-line\" d=\"M 120 212 L 164 212 C 168.4 212 172 215.6 172 220 L 172 256 C 172 260.4 168.4 264 164 264 L 120 264 C 115.6 264 112 260.4 112 256 L 112 220 C 112 215.6 115.6 212 120 212 Z\"/><path class=\"dot-detail-line\" d=\"M 142 212 L 142 264\"/><path class=\"dot-detail-line\" d=\"M 112 238 L 172 238\"/><path class=\"dot-detail-line\" d=\"M 248 212 L 286 212 C 290.4 212 294 215.6 294 220 L 294 256 C 294 260.4 290.4 264 286 264 L 248 264 C 243.6 264 240 260.4 240 256 L 240 220 C 240 215.6 243.6 212 248 212 Z\"/><path class=\"dot-detail-line\" d=\"M 267 212 L 267 264\"/><path class=\"dot-detail-line\" d=\"M 240 238 L 294 238\"/><path class=\"dot-detail-line\" d=\"M 76 194 L 324 194\"/><path class=\"dot-detail-line\" d=\"M 286 96 L 286 150\"/><path class=\"dot-detail-line\" d=\"M 338 42 L 338 28\"/><path class=\"dot-detail-line\" d=\"M 316 50 L 306 40\"/><path class=\"dot-detail-line\" d=\"M 360 50 L 370 40\"/><path class=\"dot-detail-line\" d=\"M 308 70 L 292 70\"/><path class=\"dot-detail-line\" d=\"M 368 70 L 384 70\"/>" },
-  { id: "flower", name: "꽃", cat: "자연", path: "M 156 164 A 44 44 0 1 1 244 164 A 44 44 0 1 1 156 164 ZM 148 92 A 52 52 0 1 1 252 92 A 52 52 0 1 1 148 92 ZM 210.4 128 A 52 52 0 1 1 314.4 128 A 52 52 0 1 1 210.4 128 ZM 210.4 200 A 52 52 0 1 1 314.4 200 A 52 52 0 1 1 210.4 200 ZM 148 236 A 52 52 0 1 1 252 236 A 52 52 0 1 1 148 236 ZM 85.6 200 A 52 52 0 1 1 189.6 200 A 52 52 0 1 1 85.6 200 ZM 85.6 128 A 52 52 0 1 1 189.6 128 A 52 52 0 1 1 85.6 128 ZM 200 220 L 200 220 C 206.6 220 212 225.4 212 232 L 212 346 C 212 352.6 206.6 358 200 358 L 200 358 C 193.4 358 188 352.6 188 346 L 188 232 C 188 225.4 193.4 220 200 220 ZM 93.9 319.5 A 50 24 -28 1 1 182.1 272.5 A 50 24 -28 1 1 93.9 319.5 ZM 217.9 272.5 A 50 24 28 1 1 306.1 319.5 A 50 24 28 1 1 217.9 272.5 Z", detail: "<path class=\"dot-detail-line\" d=\"M 170 164 A 30 30 0 1 1 230 164 A 30 30 0 1 1 170 164 Z\"/><path class=\"dot-detail-line\" d=\"M 188 164 A 12 12 0 1 1 212 164 A 12 12 0 1 1 188 164 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 195 164 A 5 5 0 1 1 205 164 A 5 5 0 1 1 195 164 Z\"/><path class=\"dot-detail-line\" d=\"M 138 296 L 180 280\"/><path class=\"dot-detail-line\" d=\"M 262 296 L 220 280\"/><path class=\"dot-detail-line\" d=\"M 200 240 C 199.3 250 196 280.3 196 300 C 196 319.7 199.3 348.3 200 358\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 181 160 A 5 5 0 1 1 191 160 A 5 5 0 1 1 181 160 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 185.9 158.5 A 1.5 1.5 0 1 1 188.9 158.5 A 1.5 1.5 0 1 1 185.9 158.5 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 209 160 A 5 5 0 1 1 219 160 A 5 5 0 1 1 209 160 Z\"/><path class=\"dot-detail-line dot-detail-fill\" d=\"M 213.9 158.5 A 1.5 1.5 0 1 1 216.9 158.5 A 1.5 1.5 0 1 1 213.9 158.5 Z\"/>" },
+  { id: "dino", name: "공룡", cat: "동물" },
+  { id: "ball", name: "축구공", cat: "운동" },
+  { id: "car", name: "자동차", cat: "탈것" },
+  { id: "train", name: "기차", cat: "탈것" },
+  { id: "excavator", name: "포크레인", cat: "탈것" },
+  { id: "firetruck", name: "소방차", cat: "탈것" },
+  { id: "plane", name: "비행기", cat: "탈것" },
+  { id: "rocket", name: "로켓", cat: "우주" },
+  { id: "saturn", name: "토성", cat: "우주" },
+  { id: "ufo", name: "비행접시", cat: "우주" },
+  { id: "cat", name: "고양이", cat: "동물" },
+  { id: "dog", name: "강아지", cat: "동물" },
+  { id: "rabbit", name: "토끼", cat: "동물" },
+  { id: "bear", name: "곰돌이", cat: "동물" },
+  { id: "lion", name: "사자", cat: "동물" },
+  { id: "elephant", name: "코끼리", cat: "동물" },
+  { id: "fish", name: "물고기", cat: "동물" },
+  { id: "whale", name: "고래", cat: "동물" },
+  { id: "butterfly", name: "나비", cat: "동물" },
+  { id: "bee", name: "꿀벌", cat: "동물" },
+  { id: "turtle", name: "거북이", cat: "동물" },
+  { id: "apple", name: "사과", cat: "과일" },
+  { id: "strawberry", name: "딸기", cat: "과일" },
+  { id: "watermelon", name: "수박", cat: "과일" },
+  { id: "banana", name: "바나나", cat: "과일" },
+  { id: "icecream", name: "아이스크림", cat: "음식" },
+  { id: "donut", name: "도넛", cat: "음식" },
+  { id: "cupcake", name: "컵케이크", cat: "음식" },
+  { id: "house", name: "집", cat: "자연" },
+  { id: "flower", name: "꽃", cat: "자연" },
 ];
-/* ---------- 4-1) 색칠공부 (점 잇기와 분리된 독립 메뉴) — 도안 30 · 색깔 18 · 붓 5단계 ---------- */
+/* ---------- 4-1) 색칠공부 (점 잇기와 분리된 독립 메뉴) — 도안 30(선화 일러스트) · 색깔 18 · 붓 5단계 ---------- */
 const COLORING_COLORS = [
   { c: '#FF5A6E', n: '빨강' }, { c: '#FF8A3D', n: '주황' }, { c: '#FFD65A', n: '노랑' }, { c: '#C8E05A', n: '연두' },
   { c: '#5FC66B', n: '초록' }, { c: '#7ED9C4', n: '민트' }, { c: '#2EC4B6', n: '청록' }, { c: '#7CC6F2', n: '하늘' },
@@ -6504,8 +6504,36 @@ const COLORING_MASK_SIZE = 200;
 const COLORING_COVER_GOAL = 0.28;
 const coloring = {
   idx: 0, color: COLORING_COLORS[0].c, brush: 2, tool: 'pen', strokes: [], cur: null, drawing: false,
-  pointerId: null, mask: null, maskCount: 0, coverCanvas: null, coverCtx: null, paintPath: null, rewarded: false, epoch: 0
+  pointerId: null, mask: null, maskCount: 0, coverCanvas: null, coverCtx: null, rewarded: false, epoch: 0,
+  artToken: 0, ready: false, maskImg: null, buf: null, bufCtx: null
 };
+
+function coloringArtFor(id) {
+  const art = (window.COLORING_ART && window.COLORING_ART[id]) || null;
+  return art && art.src && art.mask ? art : null;
+}
+function makeMaskBitmap(srcUrl, token, getToken, onDone) {
+  const img = new Image();
+  img.onload = () => {
+    if (token !== getToken()) return;
+    const c = document.createElement('canvas');
+    c.width = COLORING_MASK_SIZE;
+    c.height = COLORING_MASK_SIZE;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    let data = null;
+    try {
+      ctx.drawImage(img, 0, 0, COLORING_MASK_SIZE, COLORING_MASK_SIZE);
+      data = ctx.getImageData(0, 0, COLORING_MASK_SIZE, COLORING_MASK_SIZE).data;
+    } catch (e) { data = null; }
+    if (token !== getToken()) return;
+    const mask = new Uint8Array(COLORING_MASK_SIZE * COLORING_MASK_SIZE);
+    let count = 0;
+    if (data) for (let i = 0; i < mask.length; i++) { if (data[i * 4 + 3] > 40) { mask[i] = 1; count += 1; } }
+    onDone(img, mask, count);
+  };
+  img.onerror = () => {};
+  img.src = srcUrl;
+}
 
 function enterColoring(idx, opts) {
   coloring.epoch += 1;
@@ -6523,58 +6551,87 @@ function enterColoring(idx, opts) {
 }
 function leaveColoring() {
   coloring.epoch += 1;
+  coloring.artToken += 1;
+  coloring.ready = false;
+  coloring.maskImg = null;
   coloring.drawing = false;
   coloring.cur = null;
   coloring.pointerId = null;
 }
-function coloringMaskBuild(pathStr) {
-  const c = document.createElement('canvas');
-  c.width = COLORING_MASK_SIZE;
-  c.height = COLORING_MASK_SIZE;
-  const ctx = c.getContext('2d', { willReadFrequently: true });
-  let data = null;
-  try { coloring.paintPath = new Path2D(pathStr); } catch (e) { coloring.paintPath = null; }
-  try {
-    ctx.save();
-    ctx.scale(COLORING_MASK_SIZE / 400, COLORING_MASK_SIZE / 400);
-    ctx.fillStyle = '#000';
-    ctx.fill(new Path2D(pathStr));
-    ctx.restore();
-    data = ctx.getImageData(0, 0, COLORING_MASK_SIZE, COLORING_MASK_SIZE).data;
-  } catch (e) { data = null; }
-  const mask = new Uint8Array(COLORING_MASK_SIZE * COLORING_MASK_SIZE);
-  let count = 0;
-  if (data) for (let i = 0; i < mask.length; i++) { if (data[i * 4 + 3] > 40) { mask[i] = 1; count += 1; } }
-  coloring.mask = mask;
-  coloring.maskCount = count;
-  coloring.coverCanvas = document.createElement('canvas');
-  coloring.coverCanvas.width = COLORING_MASK_SIZE;
-  coloring.coverCanvas.height = COLORING_MASK_SIZE;
-  coloring.coverCtx = coloring.coverCanvas.getContext('2d', { willReadFrequently: true });
+function loadColoringArt(pg) {
+  const tok = ++coloring.artToken;
+  coloring.ready = false;
+  coloring.mask = null;
+  coloring.maskCount = 0;
+  coloring.maskImg = null;
+  const art = coloringArtFor(pg.id);
+  if (!art) { syncColoringView(); return; }
+  makeMaskBitmap(art.mask, tok, () => coloring.artToken, (img, mask, count) => {
+    coloring.mask = mask;
+    coloring.maskCount = count;
+    coloring.maskImg = img;
+    coloring.coverCanvas = coloring.coverCanvas || document.createElement('canvas');
+    coloring.coverCanvas.width = COLORING_MASK_SIZE;
+    coloring.coverCanvas.height = COLORING_MASK_SIZE;
+    coloring.coverCtx = coloring.coverCanvas.getContext('2d', { willReadFrequently: true });
+    coloring.ready = true;
+    ensureColoringBuf();
+    syncColoringView();
+  });
 }
-function clipColoringMask(ctx, size) {
-  const path = coloring.paintPath;
-  if (!path) return;
-  const k = size / 400;
+function ensureColoringBuf() {
+  const c = $('coloringPaint');
+  if (!c || !c.width) return;
+  if (!coloring.buf) {
+    coloring.buf = document.createElement('canvas');
+    coloring.bufCtx = coloring.buf.getContext('2d');
+  }
+  if (coloring.buf.width !== c.width || coloring.buf.height !== c.height) {
+    coloring.buf.width = c.width;
+    coloring.buf.height = c.height;
+    coloring.bufCtx = coloring.buf.getContext('2d');
+  }
+}
+/* 색칠 버퍼(자유롭게 칠한 획)를 클리핑 마스크(도안 안쪽 영역)로 잘라 화면 캔버스에 합성합니다 */
+function syncColoringView() {
+  const c = $('coloringPaint');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  if (!ctx) return;
   ctx.save();
-  ctx.scale(k, k);
-  ctx.clip(path);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.clearRect(0, 0, c.width, c.height);
+  if (coloring.buf && coloring.maskImg) {
+    ctx.drawImage(coloring.buf, 0, 0);
+    ctx.globalCompositeOperation = 'destination-in';
+    ctx.drawImage(coloring.maskImg, 0, 0, c.width, c.height);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  ctx.restore();
 }
 function renderColoringPage() {
   const pg = COLORING_PAGES[coloring.idx];
   if (!pg) return;
   $('coloringTitle').textContent = `${pg.name}${krObjectParticle(pg.name)} 색칠해 봐!`;
   $('coloringProgress').textContent = `${coloring.idx + 1} / ${COLORING_PAGES.length}`;
-  $('coloringOutlineStroke').setAttribute('d', pg.path);
-  $('coloringOutlineFill').setAttribute('d', pg.path);
-  $('coloringDetail').innerHTML = pg.detail || '';
+  const art = coloringArtFor(pg.id);
+  const artImg = $('coloringArt');
+  if (artImg) {
+    if (art) {
+      if (artImg.getAttribute('src') !== art.src) artImg.src = art.src;
+      artImg.style.visibility = 'visible';
+    } else {
+      artImg.removeAttribute('src');
+      artImg.style.visibility = 'hidden';
+    }
+  }
   coloring.strokes = [];
   coloring.cur = null;
   coloring.drawing = false;
   coloring.rewarded = false;
   coloring.tool = 'pen';
-  coloringMaskBuild(pg.path);
+  loadColoringArt(pg);
   buildColoringPalette();
   syncColoringTools();
   fitColoringCanvas();
@@ -6605,52 +6662,48 @@ function colStrokeWidth(st, size) {
   return Math.max(1.6, size * COLORING_BRUSHES[Math.max(0, Math.min(COLORING_BRUSHES.length - 1, st.brush || 0))]);
 }
 function drawColoringDot(st, p) {
-  const c = $('coloringPaint');
-  if (!c) return;
-  const ctx = c.getContext('2d');
+  ensureColoringBuf();
+  const ctx = coloring.bufCtx;
   if (!ctx) return;
+  const S = coloring.buf.width;
   ctx.save();
-  clipColoringMask(ctx, c.width);
   ctx.globalCompositeOperation = st.eraser ? 'destination-out' : 'source-over';
   ctx.fillStyle = st.eraser ? '#000' : st.color;
   ctx.beginPath();
-  ctx.arc(p.x * c.width, p.y * c.height, colStrokeWidth(st, c.width) / 2, 0, Math.PI * 2);
+  ctx.arc(p.x * S, p.y * S, colStrokeWidth(st, S) / 2, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
 }
 function drawColoringSeg(st, a, b) {
-  const c = $('coloringPaint');
-  if (!c) return;
-  const ctx = c.getContext('2d');
+  ensureColoringBuf();
+  const ctx = coloring.bufCtx;
   if (!ctx) return;
+  const S = coloring.buf.width;
   ctx.save();
-  clipColoringMask(ctx, c.width);
   ctx.globalCompositeOperation = st.eraser ? 'destination-out' : 'source-over';
   ctx.strokeStyle = st.eraser ? '#000' : st.color;
   ctx.fillStyle = st.eraser ? '#000' : st.color;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
-  ctx.lineWidth = colStrokeWidth(st, c.width);
+  ctx.lineWidth = colStrokeWidth(st, S);
   ctx.beginPath();
-  ctx.moveTo(a.x * c.width, a.y * c.height);
-  ctx.lineTo(b.x * c.width, b.y * c.height);
+  ctx.moveTo(a.x * S, a.y * S);
+  ctx.lineTo(b.x * S, b.y * S);
   ctx.stroke();
   ctx.restore();
 }
 function redrawColoring() {
-  const c = $('coloringPaint');
-  if (!c) return;
-  const ctx = c.getContext('2d');
+  ensureColoringBuf();
+  const ctx = coloring.bufCtx;
   if (!ctx) return;
-  ctx.clearRect(0, 0, c.width, c.height);
-  const S = c.width;
+  const S = coloring.buf.width;
+  ctx.clearRect(0, 0, S, S);
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   coloring.strokes.forEach((st) => {
     const pts = st.pts;
     if (!pts || !pts.length) return;
     ctx.save();
-    clipColoringMask(ctx, S);
     ctx.globalCompositeOperation = st.eraser ? 'destination-out' : 'source-over';
     ctx.strokeStyle = st.eraser ? '#000' : st.color;
     ctx.fillStyle = st.eraser ? '#000' : st.color;
@@ -6667,10 +6720,12 @@ function redrawColoring() {
     }
     ctx.restore();
   });
+  syncColoringView();
 }
 function clearColoringPaint(skipHint) {
   coloring.strokes = [];
   coloring.cur = null;
+  if (coloring.bufCtx) coloring.bufCtx.clearRect(0, 0, coloring.buf.width, coloring.buf.height);
   const c = $('coloringPaint');
   if (c) {
     const ctx = c.getContext('2d');
@@ -6705,7 +6760,7 @@ function syncColoringTools() {
   }
 }
 function onColoringDown(e) {
-  if (routeNow !== 'coloring' || coloring.rewarded) return;
+  if (routeNow !== 'coloring' || coloring.rewarded || !coloring.ready) return;
   const c = $('coloringPaint');
   if (!c || e.target !== c) return;
   const p = colNorm(e);
@@ -6714,6 +6769,7 @@ function onColoringDown(e) {
   coloring.cur = { color: coloring.color, eraser: coloring.tool === 'eraser', brush: coloring.brush, pts: [p] };
   try { c.setPointerCapture(e.pointerId); } catch (err) {}
   drawColoringDot(coloring.cur, p);
+  syncColoringView();
   e.preventDefault();
 }
 function onColoringMove(e) {
@@ -6728,6 +6784,7 @@ function onColoringMove(e) {
     coloring.cur.pts.push(p);
     if (prev) drawColoringSeg(coloring.cur, prev, p); else drawColoringDot(coloring.cur, p);
   }
+  syncColoringView();
   e.preventDefault();
 }
 function onColoringUp(e) {
@@ -6765,40 +6822,35 @@ function onColoringReset() {
 function computeColoringStats() {
   const size = COLORING_MASK_SIZE;
   const fallback = { coverage: 0, ok: false };
-  if (!coloring.mask || !coloring.maskCount) return fallback;
-  const c = $('coloringPaint');
-  if (!c || !c.width) return fallback;
-  /* 색칠 캔버스와 같은 획을 200×200 마스크 캔버스에 다시 그려 커버리지를 잽니다 */
-  if (coloring.coverCtx) {
-    const cc = coloring.coverCanvas;
-    const ctx2 = coloring.coverCtx;
-    ctx2.clearRect(0, 0, cc.width, cc.height);
-    ctx2.lineCap = 'round';
-    ctx2.lineJoin = 'round';
-    coloring.strokes.forEach((st) => {
-      const pts = st.pts;
-      if (!pts || !pts.length) return;
-      ctx2.save();
-      clipColoringMask(ctx2, cc.width);
-      ctx2.globalCompositeOperation = st.eraser ? 'destination-out' : 'source-over';
-      ctx2.strokeStyle = st.eraser ? '#000' : st.color;
-      ctx2.fillStyle = st.eraser ? '#000' : st.color;
-      ctx2.lineWidth = Math.max(1.5, cc.width * COLORING_BRUSHES[Math.max(0, Math.min(COLORING_BRUSHES.length - 1, st.brush || 0))]);
-      if (pts.length === 1) {
-        ctx2.beginPath();
-        ctx2.arc(pts[0].x * cc.width, pts[0].y * cc.height, ctx2.lineWidth / 2, 0, Math.PI * 2);
-        ctx2.fill();
-      } else {
-        ctx2.beginPath();
-        ctx2.moveTo(pts[0].x * cc.width, pts[0].y * cc.height);
-        for (let i = 1; i < pts.length; i++) ctx2.lineTo(pts[i].x * cc.width, pts[i].y * cc.height);
-        ctx2.stroke();
-      }
-      ctx2.restore();
-    });
-  }
+  if (!coloring.mask || !coloring.maskCount || !coloring.coverCtx) return fallback;
+  /* 색칠 캔버스와 같은 획을 200×200 커버리지 캔버스에 다시 그려, 도안 안쪽 영역(mask)만 셉니다 */
+  const cc = coloring.coverCanvas;
+  const ctx2 = coloring.coverCtx;
+  ctx2.clearRect(0, 0, cc.width, cc.height);
+  ctx2.lineCap = 'round';
+  ctx2.lineJoin = 'round';
+  coloring.strokes.forEach((st) => {
+    const pts = st.pts;
+    if (!pts || !pts.length) return;
+    ctx2.save();
+    ctx2.globalCompositeOperation = st.eraser ? 'destination-out' : 'source-over';
+    ctx2.strokeStyle = st.eraser ? '#000' : st.color;
+    ctx2.fillStyle = st.eraser ? '#000' : st.color;
+    ctx2.lineWidth = Math.max(1.5, cc.width * COLORING_BRUSHES[Math.max(0, Math.min(COLORING_BRUSHES.length - 1, st.brush || 0))]);
+    if (pts.length === 1) {
+      ctx2.beginPath();
+      ctx2.arc(pts[0].x * cc.width, pts[0].y * cc.height, ctx2.lineWidth / 2, 0, Math.PI * 2);
+      ctx2.fill();
+    } else {
+      ctx2.beginPath();
+      ctx2.moveTo(pts[0].x * cc.width, pts[0].y * cc.height);
+      for (let i = 1; i < pts.length; i++) ctx2.lineTo(pts[i].x * cc.width, pts[i].y * cc.height);
+      ctx2.stroke();
+    }
+    ctx2.restore();
+  });
   let data;
-  try { data = coloring.coverCtx.getImageData(0, 0, size, size).data; } catch (e) { return fallback; }
+  try { data = ctx2.getImageData(0, 0, size, size).data; } catch (e) { return fallback; }
   let colored = 0;
   for (let i = 0; i < coloring.mask.length; i++) {
     if (coloring.mask[i] && data[i * 4 + 3] > 40) colored += 1;
@@ -6852,13 +6904,36 @@ function setColoringPicker(open) {
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     btn.textContent = open ? '도안 고르기 ▴' : '도안 고르기 ▾';
   }
+  document.body.classList.toggle('col-picker-open', !!open);
   if (open) {
-    wrap.innerHTML = COLORING_PAGES.map((p, i) =>
-      `<button type="button" class="col-pick-card${i === coloring.idx ? ' on' : ''}" data-i="${i}" aria-label="${escapeHTML(p.name)} 도안">` +
-        `<svg viewBox="0 0 400 400" aria-hidden="true" focusable="false"><path d="${p.path}" fill="#FFF9EC" stroke="#40304D" stroke-width="16" stroke-linejoin="round"/></svg>` +
-        `<span>${escapeHTML(p.name)}</span></button>`
-    ).join('');
+    wrap.innerHTML = COLORING_PAGES.map((p, i) => {
+      const art = coloringArtFor(p.id);
+      const thumb = art
+        ? `<img class="col-pick-img" src="${art.src}" alt="" aria-hidden="true" draggable="false">`
+        : '';
+      return `<button type="button" class="col-pick-card${i === coloring.idx ? ' on' : ''}" data-i="${i}" aria-label="${escapeHTML(p.name)} 도안">` +
+        thumb + `<span>${escapeHTML(p.name)}</span></button>`;
+    }).join('');
+    sizeColoringPicker();
+    wrap.scrollTop = 0;
+    const cur = wrap.querySelector('.col-pick-card.on');
+    if (cur) {
+      const wr = wrap.getBoundingClientRect();
+      const cr = cur.getBoundingClientRect();
+      if (cr.top < wr.top || cr.bottom > wr.bottom) wrap.scrollTop = Math.max(0, wrap.scrollTop + (cr.top - wr.top) - 8);
+    }
+  } else {
+    wrap.innerHTML = '';
+    wrap.style.maxHeight = '';
   }
+}
+/* 서랍이 화면 아래 끝까지 남는 높이를 모두 쓰도록(맨 아랫줄 잘림 방지) */
+function sizeColoringPicker() {
+  const wrap = $('coloringPicker');
+  if (!wrap || wrap.hidden) return;
+  const top = wrap.getBoundingClientRect().top;
+  const avail = Math.max(180, window.innerHeight - top - 14);
+  wrap.style.maxHeight = Math.round(avail) + 'px';
 }
 function toggleColoringPicker(force) {
   if (routeNow !== 'coloring') return;
@@ -6911,7 +6986,11 @@ function initColoring() {
     const ro = new ResizeObserver(() => { if (routeNow === 'coloring') fitColoringCanvas(); });
     ro.observe(stage);
   }
-  window.addEventListener('resize', () => { if (routeNow === 'coloring') fitColoringCanvas(); });
+  window.addEventListener('resize', () => {
+    if (routeNow !== 'coloring') return;
+    fitColoringCanvas();
+    sizeColoringPicker();
+  });
 }
 
 /* ---------- 4-2) 색깔 섞기 놀이 (독립 메뉴) — 기본 물감 6 · 결과 색 15 ---------- */
@@ -6944,7 +7023,8 @@ const COLOR_MIX_KEYS = COLOR_MIXES.map((m) => m.key);
 const CMX_CANVAS_IDS = ['flower', 'ball', 'apple', 'fish', 'house'];
 const cmx = {
   picked: [], result: null, seen: {}, epoch: 0, canvasIdx: 0, color: null, tool: 'pen',
-  strokes: [], cur: null, drawing: false, pointerId: null, mask: null, maskCount: 0, paintPath: null
+  strokes: [], cur: null, drawing: false, pointerId: null, mask: null, maskCount: 0,
+  artToken: 0, ready: false, maskImg: null, buf: null, bufCtx: null
 };
 function cmxMixByPair(a, b) { return COLOR_MIXES.find((m) => (m.a === a && m.b === b) || (m.a === b && m.b === a)) || null; }
 function cmxBaseById(id) { return COLOR_MIX_BASES.find((b) => b.id === id) || null; }
@@ -7037,49 +7117,79 @@ function enterColorMix() {
 }
 function leaveColorMix() {
   cmx.epoch += 1;
+  cmx.artToken += 1;
+  cmx.ready = false;
+  cmx.maskImg = null;
   cmx.drawing = false;
   cmx.cur = null;
   cmx.pointerId = null;
 }
-function cmxMaskBuild(pathStr) {
-  const c = document.createElement('canvas');
-  c.width = COLORING_MASK_SIZE;
-  c.height = COLORING_MASK_SIZE;
-  const ctx = c.getContext('2d', { willReadFrequently: true });
-  let data = null;
-  try { cmx.paintPath = new Path2D(pathStr); } catch (e) { cmx.paintPath = null; }
-  try {
-    ctx.save();
-    ctx.scale(COLORING_MASK_SIZE / 400, COLORING_MASK_SIZE / 400);
-    ctx.fillStyle = '#000';
-    ctx.fill(new Path2D(pathStr));
-    ctx.restore();
-    data = ctx.getImageData(0, 0, COLORING_MASK_SIZE, COLORING_MASK_SIZE).data;
-  } catch (e) { data = null; }
-  let count = 0;
-  if (data) for (let i = 0; i < COLORING_MASK_SIZE * COLORING_MASK_SIZE; i++) { if (data[i * 4 + 3] > 40) count += 1; }
-  cmx.maskCount = count;
+function loadCmxArt(pg) {
+  const tok = ++cmx.artToken;
+  cmx.ready = false;
+  cmx.mask = null;
+  cmx.maskCount = 0;
+  cmx.maskImg = null;
+  const art = coloringArtFor(pg.id);
+  if (!art) { syncCmxView(); return; }
+  makeMaskBitmap(art.mask, tok, () => cmx.artToken, (img, mask, count) => {
+    cmx.mask = mask;
+    cmx.maskCount = count;
+    cmx.maskImg = img;
+    cmx.ready = true;
+    ensureCmxBuf();
+    syncCmxView();
+  });
 }
-function clipCmxMask(ctx, size) {
-  const path = cmx.paintPath;
-  if (!path) return;
-  const k = size / 400;
+function ensureCmxBuf() {
+  const c = $('colorMixPaint');
+  if (!c || !c.width) return;
+  if (!cmx.buf) {
+    cmx.buf = document.createElement('canvas');
+    cmx.bufCtx = cmx.buf.getContext('2d');
+  }
+  if (cmx.buf.width !== c.width || cmx.buf.height !== c.height) {
+    cmx.buf.width = c.width;
+    cmx.buf.height = c.height;
+    cmx.bufCtx = cmx.buf.getContext('2d');
+  }
+}
+function syncCmxView() {
+  const c = $('colorMixPaint');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  if (!ctx) return;
   ctx.save();
-  ctx.scale(k, k);
-  ctx.clip(path);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.clearRect(0, 0, c.width, c.height);
+  if (cmx.buf && cmx.maskImg) {
+    ctx.drawImage(cmx.buf, 0, 0);
+    ctx.globalCompositeOperation = 'destination-in';
+    ctx.drawImage(cmx.maskImg, 0, 0, c.width, c.height);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  ctx.restore();
 }
 function renderCmxCanvasPage() {
   const pg = cmxCanvasPage();
   if (!pg) return;
-  $('cmxOutlineStroke').setAttribute('d', pg.path);
-  $('cmxOutlineFill').setAttribute('d', pg.path);
-  $('cmxDetail').innerHTML = pg.detail || '';
-  cmxMaskBuild(pg.path);
+  const art = coloringArtFor(pg.id);
+  const artImg = $('cmxArt');
+  if (artImg) {
+    if (art) {
+      if (artImg.getAttribute('src') !== art.src) artImg.src = art.src;
+      artImg.style.visibility = 'visible';
+    } else {
+      artImg.removeAttribute('src');
+      artImg.style.visibility = 'hidden';
+    }
+  }
   cmx.strokes = [];
   cmx.cur = null;
   cmx.drawing = false;
   cmx.tool = 'pen';
+  loadCmxArt(pg);
   fitCmxCanvas();
   clearCmxPaint();
   updateCmxStage();
@@ -7108,52 +7218,48 @@ function cmxNorm(e) {
 const CMX_BRUSH = 0.07;
 function cmxWidth(st, size) { return Math.max(1.6, size * (st.eraser ? 0.1 : CMX_BRUSH)); }
 function drawCmxDot(st, p) {
-  const c = $('colorMixPaint');
-  if (!c) return;
-  const ctx = c.getContext('2d');
+  ensureCmxBuf();
+  const ctx = cmx.bufCtx;
   if (!ctx) return;
+  const S = cmx.buf.width;
   ctx.save();
-  clipCmxMask(ctx, c.width);
   ctx.globalCompositeOperation = st.eraser ? 'destination-out' : 'source-over';
   ctx.fillStyle = st.eraser ? '#000' : st.color;
   ctx.beginPath();
-  ctx.arc(p.x * c.width, p.y * c.height, cmxWidth(st, c.width) / 2, 0, Math.PI * 2);
+  ctx.arc(p.x * S, p.y * S, cmxWidth(st, S) / 2, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
 }
 function drawCmxSeg(st, a, b) {
-  const c = $('colorMixPaint');
-  if (!c) return;
-  const ctx = c.getContext('2d');
+  ensureCmxBuf();
+  const ctx = cmx.bufCtx;
   if (!ctx) return;
+  const S = cmx.buf.width;
   ctx.save();
-  clipCmxMask(ctx, c.width);
   ctx.globalCompositeOperation = st.eraser ? 'destination-out' : 'source-over';
   ctx.strokeStyle = st.eraser ? '#000' : st.color;
   ctx.fillStyle = st.eraser ? '#000' : st.color;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
-  ctx.lineWidth = cmxWidth(st, c.width);
+  ctx.lineWidth = cmxWidth(st, S);
   ctx.beginPath();
-  ctx.moveTo(a.x * c.width, a.y * c.height);
-  ctx.lineTo(b.x * c.width, b.y * c.height);
+  ctx.moveTo(a.x * S, a.y * S);
+  ctx.lineTo(b.x * S, b.y * S);
   ctx.stroke();
   ctx.restore();
 }
 function redrawCmx() {
-  const c = $('colorMixPaint');
-  if (!c) return;
-  const ctx = c.getContext('2d');
+  ensureCmxBuf();
+  const ctx = cmx.bufCtx;
   if (!ctx) return;
-  ctx.clearRect(0, 0, c.width, c.height);
-  const S = c.width;
+  const S = cmx.buf.width;
+  ctx.clearRect(0, 0, S, S);
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   cmx.strokes.forEach((st) => {
     const pts = st.pts;
     if (!pts || !pts.length) return;
     ctx.save();
-    clipCmxMask(ctx, S);
     ctx.globalCompositeOperation = st.eraser ? 'destination-out' : 'source-over';
     ctx.strokeStyle = st.eraser ? '#000' : st.color;
     ctx.fillStyle = st.eraser ? '#000' : st.color;
@@ -7170,10 +7276,12 @@ function redrawCmx() {
     }
     ctx.restore();
   });
+  syncCmxView();
 }
 function clearCmxPaint() {
   cmx.strokes = [];
   cmx.cur = null;
+  if (cmx.bufCtx) cmx.bufCtx.clearRect(0, 0, cmx.buf.width, cmx.buf.height);
   const c = $('colorMixPaint');
   if (c) {
     const ctx = c.getContext('2d');
@@ -7186,6 +7294,7 @@ function onCmxDown(e) {
     setMgHint('colorMixHint', '먼저 물감 두 가지를 섞어서 색을 만들어 봐!', 'hint');
     return;
   }
+  if (!cmx.ready) return;
   const c = $('colorMixPaint');
   if (!c || e.target !== c) return;
   const p = cmxNorm(e);
@@ -7194,6 +7303,7 @@ function onCmxDown(e) {
   cmx.cur = { color: cmx.color, eraser: cmx.tool === 'eraser', pts: [p] };
   try { c.setPointerCapture(e.pointerId); } catch (err) {}
   drawCmxDot(cmx.cur, p);
+  syncCmxView();
   e.preventDefault();
 }
 function onCmxMove(e) {
@@ -7208,6 +7318,7 @@ function onCmxMove(e) {
     cmx.cur.pts.push(p);
     if (prev) drawCmxSeg(cmx.cur, prev, p); else drawCmxDot(cmx.cur, p);
   }
+  syncCmxView();
   e.preventDefault();
 }
 function onCmxUp(e) {

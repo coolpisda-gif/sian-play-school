@@ -3399,31 +3399,39 @@ button.nb-block { font-size: clamp(1rem, 2.8vw, 1.6rem); }
 .col-pick-toggle { background: #FFE4EE; }
 .col-picker {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  align-content: start;
   gap: 8px;
-  max-height: min(42dvh, 340px);
+  max-height: min(46dvh, 360px);
   overflow-y: auto;
-  padding: 10px;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 10px 10px 16px;
+  scroll-padding: 10px 0 16px;
   border: 3px solid var(--ink);
   border-radius: 20px;
   background: var(--paper);
   box-shadow: var(--shadow);
 }
+/* 도안 고르기를 연 동안에는 아래 색칠 판을 잠시 숨겨, 서랍이 화면 남는 높이를 넓게 쓰고 30종이 잘리지 않게 합니다 */
+body.col-picker-open .col-body { display: none; }
 .col-pick-card {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  padding: 6px 4px 5px;
+  padding: 5px 4px 4px;
   border-radius: 16px;
   border: 2.5px solid var(--ink);
   background: #FFF7EA;
   font-family: var(--font-title);
-  font-size: .86rem;
+  font-size: .82rem;
+  line-height: 1.15;
   color: var(--ink);
   touch-action: manipulation;
 }
-.col-pick-card svg { width: 100%; height: auto; display: block; }
+.col-pick-card svg, .col-pick-card .col-pick-img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain; display: block; }
+.col-pick-card .col-pick-img { border-radius: 10px; background: #FFFDF8; }
 .col-pick-card.on { background: #FFF0BF; outline: 3px solid var(--ink); outline-offset: 1px; }
 .col-body { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .col-stage-wrap { display: flex; justify-content: center; width: 100%; }
@@ -3445,7 +3453,8 @@ button.nb-block { font-size: clamp(1rem, 2.8vw, 1.6rem); }
 /* 외곽선: 두꺼운 획을 먼저 긋고 같은 모양을 종이색으로 덮어 겹치는 부분 안쪽 선을 지웁니다 → 한 줄 외곽선 */
 .col-outline-stroke { fill: #FFFDF8; stroke: #40304D; stroke-width: 13; stroke-linejoin: round; stroke-linecap: round; }
 .col-outline-fill { fill: #FFFDF8; stroke: none; }
-.col-paint { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; touch-action: none; cursor: crosshair; }
+.col-paint { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; touch-action: none; cursor: crosshair; }
+.col-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; z-index: 2; pointer-events: none; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
 .col-svg-front { z-index: 2; }
 .col-side { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
 .col-palette { display: grid; grid-template-columns: repeat(9, auto); justify-content: center; gap: 6px; }
@@ -3606,7 +3615,8 @@ button.nb-block { font-size: clamp(1rem, 2.8vw, 1.6rem); }
 }
 .cmx-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
 .cmx-svg-back { z-index: 0; }
-.cmx-paint { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; touch-action: none; cursor: crosshair; }
+.cmx-paint { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; touch-action: none; cursor: crosshair; }
+.cmx-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; z-index: 2; pointer-events: none; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
 .cmx-svg-front { z-index: 2; }
 .cmx-canvas-tools { display: flex; gap: 8px; justify-content: center; }
 @media (orientation: landscape) and (min-width: 900px) {

@@ -1000,14 +1000,8 @@
       <div class="col-body">
         <div class="col-stage-wrap">
           <div class="col-stage" id="coloringStage">
-            <svg class="col-svg col-svg-back" id="coloringBackSvg" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
-              <path id="coloringOutlineStroke" class="col-outline-stroke" d=""/>
-              <path id="coloringOutlineFill" class="col-outline-fill" d=""/>
-            </svg>
             <canvas id="coloringPaint" class="col-paint" aria-label="색칠하는 캔버스"></canvas>
-            <svg class="col-svg col-svg-front" id="coloringFrontSvg" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
-              <g id="coloringDetail"></g>
-            </svg>
+            <img id="coloringArt" class="col-art" alt="" aria-hidden="true" draggable="false">
           </div>
         </div>
         <div class="col-side">
@@ -1071,14 +1065,8 @@
             <button type="button" class="btn small secondary" id="cmxCanvasNext">다른 도안</button>
           </div>
           <div class="cmx-canvas-stage" id="cmxCanvasStage">
-            <svg class="cmx-svg cmx-svg-back" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
-              <path id="cmxOutlineStroke" class="col-outline-stroke" d=""/>
-              <path id="cmxOutlineFill" class="col-outline-fill" d=""/>
-            </svg>
             <canvas id="colorMixPaint" class="cmx-paint" aria-label="만든 색으로 색칠하는 캔버스"></canvas>
-            <svg class="cmx-svg cmx-svg-front" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
-              <g id="cmxDetail"></g>
-            </svg>
+            <img id="cmxArt" class="cmx-art" alt="" aria-hidden="true" draggable="false">
           </div>
           <div class="cmx-canvas-tools">
             <button type="button" class="btn small secondary" id="cmxErase">지우개</button>
@@ -1363,6 +1351,7 @@
 <script src="audio/bank-09.js"></script>
 <script src="audio/bank-10.js"></script>
 <script src="audio/clips.js"></script>
+<script src="coloring-art.js"></script>
 <script src="app.js"></script>
 <script src="car-town.js"></script>
 <script src="pwa.js"></script>
