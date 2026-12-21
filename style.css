@@ -3681,9 +3681,21 @@ body.col-picker-open .col-body { display: none; }
    ============================================================ */
 .update-btn { min-height: 48px; padding: 8px 14px; font-size: 1rem; background: #F1E9FF; }
 .update-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(64, 48, 77, .22); }
+.update-btn .app-ver {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 30px; height: 24px; padding: 0 7px; margin-left: -2px;
+  border-radius: 999px; background: #FFFDF8; border: 2px solid var(--ink);
+  font-family: var(--font-title); font-size: .78rem; line-height: 1; color: var(--ink);
+  letter-spacing: 0;
+}
 @media (max-width: 639px) {
-  .update-btn { padding: 8px 10px; }
+  .update-btn { padding: 8px 10px; gap: 4px; }
   .update-btn span { display: none; }
+  .update-btn .app-ver { display: inline-flex; }
+}
+@media (max-width: 420px) {
+  .update-btn { padding: 6px 8px; }
+  .update-btn .app-ver { min-width: 26px; height: 22px; padding: 0 5px; font-size: .72rem; }
 }
 @media (max-width: 480px) {
   body:not([data-screen="home"]) .star-badge { display: none; }

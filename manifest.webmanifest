@@ -5,7 +5,7 @@
   "description": "한글·숫자·알파벳·그림 단어·색칠공부·자동차 마을 3종을 담은 유아 놀이 학습 앱",
   "lang": "ko",
   "dir": "ltr",
-  "start_url": "./index.html#home",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
