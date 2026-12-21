@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF3DF">
-<meta name="app-version" content="2026-12-21-v6-pwa-fix">
+<meta name="app-version" content="2026-12-21-v7-polish">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -34,10 +34,10 @@
   </div>
   <div class="topbar-title" aria-hidden="true">시안이의 놀이학교</div>
   <div class="topbar-right">
-    <button type="button" id="updateBtn" class="btn update-btn" aria-label="앱 업데이트 확인 (현재 v6)" title="앱 업데이트 확인 (현재 v6)">
+    <button type="button" id="updateBtn" class="btn update-btn" aria-label="앱 업데이트 확인 (현재 v7)" title="앱 업데이트 확인 (현재 v7)">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 8.5A8 8 0 1 0 20 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M19.5 3.8v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span id="updateLabel">업데이트</span>
-      <span id="appVersion" class="app-ver" aria-label="현재 앱 버전">v6</span>
+      <span id="appVersion" class="app-ver" aria-label="현재 앱 버전">v7</span>
     </button>
     <button type="button" id="fullBtn" class="btn full-btn" aria-pressed="false" aria-label="전체 화면으로 보기">
       <svg class="ic ic-expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1121,6 +1121,7 @@
       </div>
       <div class="ct-head-side">
         <span class="ct-progress" id="townDeliveryProgress">배달 0 / 3</span>
+        <button type="button" class="btn small ct-next-btn" id="townDeliveryNext" hidden>다음 배달 ▶</button>
         <button type="button" class="btn small ct-bgm-btn" data-bgm-toggle aria-pressed="true"><span class="ct-bgm-label">배경음 켜짐</span></button>
       </div>
     </div>
@@ -1161,13 +1162,11 @@
             <div class="ct-speech-bubble" id="townDeliverySpeech">물건을 트럭에 실어 보자!</div>
           </div>
           <div class="ct-badge-pill" id="townDeliveryBadge" aria-live="polite">0 / 3</div>
-          <div class="ct-tray-wrap">
-            <span class="ct-tray-label">실을 물건</span>
-            <div class="ct-tray ct-tray-purple" id="townDeliveryTray" role="group" aria-label="배달할 물건 고르기"></div>
-          </div>
-          <div class="ct-fly-layer" id="townDeliveryFly" aria-hidden="true"></div>
-          <div class="ct-burst-layer" id="townDeliveryBurst" aria-hidden="true"></div>
           <div class="ct-arrive-bubble" id="townDeliveryBubble" hidden></div>
+        </div>
+        <div class="ct-tray-wrap ct-delivery-tray-wrap">
+          <span class="ct-tray-label">실을 물건 · 콕 누르면 트럭에 쏙!</span>
+          <div class="ct-tray ct-tray-purple" id="townDeliveryTray" role="group" aria-label="배달할 물건 고르기"></div>
         </div>
         <div class="ct-delivery-bottom">
           <div class="ct-count-card">
@@ -1180,6 +1179,8 @@
             <span class="ct-load-label" id="townDeliveryGoLabel">배달 출발!</span>
           </button>
         </div>
+        <div class="ct-fly-layer" id="townDeliveryFly" aria-hidden="true"></div>
+        <div class="ct-burst-layer" id="townDeliveryBurst" aria-hidden="true"></div>
       </div>
     </div>
   </section>
@@ -1259,6 +1260,7 @@
       </div>
       <div class="ct-head-side">
         <span class="ct-progress" id="townCleanerProgress">수거 0 / 3</span>
+        <button type="button" class="btn small ct-next-btn" id="townCleanerNextStage" hidden>다음 단계 ▶</button>
         <button type="button" class="btn small ct-bgm-btn" data-bgm-toggle aria-pressed="true"><span class="ct-bgm-label">배경음 켜짐</span></button>
       </div>
     </div>
@@ -1354,6 +1356,7 @@
 <script src="audio/bank-10.js"></script>
 <script src="audio/clips.js"></script>
 <script src="coloring-art.js"></script>
+<script src="word-art.js"></script>
 <script src="app.js"></script>
 <script src="car-town.js"></script>
 <script src="pwa.js"></script>

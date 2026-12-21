@@ -47,6 +47,13 @@ function krTopicParticle(word) {
   if (code >= 0xAC00 && code <= 0xD7A3) return (code - 0xAC00) % 28 > 0 ? '은' : '는';
   return '는';
 }
+/* 마지막 글자의 받침 유무로 이/가 을 고릅니다 */
+function krSubjectParticle(word) {
+  const ch = String(word).slice(-1);
+  const code = ch.charCodeAt(0);
+  if (code >= 0xAC00 && code <= 0xD7A3) return (code - 0xAC00) % 28 > 0 ? '이' : '가';
+  return '가';
+}
 function bumpEl(el) {
   if (!el) return;
   el.classList.remove('bump');
@@ -724,6 +731,11 @@ footprint: `
 };
 
 function artSVG(id, cls) {
+  /* v7: word-art.js 의 컬러 유아 그림책 일러스트(투명 WebP)를 먼저 사용하고, 없으면 기존 SVG 로 그립니다 */
+  const wimg = (window.WORD_ART && window.WORD_ART[id]) || null;
+  if (wimg) {
+    return `<svg class="art-svg word-art ${cls || ''}" viewBox="0 0 100 100" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet"><image href="${wimg}" x="1" y="1" width="98" height="98" preserveAspectRatio="xMidYMid meet"/></svg>`;
+  }
   const inner = ART[id];
   if (!inner) return '';
   return `<svg class="art-svg ${cls || ''}" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g stroke="#40304D" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">${inner}</g></svg>`;
@@ -2374,6 +2386,10 @@ const ALPHABET = [
   { ch: 'Z', nameKo: '제트', word: 'Zebra', ko: '지브라', art: 'zebra', shape: 'zigroad', shapeName: '지그재그 길', shapeHint: '지그재그로 꺾인 모양이야!' },
 ];
 
+/* v7: 영어 음성으로 녹음한 알파벳 글자 이름의 영어 철자 (speech --voice self) */
+const ABC_EN_NAME = ['ay', 'bee', 'see', 'dee', 'ee', 'eff', 'gee', 'aitch', 'eye', 'jay', 'kay', 'ell',
+  'em', 'en', 'oh', 'pee', 'cue', 'ar', 'ess', 'tee', 'you', 'vee', 'double you', 'ex', 'why', 'zee'];
+
 /* --- 한글 따라 쓰기 24자 (이름·예시 낱말) --- */
 const KOREAN_TRACE = [
   { ch: 'ㄱ', read: '기역', word: '고양이', art: PICTURE_WORDS['고양이'], vowel: false },
@@ -2560,14 +2576,15 @@ function buildClipInfo(key) {
     return { text: defaultAbcClipText(key) };
   }
   if (kind === 'abcName') {
-    const it = ALPHABET.find((x) => x.ch === String(arg).toUpperCase());
-    if (!it) return null;
-    return { text: it.nameKo + '!' };
+    const i = ALPHABET.findIndex((x) => x.ch === String(arg).toUpperCase());
+    if (i < 0) return null;
+    /* v7: 영어 음성으로 다시 녹음한 알파벳 이름 (예: B → bee) */
+    return { text: ABC_EN_NAME[i] + '!' };
   }
   if (kind === 'abcWord') {
-    const it = ALPHABET.find((x) => x.ch === String(arg).toUpperCase());
-    if (!it) return null;
-    return { text: it.ko + '!' };
+    const i = ALPHABET.findIndex((x) => x.ch === String(arg).toUpperCase());
+    if (i < 0) return null;
+    return { text: ALPHABET[i].word + '!' };
   }
   if (kind === 'count') {
     const n = Number(arg);
@@ -2595,7 +2612,7 @@ function buildClipInfo(key) {
     const i = ALPHABET.findIndex((it) => it.ch === String(arg).toUpperCase());
     if (i < 0) return null;
     const it = ALPHABET[i];
-    return { text: it.nameKo + '. ' + it.ko };
+    return { text: ABC_EN_NAME[i] + '. ' + it.word };
   }
   if (kind === 'word') {
     const art = PICTURE_WORDS[arg];
@@ -4845,7 +4862,9 @@ function ballSVG(artId) {
     <path d="M22 85 L26 74 L38 81 L32 92 Z" fill="#40304D"/>
     <path d="M78 85 L74 74 L62 81 L68 92 Z" fill="#40304D"/>
     <circle cx="50" cy="50" r="33" fill="#FFFFFF" stroke="#40304D" stroke-width="3.5"/>
-    <g transform="translate(21 21) scale(0.58)" stroke="#40304D" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round">${ART[artId] || ''}</g>
+    ${(window.WORD_ART && window.WORD_ART[artId])
+      ? `<image href="${window.WORD_ART[artId]}" x="27" y="27" width="46" height="46" preserveAspectRatio="xMidYMid meet"/>`
+      : `<g transform="translate(21 21) scale(0.58)" stroke="#40304D" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round">${ART[artId] || ''}</g>`}
   </svg>`;
 }
 
@@ -6642,6 +6661,7 @@ function fitColoringCanvas() {
   const c = $('coloringPaint');
   const stage = $('coloringStage');
   if (!c || !stage) return;
+  sizeColoringStage();
   const cr = c.getBoundingClientRect();
   const sr = stage.getBoundingClientRect();
   const w = cr.width || Math.max(0, sr.width - 8);
@@ -6652,6 +6672,19 @@ function fitColoringCanvas() {
   const px = Math.round(size * dpr);
   if (c.width !== px || c.height !== px) { c.width = px; c.height = px; }
   redrawColoring();
+}
+/* v7: 색칠 판이 남는 공간을 정사각형으로 꽉 채우도록 실제 px 크기를 계산해 넣습니다 */
+function sizeColoringStage() {
+  const stage = $('coloringStage');
+  const wrap = document.querySelector('#screen-coloring .col-stage-wrap');
+  if (!stage || !wrap) return;
+  if (document.body.classList.contains('col-picker-open')) return;
+  const r = wrap.getBoundingClientRect();
+  const size = Math.floor(Math.min(r.width, r.height));
+  if (size > 40) {
+    stage.style.width = size + 'px';
+    stage.style.height = size + 'px';
+  }
 }
 function colNorm(e) {
   const c = $('coloringPaint');
@@ -6986,6 +7019,11 @@ function initColoring() {
     const ro = new ResizeObserver(() => { if (routeNow === 'coloring') fitColoringCanvas(); });
     ro.observe(stage);
   }
+  const stageWrap = document.querySelector('#screen-coloring .col-stage-wrap');
+  if (stageWrap && window.ResizeObserver) {
+    const ro2 = new ResizeObserver(() => { if (routeNow === 'coloring') fitColoringCanvas(); });
+    ro2.observe(stageWrap);
+  }
   window.addEventListener('resize', () => {
     if (routeNow !== 'coloring') return;
     fitColoringCanvas();
@@ -7199,6 +7237,7 @@ function fitCmxCanvas() {
   const stage = $('cmxCanvasStage');
   if (!c || !stage) return;
   if (routeNow !== 'color-mix') return;
+  sizeCmxStage();
   const cr = c.getBoundingClientRect();
   const sr = stage.getBoundingClientRect();
   const w = cr.width || Math.max(0, sr.width - 8);
@@ -7209,6 +7248,24 @@ function fitCmxCanvas() {
   const px = Math.round(size * dpr);
   if (c.width !== px || c.height !== px) { c.width = px; c.height = px; }
   redrawCmx();
+}
+/* v7: 색깔 섞기 도안 캔버스도 오른쪽 칸의 남는 공간을 정사각형으로 꽉 채웁니다 */
+function sizeCmxStage() {
+  const right = document.querySelector('#screen-color-mix .cmx-right');
+  const stage = $('cmxCanvasStage');
+  if (!right || !stage) return;
+  const rr = right.getBoundingClientRect();
+  if (!rr.width || !rr.height) return;
+  const head = right.querySelector('.cmx-canvas-head');
+  const tools = right.querySelector('.cmx-canvas-tools');
+  const hh = head ? head.getBoundingClientRect().height : 0;
+  const th = tools ? tools.getBoundingClientRect().height : 0;
+  const availH = rr.height - hh - th - 16;
+  const size = Math.floor(Math.min(rr.width, availH));
+  if (size > 40) {
+    stage.style.width = size + 'px';
+    stage.style.height = size + 'px';
+  }
 }
 function cmxNorm(e) {
   const c = $('colorMixPaint');
@@ -7449,6 +7506,11 @@ function initColorMix() {
   if (stage && window.ResizeObserver) {
     const ro = new ResizeObserver(() => { if (routeNow === 'color-mix') fitCmxCanvas(); });
     ro.observe(stage);
+  }
+  const right = document.querySelector('#screen-color-mix .cmx-right');
+  if (right && window.ResizeObserver) {
+    const ro2 = new ResizeObserver(() => { if (routeNow === 'color-mix') fitCmxCanvas(); });
+    ro2.observe(right);
   }
   window.addEventListener('resize', () => { if (routeNow === 'color-mix') fitCmxCanvas(); });
 }
@@ -7860,7 +7922,7 @@ function renderAbcPhonicsRound() {
   $('abcPhonicsOptions').innerHTML = options.map((c) =>
     `<button type="button" class="abc-opt abc-opt-letter" data-ch="${c}" aria-label="알파벳 ${c}">${c}</button>`
   ).join('');
-  setMgHint('abcPhonicsHint', `"${it.ko}!" 소리를 잘 듣고, 첫 글자를 골라 봐!`, '');
+  setMgHint('abcPhonicsHint', `"${it.word}!" 소리를 잘 듣고, 첫 글자를 골라 봐!`, '');
   abcPhonics.roundId += 1;
   const rid = abcPhonics.roundId;
   abcPhonics.autoSayId = abcSayAuto('abcWord:' + ch, 500, () => routeNow === 'abc-phonics' && abcPhonics.phase === 'ask' && abcPhonics.roundId === rid);
@@ -8559,8 +8621,24 @@ function fillStaticArt() {
   if (sprite) sprite.innerHTML = carUpSVG();
 }
 
+function syncTopbarHeight() {
+  try {
+    const tb = document.querySelector('.topbar');
+    if (!tb) return;
+    const h = Math.round(tb.getBoundingClientRect().height);
+    if (h > 0) document.documentElement.style.setProperty('--topbar-h', h + 'px');
+  } catch (e) {}
+}
+
 function init() {
   fillStaticArt();
+  syncTopbarHeight();
+  window.addEventListener('resize', syncTopbarHeight);
+  window.addEventListener('orientationchange', () => later(syncTopbarHeight, 300));
+  const tbEl = document.querySelector('.topbar');
+  if (tbEl && window.ResizeObserver) {
+    try { new ResizeObserver(syncTopbarHeight).observe(tbEl); } catch (e) {}
+  }
   updateSoundUI();
   /* 첫 탭 전부터 <audio preload="auto"> 를 만들어 둡니다 (개별 클립 data URL 즉시 재생 준비) */
   if (soundOn) getAudioEl();

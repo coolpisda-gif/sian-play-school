@@ -4330,3 +4330,170 @@ body.ct-dragging-body { touch-action: none; overflow-x: hidden; user-select: non
   .ct-listen-btn { min-height: 46px; }
 }
 .ct-trash-ground { width: fit-content; min-width: min(100%, 220px); margin: 0 auto; }
+
+/* ============================================================
+   v7 — 색칠공부 · 색깔 섞기: 캔버스를 화면에 꽉 차게 확대
+   ============================================================ */
+body[data-screen="coloring"] .breadcrumb-bar,
+body[data-screen="color-mix"] .breadcrumb-bar { display: none; }
+
+/* ---- 색칠공부 ---- */
+body[data-screen="coloring"] { overflow: hidden; padding-bottom: 0; }
+#screen-coloring {
+  height: calc(100dvh - var(--topbar-h, 73px));
+  max-width: none;
+  padding: 8px clamp(10px, 2.2vw, 22px) 8px;
+  display: flex;
+  flex-direction: column;
+}
+#screen-coloring .col-wrap { flex: 1 1 auto; min-height: 0; width: 100%; max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 4px; }
+#screen-coloring .mg-head { flex: none; flex-wrap: nowrap; gap: 8px; }
+#screen-coloring .mg-head-text { display: flex; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0; }
+#screen-coloring .mg-head-text .badge { display: none; }
+#screen-coloring .mg-head h2 { margin: 0; font-size: clamp(1rem, 2.1vw, 1.38rem); line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#screen-coloring .mg-head-side { gap: 6px; flex: none; }
+#screen-coloring .mg-listen, #screen-coloring .mg-progress { min-height: 38px; padding: 3px 12px; font-size: .9rem; }
+#screen-coloring .col-bar { flex: none; gap: 6px; }
+#screen-coloring .col-bar .btn { min-height: 38px; padding: 3px 14px; font-size: .92rem; }
+#screen-coloring .col-picker { flex: 1 1 auto; min-height: 0; max-height: none; }
+body.col-picker-open #screen-coloring .col-body { display: none; }
+#screen-coloring .col-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: row; align-items: stretch; justify-content: center; gap: clamp(8px, 1.6vw, 16px); }
+#screen-coloring .col-stage-wrap { flex: 1 1 auto; min-width: 0; min-height: 0; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+#screen-coloring .col-stage { flex: none; width: min(100%, calc(100dvh - 168px)); height: auto; aspect-ratio: 1 / 1; max-width: none; max-height: none; }
+#screen-coloring .col-side { flex: none; width: clamp(132px, 15vw, 190px); justify-content: center; gap: 8px; }
+#screen-coloring .col-palette { grid-template-columns: repeat(3, auto); gap: 5px; }
+#screen-coloring .col-swatch { width: clamp(34px, 4.6vh, 42px); height: clamp(34px, 4.6vh, 42px); border-width: 2.5px; }
+#screen-coloring .col-swatch.selected { outline-width: 3px; outline-offset: 1px; transform: scale(1.04); }
+#screen-coloring .col-brush-row { flex-direction: column; gap: 3px; }
+#screen-coloring .col-tools-label { font-size: .78rem; }
+#screen-coloring .col-brushes { display: grid; grid-template-columns: repeat(3, auto); gap: 5px; justify-content: center; }
+#screen-coloring .col-brush { width: clamp(32px, 4.2vh, 40px); height: clamp(32px, 4.2vh, 40px); }
+#screen-coloring .col-brush i { transform: scale(.82); }
+#screen-coloring .col-actions { flex-direction: column; width: 100%; gap: 5px; }
+#screen-coloring .col-actions .btn { width: 100%; min-height: 36px; padding: 3px 8px; font-size: .88rem; }
+#screen-coloring .mg-hint { flex: none; min-height: 0; padding: 3px 10px; font-size: clamp(.78rem, 1.7vw, .95rem); }
+
+@media (max-width: 900px) {
+  #screen-coloring .col-body { flex-direction: column; gap: 6px; }
+  #screen-coloring .col-side { width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 5px 12px; }
+  #screen-coloring .col-palette { flex: 1 1 100%; grid-template-columns: repeat(9, auto); gap: 4px; justify-content: center; }
+  #screen-coloring .col-swatch { width: clamp(30px, 4.4vw, 42px); height: clamp(30px, 4.4vw, 42px); }
+  #screen-coloring .col-brush-row { flex-direction: row; gap: 6px; }
+  #screen-coloring .col-brushes { grid-template-columns: repeat(5, auto); gap: 5px; }
+  #screen-coloring .col-brush { width: clamp(34px, 5.2vw, 42px); height: clamp(34px, 5.2vw, 42px); }
+  #screen-coloring .col-actions { flex-direction: row; width: auto; gap: 6px; }
+  #screen-coloring .col-actions .btn { width: auto; }
+}
+@media (max-width: 420px) {
+  #screen-coloring .mg-head h2 { font-size: .96rem; }
+  #screen-coloring .mg-listen span { display: none; }
+  #screen-coloring .col-bar .btn { padding: 3px 10px; font-size: .86rem; }
+  #screen-coloring .col-swatch { width: 30px; height: 30px; border-width: 2px; }
+  #screen-coloring .col-palette { gap: 4px; }
+  #screen-coloring .col-actions .btn { min-height: 34px; padding: 2px 8px; font-size: .82rem; }
+}
+
+/* ---- 색깔 섞기 놀이 ---- */
+body[data-screen="color-mix"] { overflow: hidden; padding-bottom: 0; }
+#screen-color-mix {
+  height: calc(100dvh - var(--topbar-h, 73px));
+  max-width: none;
+  padding: 8px clamp(10px, 2.2vw, 22px) 8px;
+  display: flex;
+  flex-direction: column;
+}
+#screen-color-mix .cmx-wrap { flex: 1 1 auto; min-height: 0; width: 100%; max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 4px; }
+#screen-color-mix .mg-head { flex: none; gap: 8px; }
+#screen-color-mix .mg-head-text { min-width: 0; flex: 1 1 auto; }
+#screen-color-mix .mg-head-text .badge { display: none; }
+#screen-color-mix .mg-head h2 { margin: 0; font-size: clamp(1rem, 2.1vw, 1.38rem); line-height: 1.15; }
+#screen-color-mix .mg-listen, #screen-color-mix .mg-progress { min-height: 38px; padding: 3px 12px; font-size: .9rem; }
+#screen-color-mix .cmx-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: row; align-items: stretch; justify-content: center; gap: clamp(10px, 2vw, 22px); }
+#screen-color-mix .cmx-left { flex: 0 1 auto; width: clamp(320px, 34%, 420px); justify-content: center; gap: 10px; }
+#screen-color-mix .cmx-bases { width: 100%; max-width: 420px; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+#screen-color-mix .cmx-base { min-width: 0; }
+#screen-color-mix .cmx-stage { min-height: 118px; padding: 10px 12px; gap: 8px; }
+#screen-color-mix .cmx-cup { width: 88px; height: 88px; }
+#screen-color-mix .cmx-result { width: 112px; height: 112px; }
+#screen-color-mix .cmx-right { flex: 1 1 auto; min-width: 0; min-height: 0; height: 100%; justify-content: flex-start; gap: 6px; }
+#screen-color-mix .cmx-canvas-head { flex: none; min-height: 0; font-size: .92rem; }
+#screen-color-mix .cmx-canvas-head .btn { min-height: 36px; padding: 3px 12px; }
+#screen-color-mix .cmx-canvas-stage { flex: none; width: min(100%, 50vh, 560px); height: auto; aspect-ratio: 1 / 1; max-width: none; }
+#screen-color-mix .cmx-canvas-tools { flex: none; }
+#screen-color-mix .cmx-canvas-tools .btn { min-height: 36px; padding: 3px 14px; }
+#screen-color-mix .mg-hint { flex: none; min-height: 0; padding: 3px 10px; font-size: clamp(.78rem, 1.7vw, .95rem); }
+
+@media (max-width: 900px) {
+  #screen-color-mix .cmx-body { flex-direction: column; align-items: center; gap: 6px; }
+  #screen-color-mix .cmx-left { width: 100%; max-width: 560px; gap: 5px; }
+  #screen-color-mix .cmx-stage { min-height: 92px; padding: 8px 10px; }
+  #screen-color-mix .cmx-cup { width: 68px; height: 68px; }
+  #screen-color-mix .cmx-result { width: 86px; height: 86px; }
+  #screen-color-mix .cmx-right { flex: 1 1 auto; width: 100%; }
+}
+@media (max-width: 420px) {
+  #screen-color-mix .mg-head h2 { font-size: .96rem; }
+  #screen-color-mix .mg-listen span { display: none; }
+  #screen-color-mix .cmx-left { gap: 4px; }
+  #screen-color-mix .cmx-bases { gap: 4px; }
+  #screen-color-mix .cmx-stage { min-height: 86px; padding: 6px 8px; }
+  #screen-color-mix .cmx-cup { width: 62px; height: 62px; }
+  #screen-color-mix .cmx-result { width: 78px; height: 78px; }
+  #screen-color-mix .cmx-canvas-head { font-size: .86rem; }
+}
+
+/* ============================================================
+   v7 — 자동차 마을: 배달 트럭 도로 위 고정 · 다음 단계 버튼 · 교통안전 주행/비켜나기
+   ============================================================ */
+/* 상단 바의 다음 단계 / 다음 배달 버튼 */
+.ct-next-btn { min-height: 42px; padding: 6px 14px; font-family: var(--font-title); font-size: .96rem; background: #6CCB7A; color: var(--ink); border: 2.5px solid var(--ink); box-shadow: 0 4px 0 rgba(64, 48, 77, .2); touch-action: manipulation; }
+.ct-next-btn[hidden] { display: none; }
+.ct-next-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(64, 48, 77, .2); }
+.ct-next-btn.ct-soft-tap { animation: ctSoftTap .28s ease; }
+@media (max-width: 520px) {
+  .ct-next-btn { min-height: 38px; padding: 4px 10px; font-size: .82rem; }
+  .ct-game-screen .ct-head-text .badge { display: none; }
+  .ct-game-screen .ct-head .ct-progress { display: none; }
+  .ct-game-screen .ct-head-side { gap: 5px; }
+}
+
+/* ---- 1) 숫자 배달 자동차: 트럭이 아스팔트 도로 위에 바퀴를 딛고 서도록 ---- */
+.ct-delivery-wrap { position: relative; gap: 6px; }
+#townDeliveryStage { position: relative; display: block; height: clamp(190px, 28vh, 270px); min-height: 0; }
+#townDeliveryStage .ct-delivery-scene { position: absolute; inset: 0; min-height: 0; }
+#townDeliveryStage .ct-delivery-car { left: 44%; bottom: 2.5%; width: min(40%, 300px); transform: translateX(-50%); z-index: 4; }
+#townDeliveryStage .ct-speech { max-width: 35%; }
+#townDeliveryStage .ct-arrive-bubble { top: 10px; }
+.ct-delivery-wrap .ct-delivery-tray-wrap { margin: 0; }
+.ct-delivery-wrap .ct-tray-label { display: none; }
+.ct-delivery-wrap .ct-tray.ct-tray-big { --tray-cell: clamp(58px, 6.4vw, 78px); }
+.ct-delivery-wrap .ct-tray-big .ct-tray-item { max-width: 78px; }
+.ct-delivery-wrap > .ct-fly-layer { position: absolute; inset: 0; z-index: 20; }
+.ct-delivery-wrap > .ct-burst-layer { position: absolute; inset: 0; z-index: 21; }
+
+/* ---- 2) 꼬마 교통안전 운전사 ---- */
+.ct-act-go { background: #6CCB7A; }
+.ct-act-go small { color: #1F4A2B; }
+.ct-traffic-car.driving .ct-car-art { animation: ctCarBobbing .28s ease-in-out infinite alternate; }
+.ct-traffic-car.braking .ct-car-art { animation: ctBrakeRock .5s ease; }
+.ct-traffic-car.braking .ct-wheel { animation: ctWheelSpin 1.1s linear infinite; transform-box: fill-box; transform-origin: center; }
+.ct-traffic-car.slow-driving .ct-wheel { animation-duration: 1.35s; }
+
+/* 동물 친구가 횡단보도를 끝까지 건너 화면 밖으로 완전히 사라집니다 (도중에 차가 출발하지 않음) */
+@keyframes ctFriendCross {
+  0% { transform: translate(24px, 0); opacity: 1; }
+  10% { transform: translate(0, 0); opacity: 1; }
+  48% { transform: translate(calc(var(--ct-friend-exit, -600px) * 0.48), -3px); opacity: 1; }
+  84% { opacity: 1; }
+  100% { transform: translate(var(--ct-friend-exit, -600px), 0); opacity: 0; }
+}
+.ct-traffic-stage.friend-gone .ct-crossing-friend { opacity: 0 !important; visibility: hidden; animation: none !important; }
+
+/* 어린이 보호구역: 앞에 있던 돼지·공룡이 길 옆으로 비켜나 화면 밖으로 사라진 뒤 차가 천천히 지나갑니다 */
+@keyframes ctKidsLeave {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  45% { transform: translate(18px, 26px) scale(.94); opacity: 1; }
+  100% { transform: translate(52px, 190px) scale(.7); opacity: 0; visibility: hidden; }
+}
+.ct-traffic-stage.kids-clear .ct-school-kids { animation: ctKidsLeave .9s ease-in forwards; pointer-events: none; }
+.ct-traffic-stage[data-sc="schoolzone"] .ct-school-kids { z-index: 3; }

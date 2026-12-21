@@ -41,7 +41,7 @@ const TOWN_AUDIO_TEXT = {
   'townDeliveryGoal:18': '열여덟 개를 실어 보자!',
   'townDeliveryGoal:19': '열아홉 개를 실어 보자!',
   'townDeliveryGoal:20': '스무 개를 실어 보자!',
-  'townDeliveryHowTo': '물건을 손가락으로 끌어서 트럭에 넣어 보자! 물건을 콕 누르고 트럭을 누르면 더 쉬워!',
+  'townDeliveryHowTo': '물건을 콕 누르면 트럭 적재함에 쏙 들어가! 오늘의 물건을 찾아서 콕 눌러 보자!',
   'townDeliveryLoaded': '우와! 모두 실었네! 이제 배달 출발 버튼을 눌러 보자!',
   'townDeliveryDepart': '배달 출발! 출발!',
   'townDeliveryDone': '배달 성공! 정말 잘했어!',
@@ -55,6 +55,15 @@ const TOWN_AUDIO_TEXT = {
   'townDeliveryNotTarget:ball': '공은 오늘 배달할 물건이 아니야. 목표 물건을 찾아보자!',
   'townDeliveryNotTarget:toycar': '장난감 자동차는 오늘 배달할 물건이 아니야. 목표 물건을 찾아보자!',
   'townDeliveryNotTarget:dinotoy': '공룡 장난감은 오늘 배달할 물건이 아니야. 목표 물건을 찾아보자!',
+  'townDeliveryWrongTarget:apple': '이건 사과가 아니야!',
+  'townDeliveryWrongTarget:banana': '이건 바나나가 아니야!',
+  'townDeliveryWrongTarget:strawberry': '이건 딸기가 아니야!',
+  'townDeliveryWrongTarget:bread': '이건 빵이 아니야!',
+  'townDeliveryWrongTarget:ball': '이건 공이 아니야!',
+  'townDeliveryWrongTarget:toycar': '이건 장난감 자동차가 아니야!',
+  'townDeliveryWrongTarget:dinotoy': '이건 공룡 장난감이 아니야!',
+  'townDeliveryNextRound': '또 배달하러 갈까?',
+  'townDeliveryNextUp': '배달 성공! 다음 배달도 해 볼까?',
   'townDeliveryComplete': '숫자 배달을 모두 마쳤어! 정말 잘했어!',
 
   'townTrafficIntro': '오늘은 꼬마 운전사가 되어 안전하게 운전해 볼까?',
@@ -501,39 +510,39 @@ function ctBackdropSVG(kind) {
   }
   return `<svg viewBox="0 0 800 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
     <rect width="800" height="360" fill="#CDEFFF"/>
-    <circle cx="694" cy="56" r="32" fill="#FFD65A" stroke="#40304D" stroke-width="5"/>
-    <g fill="#FFFDF8"><ellipse cx="126" cy="58" rx="48" ry="20"/><ellipse cx="166" cy="50" rx="30" ry="15"/><ellipse cx="462" cy="48" rx="44" ry="18"/><ellipse cx="500" cy="42" rx="28" ry="14"/></g>
-    <path d="M0 210 C120 174 230 182 340 204 C460 166 600 168 800 200 V256 H0 Z" fill="#A8DFB6"/>
+    <circle cx="694" cy="44" r="32" fill="#FFD65A" stroke="#40304D" stroke-width="5"/>
+    <g fill="#FFFDF8"><ellipse cx="126" cy="46" rx="48" ry="20"/><ellipse cx="166" cy="38" rx="30" ry="15"/><ellipse cx="462" cy="36" rx="44" ry="18"/><ellipse cx="500" cy="30" rx="28" ry="14"/></g>
+    <path d="M0 168 C120 132 230 140 340 162 C460 124 600 126 800 158 V216 H0 Z" fill="#A8DFB6"/>
     <g>
-      <rect x="42" y="132" width="156" height="116" rx="16" fill="#FFE3EE" stroke="#40304D" stroke-width="5"/>
-      <path d="M34 134 H206 L194 164 H46 Z" fill="#FF8FB0" stroke="#40304D" stroke-width="4" stroke-linejoin="round"/>
-      <rect x="58" y="176" width="124" height="52" rx="8" fill="#FFFDF8" stroke="#40304D" stroke-width="3.5"/>
-      <circle cx="96" cy="198" r="15" fill="#FF6F7D" stroke="#40304D" stroke-width="3"/>
-      <text x="150" y="207" text-anchor="middle" font-family="Jua, sans-serif" font-size="22" fill="#40304D">과일</text>
+      <rect x="42" y="90" width="156" height="116" rx="16" fill="#FFE3EE" stroke="#40304D" stroke-width="5"/>
+      <path d="M34 92 H206 L194 122 H46 Z" fill="#FF8FB0" stroke="#40304D" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="58" y="134" width="124" height="52" rx="8" fill="#FFFDF8" stroke="#40304D" stroke-width="3.5"/>
+      <circle cx="96" cy="156" r="15" fill="#FF6F7D" stroke="#40304D" stroke-width="3"/>
+      <text x="150" y="165" text-anchor="middle" font-family="Jua, sans-serif" font-size="22" fill="#40304D">과일</text>
     </g>
     <g>
-      <rect x="250" y="146" width="140" height="102" rx="16" fill="#FFF1C9" stroke="#40304D" stroke-width="5"/>
-      <path d="M240 148 H400 L388 176 H252 Z" fill="#FFB347" stroke="#40304D" stroke-width="4" stroke-linejoin="round"/>
-      <rect x="266" y="184" width="108" height="44" rx="8" fill="#FFFDF8" stroke="#40304D" stroke-width="3.5"/>
-      <path d="M292 208 C292 198 302 194 314 194 C326 194 336 198 336 208 Z" fill="#F4B76A" stroke="#40304D" stroke-width="3"/>
-      <text x="300" y="220" text-anchor="middle" font-family="Jua, sans-serif" font-size="0" fill="#40304D"> </text>
+      <circle cx="300" cy="180" r="24" fill="#6CCB7A" stroke="#40304D" stroke-width="4"/><rect x="295" y="194" width="10" height="12" fill="#A9744B" stroke="#40304D" stroke-width="3"/>
+      <circle cx="520" cy="182" r="22" fill="#6CCB7A" stroke="#40304D" stroke-width="4"/><rect x="515" y="194" width="10" height="12" fill="#A9744B" stroke="#40304D" stroke-width="3"/>
+      <path d="M222 206 H262 M404 206 H452 M562 206 H590" stroke="#FFFDF8" stroke-width="9" stroke-linecap="round"/>
+      <path d="M216 186 V206 M268 186 V206 M398 182 V206 M458 182 V206 M216 192 H268 M398 188 H458" stroke="#FFFDF8" stroke-width="6" stroke-linecap="round"/>
     </g>
     <g>
-      <rect x="592" y="132" width="164" height="116" rx="16" fill="#E0F2FF" stroke="#40304D" stroke-width="5"/>
-      <path d="M584 134 H764 L752 164 H596 Z" fill="#7CC6F2" stroke="#40304D" stroke-width="4" stroke-linejoin="round"/>
-      <rect x="610" y="176" width="128" height="52" rx="8" fill="#FFFDF8" stroke="#40304D" stroke-width="3.5"/>
-      <circle cx="650" cy="202" r="14" fill="#FFD65A" stroke="#40304D" stroke-width="3"/>
-      <path d="M650 188 L650 202 L660 208" fill="none" stroke="#40304D" stroke-width="3"/>
-      <rect x="682" y="190" width="28" height="26" rx="5" fill="#8FD98B" stroke="#40304D" stroke-width="3"/>
-      <text x="696" y="209" text-anchor="middle" font-family="Jua, sans-serif" font-size="16" fill="#40304D">장난감</text>
+      <rect x="592" y="90" width="164" height="116" rx="16" fill="#E0F2FF" stroke="#40304D" stroke-width="5"/>
+      <path d="M584 92 H764 L752 122 H596 Z" fill="#7CC6F2" stroke="#40304D" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="610" y="134" width="128" height="52" rx="8" fill="#FFFDF8" stroke="#40304D" stroke-width="3.5"/>
+      <circle cx="650" cy="160" r="14" fill="#FFD65A" stroke="#40304D" stroke-width="3"/>
+      <path d="M650 146 L650 160 L660 166" fill="none" stroke="#40304D" stroke-width="3"/>
+      <rect x="682" y="148" width="28" height="26" rx="5" fill="#8FD98B" stroke="#40304D" stroke-width="3"/>
+      <text x="696" y="167" text-anchor="middle" font-family="Jua, sans-serif" font-size="16" fill="#40304D">장난감</text>
     </g>
-    <rect x="0" y="246" width="800" height="114" fill="#B8B3C8"/>
-    <rect x="0" y="236" width="800" height="14" fill="#F4EFE6"/>
-    <path d="M20 304 H200 M260 304 H440 M500 304 H680" stroke="#FFFDF8" stroke-width="8" stroke-linecap="round" stroke-dasharray="34 24"/>
+    <rect x="0" y="206" width="800" height="154" fill="#B8B3C8"/>
+    <rect x="0" y="196" width="800" height="14" fill="#F4EFE6"/>
+    <path d="M20 258 H200 M260 258 H440 M500 258 H680" stroke="#FFFDF8" stroke-width="8" stroke-linecap="round" stroke-dasharray="34 24"/>
   </svg>`;
 }
 
 function ctItemArt(artId) {
+  if (window.WORD_ART && window.WORD_ART[artId]) return artSVG(artId);
   if (artId === 'apple' || artId === 'banana' || artId === 'strawberry' || artId === 'ball' || artId === 'car') return artSVG(artId);
   if (artId === 'ctBread') return ctBreadSVG();
   if (artId === 'ctToyCar') return ctToyCarSVG();
@@ -842,7 +851,7 @@ function townAudioKeysForRoute(route) {
   if (route === 'town-delivery') {
     ['townDeliveryIntro', 'townDeliveryStart', 'townDeliveryHowTo', 'townDeliveryLoaded', 'townDeliveryDepart', 'townDeliveryDone', 'townDeliveryFull', 'townDeliveryNotReady', 'townDeliveryEase', 'townDeliveryComplete', 'townComplete'].forEach(add);
     for (let n = 1; n <= 20; n++) add('count:' + n);
-    TOWN_DELIVERY_ITEMS.forEach((it) => { add(it.clip); add('townDeliveryNotTarget:' + it.id); });
+    TOWN_DELIVERY_ITEMS.forEach((it) => { add(it.clip); add('townDeliveryNotTarget:' + it.id); add('townDeliveryWrongTarget:' + it.id); });
     for (let n = 1; n <= 20; n++) add('townDeliveryGoal:' + n);
   } else if (route === 'town-traffic') {
     ['townTrafficIntro', 'townTrafficStart', 'townTrafficDone', 'townComplete', 'townTrafficGoNow:crosswalk'].forEach(add);
@@ -912,7 +921,7 @@ function renderTownDeliveryStatic() {
   const friend = $('townDeliveryFriend');
   if (friend && !friend.innerHTML.trim()) friend.innerHTML = artSVG('rabbit');
   const startArt = $('townDeliveryStartArt');
-  if (startArt) startArt.innerHTML = `<div class="ct-start-bg">${ctBackdropSVG('delivery')}</div><div class="ct-start-car">${ctDeliveryCarSVG()}</div><div class="ct-start-town-label">과일가게 · 빵집 · 장난감가게</div>`;
+  if (startArt) startArt.innerHTML = `<div class="ct-start-bg">${ctBackdropSVG('delivery')}</div><div class="ct-start-car">${ctDeliveryCarSVG()}</div><div class="ct-start-town-label">과일가게 · 장난감가게</div>`;
 }
 function enterTownDelivery() {
   townDelivery.epoch += 1;
@@ -944,8 +953,44 @@ function leaveTownDelivery() {
   if (bubble) bubble.hidden = true;
   const go = $('townDeliveryGo');
   if (go) { go.disabled = false; go.setAttribute('aria-disabled', 'false'); go.classList.remove('ready', 'done'); }
+  ctDeliveryHideNext();
   const tray = $('townDeliveryTray'); if (tray) tray.innerHTML = '';
   const cargo = $('townDeliveryCargo'); if (cargo) cargo.innerHTML = '';
+}
+/* v7: 배달 성공 후 상단 바와 아래 버튼에 '다음 배달 / 다음 단계' 버튼을 띄웁니다 */
+function ctDeliveryNextLabel() {
+  return (townDelivery.round + 1 < townDelivery.rounds.length) ? '다음 배달 ▶' : '다음 단계 ▶';
+}
+function ctDeliveryHideNext() {
+  const nb = $('townDeliveryNext');
+  if (nb) { nb.hidden = true; nb.classList.remove('ct-soft-tap'); nb.textContent = '다음 배달 ▶'; }
+  const gl = $('townDeliveryGoLabel'); if (gl) gl.textContent = '배달 출발!';
+  const gi = document.querySelector('#townDeliveryGo .ct-load-ic'); if (gi) gi.textContent = '🚚';
+}
+function ctDeliveryShowNext() {
+  if (routeNow !== 'town-delivery') return;
+  townDelivery.phase = 'arrived-ready';
+  const label = ctDeliveryNextLabel();
+  const last = townDelivery.round + 1 >= townDelivery.rounds.length;
+  const nb = $('townDeliveryNext');
+  if (nb) { nb.hidden = false; nb.textContent = label; nb.classList.remove('ct-soft-tap'); void nb.offsetWidth; nb.classList.add('ct-soft-tap'); }
+  const go = $('townDeliveryGo');
+  if (go) { go.disabled = false; go.setAttribute('aria-disabled', 'false'); go.classList.remove('done'); go.classList.add('ready'); }
+  const gl = $('townDeliveryGoLabel'); if (gl) gl.textContent = label;
+  const gi = document.querySelector('#townDeliveryGo .ct-load-ic'); if (gi) gi.textContent = '▶';
+  ctSetText('townDeliveryHint', last ? '배달 성공! 이제 다음 단계로 넘어가 볼까?' : '배달 성공! 다음 배달 버튼을 누르면 이어서 갈 수 있어!');
+  ctSetText('townDeliverySpeech', last ? '다음 단계로 가 볼까?' : '또 배달하러 갈까?');
+  townDelivery.currentClips = [last ? 'townDeliveryNextUp' : 'townDeliveryNextRound'];
+  sfx.ctBell();
+}
+function ctDeliveryNextRound() {
+  if (routeNow !== 'town-delivery') return;
+  if (townDelivery.phase !== 'arrived-ready') return;
+  sfx.tap();
+  ctDeliveryHideNext();
+  townDelivery.round += 1;
+  if (townDelivery.round < townDelivery.rounds.length) renderTownDeliveryRound();
+  else completeTownDelivery();
 }
 function startTownDelivery() {
   if (routeNow !== 'town-delivery' || townDelivery.phase !== 'idle') return;
@@ -971,6 +1016,7 @@ function startTownDelivery() {
   const mini = $('townDeliveryGoalMini'); if (mini) mini.innerHTML = '';
   const dots = $('townDeliveryDots'); if (dots) dots.innerHTML = '';
   const go = $('townDeliveryGo'); if (go) { go.disabled = false; go.setAttribute('aria-disabled', 'false'); go.classList.remove('ready', 'done'); }
+  ctDeliveryHideNext();
   sfx.ctStart(); sfx.ctEngine();
   townDelivery.currentClips = ['townDeliveryStart'];
   say('townDeliveryStart');
@@ -1007,7 +1053,8 @@ function renderTownDeliveryRound() {
   townDelivery.roundWrong = 0;
   const goalArt = $('townDeliveryGoalArt'); if (goalArt) goalArt.innerHTML = ctItemArt(item.art);
   ctSetText('townDeliveryPrompt', `${item.name} ${target}개를 실어 보자!`);
-  ctSetText('townDeliveryHint', '물건을 끌어다 트럭에 넣거나, 물건을 누르고 트럭을 눌러 보자!');
+  ctSetText('townDeliveryHint', '물건을 콕 누르면 트럭 적재함에 쏙 들어가!');
+  ctDeliveryHideNext();
   const mini = $('townDeliveryGoalMini');
   if (mini) {
     if (target <= 10) mini.innerHTML = Array.from({ length: target }, () => `<span class="ct-goal-mini-ic">${ctItemArt(item.art)}</span>`).join('');
@@ -1071,6 +1118,12 @@ function renderTownDeliveryRound() {
 }
 function ctDeliveryFullNudge() {
   sfx.tap();
+  if (townDelivery.phase === 'arrived-ready') {
+    const clips = townDelivery.currentClips || ['townDeliveryNextRound'];
+    if (soundOn) say(clips.length === 1 ? clips[0] : clips);
+    ctBumpSpeech('townDeliverySpeech');
+    return;
+  }
   if (soundOn) say('townDeliveryFull');
   ctSetText('townDeliveryHint', '다 실었어! 이제 배달 출발 버튼을 눌러 보자!');
   ctSetText('townDeliverySpeech', '다 실었어! 출발 준비 완료!');
@@ -1089,31 +1142,28 @@ function ctDeliveryWrongItem(def, el) {
   townDelivery.wrongTotal += 1;
   sfx.try();
   if (el) { el.classList.remove('ct-soft-tap'); void el.offsetWidth; el.classList.add('ct-soft-tap'); }
-  const text = ctNotTargetText(def);
-  ctSetText('townDeliveryHint', text);
-  ctSetText('townDeliverySpeech', '다른 물건이야! 잘 찾아보자!');
+  /* v7: 목표 물건 이름을 넣은 오답 음성 — 예) 공을 실어야 하는데 사과를 누르면 "이건 공이 아니야!" */
+  const targetDef = townDelivery.item || def;
+  const wrongText = `이건 ${targetDef.name}${krSubjectParticle(targetDef.name)} 아니야!`;
+  ctSetText('townDeliveryHint', `${wrongText} ${targetDef.name}${krObjectParticle(targetDef.name)} 찾아보자!`);
+  ctSetText('townDeliverySpeech', wrongText);
   bumpEl($('townDeliveryHint'));
-  const clips = ['townDeliveryNotTarget:' + def.id];
+  const clips = ['townDeliveryWrongTarget:' + targetDef.id];
   if (townDelivery.roundWrong >= 2) { clips.push('townDeliveryEase'); ctDeliveryShowHint(); }
   townDelivery.currentClips = clips;
   say(clips.length === 1 ? clips[0] : clips);
 }
 function ctDeliveryTapItem(uid, el) {
   if (routeNow !== 'town-delivery') return;
-  if (townDelivery.phase === 'loaded' || townDelivery.phase === 'departing' || townDelivery.phase === 'arrived') { ctDeliveryFullNudge(); return; }
+  if (townDelivery.phase === 'loaded' || townDelivery.phase === 'departing' || townDelivery.phase === 'arrived' || townDelivery.phase === 'arrived-ready') { ctDeliveryFullNudge(); return; }
   if (townDelivery.phase !== 'loading') return;
   const it = townDelivery.items.find((x) => x.uid === uid);
   if (!it || it.loaded) return;
   const def = TOWN_DELIVERY_ITEMS_BY_ID[it.itemId];
   if (!it.isTarget) { ctDeliveryWrongItem(def, el); return; }
-  Object.values(townDelivery.itemEls).forEach((e) => e.classList.remove('selected'));
-  townDelivery.selectedUid = uid;
-  if (el) el.classList.add('selected');
+  /* v7: 한 번 콕 누르면 곧바로 트럭 적재함으로 쏙! (드래그도 그대로 동작) */
   sfx.tap();
-  say(def.clip);
-  ctSetText('townDeliveryHint', '트럭을 누르면 적재함에 쏙 들어가!');
-  ctSetText('townDeliverySpeech', `${def.name}${krObjectParticle(def.name)} 트럭에 넣어 보자!`);
-  townDelivery.currentClips = [def.clip];
+  ctDeliveryLoad(uid, el, def);
 }
 function ctDeliveryDragStart(uid, el) {
   if (townDelivery.phase !== 'loading' && townDelivery.phase !== 'loaded') return;
@@ -1133,7 +1183,7 @@ function ctDeliveryDropItem(uid, el, cx, cy) {
     el.style.setProperty('--tx', '0px'); el.style.setProperty('--ty', '0px'); el.style.setProperty('--ds', '1');
     later(() => { el.style.transition = ''; }, 280);
   };
-  if (townDelivery.phase === 'loaded' || townDelivery.phase === 'departing' || townDelivery.phase === 'arrived') { reset(); ctDeliveryFullNudge(); return; }
+  if (townDelivery.phase === 'loaded' || townDelivery.phase === 'departing' || townDelivery.phase === 'arrived' || townDelivery.phase === 'arrived-ready') { reset(); ctDeliveryFullNudge(); return; }
   if (townDelivery.phase !== 'loading') { reset(); return; }
   const it = townDelivery.items.find((x) => x.uid === uid);
   if (!it || it.loaded) { reset(); return; }
@@ -1193,25 +1243,16 @@ function ctDeliveryLoad(uid, el, def) {
 }
 function ctDeliveryCarTap() {
   if (routeNow !== 'town-delivery') return;
-  if (townDelivery.phase === 'loaded' || townDelivery.phase === 'departing' || townDelivery.phase === 'arrived') { ctDeliveryFullNudge(); return; }
+  if (townDelivery.phase === 'loaded' || townDelivery.phase === 'departing' || townDelivery.phase === 'arrived' || townDelivery.phase === 'arrived-ready') { ctDeliveryFullNudge(); return; }
   if (townDelivery.phase !== 'loading') return;
-  if (!townDelivery.selectedUid) {
-    sfx.tap();
-    ctSetText('townDeliveryHint', '먼저 실을 물건을 콕 눌러 보자!');
-    ctSetText('townDeliverySpeech', '물건을 먼저 골라 보자!');
-    bumpEl($('townDeliveryHint'));
-    return;
-  }
-  const uid = townDelivery.selectedUid;
-  const it = townDelivery.items.find((x) => x.uid === uid);
-  if (!it) { townDelivery.selectedUid = null; return; }
-  const def = TOWN_DELIVERY_ITEMS_BY_ID[it.itemId];
-  const el = townDelivery.itemEls[uid];
-  if (el) el.classList.remove('selected');
-  ctDeliveryLoad(uid, el, def);
+  sfx.tap();
+  ctSetText('townDeliveryHint', '트레이에서 실을 물건을 콕 눌러 보자!');
+  ctSetText('townDeliverySpeech', '물건을 콕 누르면 트럭에 쏙!');
+  bumpEl($('townDeliveryHint'));
 }
 function onTownDeliveryGo() {
   if (routeNow !== 'town-delivery') return;
+  if (townDelivery.phase === 'arrived-ready') { ctDeliveryNextRound(); return; }
   if (townDelivery.phase === 'loading') {
     sfx.try();
     const left = Math.max(0, townDelivery.target - townDelivery.loaded);
@@ -1225,6 +1266,7 @@ function onTownDeliveryGo() {
   if (townDelivery.phase !== 'loaded') return;
   const epoch = townDelivery.epoch;
   townDelivery.phase = 'departing';
+  ctDeliveryHideNext();
   const go = $('townDeliveryGo');
   if (go) { go.disabled = false; go.setAttribute('aria-disabled', 'true'); go.classList.remove('ready'); go.classList.add('done'); }
   const car = $('townDeliveryCar'), stage = $('townDeliveryStage'), bubble = $('townDeliveryBubble');
@@ -1269,13 +1311,8 @@ function arriveTownDelivery() {
   say('townDeliveryDone');
   later(() => {
     if (epoch !== townDelivery.epoch || routeNow !== 'town-delivery' || townDelivery.phase !== 'arrived') return;
-    if (townDelivery.round + 1 < townDelivery.rounds.length) {
-      townDelivery.round += 1;
-      renderTownDeliveryRound();
-    } else {
-      completeTownDelivery();
-    }
-  }, Math.max(2000, ctClipMs('townDeliveryDone', 1200) + 520));
+    ctDeliveryShowNext();
+  }, Math.max(1700, ctClipMs('townDeliveryDone', 1200) + 240));
 }
 function completeTownDelivery() {
   if (townDelivery.phase === 'done') return;
@@ -1286,6 +1323,29 @@ function completeTownDelivery() {
   if (soundOn) say('townDeliveryComplete');
   const g = grantReward('carTownCar');
   ctBumpStat('delivery');
+  const nextRangeIdx = townDelivery.rangeIdx + 1;
+  const nextRange = TOWN_DELIVERY_RANGES[nextRangeIdx];
+  const rewardButtons = [];
+  if (nextRange) {
+    rewardButtons.push({ label: `다음 단계 ${nextRange.label} 도전!`, cls: 'primary', span: true, fn: () => {
+      if (routeNow !== 'town-delivery') return;
+      townDelivery.rangeIdx = nextRangeIdx;
+      renderTownDeliveryRanges();
+      townDelivery.phase = 'idle';
+      startTownDelivery();
+    } });
+  } else {
+    rewardButtons.push({ label: '처음 단계부터 다시 배달하기', cls: 'primary', span: true, fn: () => {
+      if (routeNow !== 'town-delivery') return;
+      townDelivery.rangeIdx = 0;
+      renderTownDeliveryRanges();
+      townDelivery.phase = 'idle';
+      startTownDelivery();
+    } });
+  }
+  rewardButtons.push({ label: '한 번 더 배달하기', cls: 'secondary', fn: () => { if (routeNow === 'town-delivery') { townDelivery.phase = 'idle'; startTownDelivery(); } } });
+  rewardButtons.push({ label: '다른 자동차 놀이', cls: 'secondary', fn: () => go('car-town') });
+  rewardButtons.push({ label: '홈으로', cls: 'secondary', fn: () => go('home') });
   later(() => {
     if (epoch !== townDelivery.epoch || routeNow !== 'town-delivery') return;
     showReward({
@@ -1294,11 +1354,7 @@ function completeTownDelivery() {
       sub: g.sub,
       stickerId: 'carTownCar',
       newSticker: g.isNew,
-      buttons: [
-        { label: '한 번 더 배달하기', cls: 'primary', span: true, fn: () => { if (routeNow === 'town-delivery') { townDelivery.phase = 'idle'; startTownDelivery(); } } },
-        { label: '다른 자동차 놀이', cls: 'secondary', fn: () => go('car-town') },
-        { label: '홈으로', cls: 'secondary', fn: () => go('home') }
-      ]
+      buttons: rewardButtons
     });
   }, 1100);
 }
@@ -1345,9 +1401,10 @@ function ctTrafficResetCar() {
   townTraffic.carX = 0;
   townTraffic.dist = 0;
   townTraffic.lastSfx = 0;
-  const car = $('townTrafficCar'), stage = $('townTrafficStage');
+  const car = $('townTrafficCar'), stage = $('townTrafficStage'), friend = $('townTrafficFriend');
   if (car) { car.classList.remove('driving', 'slow-driving', 'braking', 'arriving'); car.dataset.mood = 'smile'; }
-  if (stage) { stage.dataset.moving = 'idle'; stage.classList.remove('friend-cross'); }
+  if (stage) { stage.dataset.moving = 'idle'; stage.classList.remove('friend-cross', 'friend-gone', 'kids-clear'); }
+  if (friend) friend.style.visibility = '';
   ctTrafficApply();
 }
 function ctTrafficFinishMotion() {
@@ -1357,8 +1414,11 @@ function ctTrafficFinishMotion() {
   townTraffic.speed = 0;
   if (townTraffic.raf) { cancelAnimationFrame(townTraffic.raf); townTraffic.raf = 0; }
   const car = $('townTrafficCar'), stage = $('townTrafficStage');
-  if (car) car.classList.remove('driving', 'slow-driving');
-  if (stage) stage.dataset.moving = 'idle';
+  if (car) {
+    car.classList.remove('driving', 'slow-driving');
+    if (a && a.kind === 'brake') { car.classList.add('braking'); later(() => { if (car) car.classList.remove('braking'); }, 620); }
+  }
+  if (stage) stage.dataset.moving = a && a.kind === 'brake' ? 'stop' : 'idle';
   ctTrafficApply();
   if (a && typeof a.done === 'function') a.done();
 }
@@ -1369,28 +1429,38 @@ function ctTrafficFrame(ts) {
   const dt = Math.min(0.05, Math.max(0, (ts - townTraffic.lastTs) / 1000));
   townTraffic.lastTs = ts;
   const target = a.targetSpeed;
-  const k = target > 0 ? 9 : 20;
+  /* brake: 빠르게 감속, cruise/go/slow: 부드럽게 목표 속도로 */
+  const k = a.kind === 'brake' ? 6 : (target > 0 ? 9 : 20);
   townTraffic.speed += (target - townTraffic.speed) * Math.min(1, dt * k);
-  if (target === 0 && townTraffic.speed < 2) townTraffic.speed = 0;
+  if (target === 0 && townTraffic.speed < 3) townTraffic.speed = 0;
   const v = townTraffic.speed;
   if (v > 0.5) {
-    const { maxX } = ctTrafficStageSize();
-    const stepPx = v * dt;
-    const before = townTraffic.carX;
-    townTraffic.carX = Math.min(maxX, townTraffic.carX + stepPx);
-    const moved = Math.max(0, townTraffic.carX - before);
-    townTraffic.dist += moved;
-    a.moved += moved;
+    if (a.kind === 'cruise') {
+      /* 항시 주행: 차는 제자리에서 달리고 도로·배경이 흘러갑니다 (멈춰요 때 앞으로 가며 감속) */
+      townTraffic.dist += v * dt;
+    } else {
+      const { maxX } = ctTrafficStageSize();
+      const stepPx = v * dt;
+      const before = townTraffic.carX;
+      townTraffic.carX = Math.min(maxX, townTraffic.carX + stepPx);
+      const moved = Math.max(0, townTraffic.carX - before);
+      townTraffic.dist += moved;
+      a.moved += moved;
+      if (a.kind !== 'brake') {
+        if (townTraffic.carX >= maxX - 0.5) { ctTrafficFinishMotion(); return; }
+        if (a.maxDist && a.moved >= a.maxDist) { ctTrafficFinishMotion(); return; }
+      }
+    }
     ctTrafficApply();
     if (ts - townTraffic.lastSfx > (a.kind === 'slow' ? 520 : 300)) {
       townTraffic.lastSfx = ts;
       if (a.kind === 'slow') sfx.ctDriveSlow(); else sfx.ctDrive();
     }
-    if (townTraffic.carX >= maxX - 0.5) { ctTrafficFinishMotion(); return; }
-    if (a.maxDist && a.moved >= a.maxDist) { ctTrafficFinishMotion(); return; }
-  } else if (a.maxDist && a.moved >= a.maxDist) {
-    ctTrafficFinishMotion(); return;
+  } else if (a.kind !== 'cruise' && a.kind !== 'brake' && a.maxDist && a.moved >= a.maxDist) {
+    ctTrafficFinishMotion();
+    return;
   }
+  if (a.kind === 'brake' && townTraffic.speed === 0) { ctTrafficFinishMotion(); return; }
   townTraffic.raf = requestAnimationFrame(ctTrafficFrame);
 }
 function ctTrafficBeginMotion(kind, maxDist, done) {
@@ -1402,11 +1472,49 @@ function ctTrafficBeginMotion(kind, maxDist, done) {
   townTraffic.act = { kind, targetSpeed, maxDist: maxDist || 0, moved: 0, done };
   townTraffic.lastTs = 0;
   townTraffic.lastSfx = 0;
-  townTraffic.speed = 0;
+  /* 달리던 속도를 이어받아 출발/천천히로 자연스럽게 이어집니다 */
+  if (kind === 'go' && townTraffic.speed < 60) townTraffic.speed = 60;
   townTraffic.rafActive = true;
   const car = $('townTrafficCar'), stage = $('townTrafficStage');
   if (car) { car.classList.remove('braking', 'driving', 'slow-driving'); car.classList.add(kind === 'go' ? 'driving' : 'slow-driving'); car.dataset.mood = 'happy'; }
   if (stage) stage.dataset.moving = kind;
+  townTraffic.raf = requestAnimationFrame(ctTrafficFrame);
+}
+/* v7: 항시 주행 — 상황이 나오면 차가 도로 위를 계속 달리고 있습니다 */
+function ctTrafficBeginCruise() {
+  if (townTraffic.raf) { cancelAnimationFrame(townTraffic.raf); townTraffic.raf = 0; }
+  const { maxX } = ctTrafficStageSize();
+  const cruiseSpeed = Math.max(120, Math.min(170, maxX / 4.6));
+  townTraffic.act = { kind: 'cruise', targetSpeed: cruiseSpeed, maxDist: 0, moved: 0, done: null };
+  townTraffic.lastTs = 0;
+  townTraffic.lastSfx = 0;
+  townTraffic.rafActive = true;
+  const car = $('townTrafficCar'), stage = $('townTrafficStage');
+  if (car) { car.classList.remove('braking', 'slow-driving'); car.classList.add('driving'); car.dataset.mood = 'smile'; }
+  if (stage) stage.dataset.moving = 'drive';
+  townTraffic.raf = requestAnimationFrame(ctTrafficFrame);
+}
+/* v7: 달리던 차를 앞으로 조금 더 가며 감속해 실제로 멈춥니다 */
+function ctTrafficBrake(done) {
+  const car = $('townTrafficCar'), stage = $('townTrafficStage');
+  if (townTraffic.raf) { cancelAnimationFrame(townTraffic.raf); townTraffic.raf = 0; }
+  const startSpeed = townTraffic.speed;
+  if (startSpeed <= 1) {
+    townTraffic.speed = 0;
+    townTraffic.rafActive = false;
+    townTraffic.act = null;
+    if (car) { car.classList.remove('driving', 'slow-driving'); car.classList.add('braking'); car.dataset.mood = 'happy'; later(() => { if (car) car.classList.remove('braking'); }, 620); }
+    if (stage) stage.dataset.moving = 'stop';
+    ctTrafficApply();
+    if (typeof done === 'function') later(done, 100);
+    return;
+  }
+  townTraffic.act = { kind: 'brake', targetSpeed: 0, maxDist: 0, moved: 0, done };
+  townTraffic.lastTs = 0;
+  townTraffic.rafActive = true;
+  if (car) { car.classList.remove('slow-driving'); car.classList.add('driving', 'braking'); car.dataset.mood = 'happy'; }
+  if (stage) stage.dataset.moving = 'brake';
+  sfx.ctBrake();
   townTraffic.raf = requestAnimationFrame(ctTrafficFrame);
 }
 function ctTrafficStopNow() {
@@ -1532,6 +1640,11 @@ function beginTrafficScenario() {
     const pet = pets[(townTraffic.idx + townTraffic.playCount + townTraffic.friendIdx) % pets.length];
     friend.innerHTML = artSVG(pet);
     friend.dataset.pet = pet;
+    friend.style.visibility = '';
+  }
+  if (stage) {
+    stage.classList.remove('friend-gone', 'kids-clear', 'friend-cross');
+    stage.style.setProperty('--ct-friend-exit', Math.round(-((stage.clientWidth || 600) + 120)) + 'px');
   }
   const kids = $('townTrafficKids');
   if (kids) kids.innerHTML = sc.id === 'schoolzone' ? `<span class="ct-school-kid">${charSVG('pinky')}</span><span class="ct-school-kid">${charSVG('dino')}</span>` : '';
@@ -1541,7 +1654,7 @@ function beginTrafficScenario() {
   const car = $('townTrafficCar'); if (car) car.dataset.mood = 'smile';
   ctSetText('townTrafficKicker', sc.short + ' · 어떻게 해야 할까?');
   ctSetText('townTrafficPrompt', sc.prompt);
-  ctSetText('townTrafficHint', '아래에서 알맞은 버튼을 한 번 눌러 보자!');
+  ctSetText('townTrafficHint', '차가 도로를 달리고 있어! 아래에서 알맞은 버튼을 한 번 눌러 보자!');
   ctSetText('townTrafficSpeech', sc.bubble || sc.short);
   ctSetText('townTrafficProgress', `상황 ${townTraffic.idx + 1} / ${townTraffic.order.length}`);
   ctSetText('townTrafficBadge', `${townTraffic.idx + 1} / ${townTraffic.order.length}`);
@@ -1549,6 +1662,8 @@ function beginTrafficScenario() {
   sfx.ctLight();
   townTraffic.currentClips = ['townTrafficPrompt:' + sc.id];
   say('townTrafficPrompt:' + sc.id);
+  /* v7: 각 상황은 차가 도로 위를 달리는 상태로 시작합니다 */
+  ctTrafficBeginCruise();
 }
 function ctTrafficShowPrinciple(speakPraise) {
   if (routeNow !== 'town-traffic') return;
@@ -1598,45 +1713,56 @@ function ctTrafficSuccess(action) {
   sfx.ctLight(); sfx.correct();
   const stage = $('townTrafficStage');
   if (sc.id === 'crosswalk' && townTraffic.step === 0) {
-    ctTrafficStopNow();
-    sfx.ctBrake();
+    /* v7: 달리던 차가 앞으로 가며 멈추고 → 동물 친구가 횡단보도를 완전히 건너가 화면 밖으로 사라진 뒤 → 출발 */
     ctSetText('townTrafficKicker', '잘했어! 기다려요!');
     ctSetText('townTrafficPrompt', sc.praise);
     ctSetText('townTrafficHint', '동물 친구가 안전하게 길을 다 건널 때까지 기다려요!');
     ctSetText('townTrafficSpeech', '친구가 다 건널 때까지 기다려요!');
     townTraffic.currentClips = ['townTrafficPraise:' + sc.id];
     say('townTrafficPraise:' + sc.id);
-    if (stage) { stage.classList.remove('friend-cross'); void stage.offsetWidth; stage.classList.add('friend-cross'); }
-    later(() => { sfx.ctStep(); }, 500);
-    later(() => { sfx.ctStep(); }, 1050);
-    const wait = Math.max(2200, ctClipMs('townTrafficPraise:' + sc.id, 1200) + 500);
-    later(() => {
+    ctTrafficBrake(() => {
       if (epoch !== townTraffic.epoch || routeNow !== 'town-traffic' || townTraffic.phase !== 'acting') return;
-      townTraffic.step = 1;
-      townTraffic.phase = 'ask';
-      townTraffic.roundWrong = 0;
-      document.querySelectorAll('.ct-action-btn').forEach((b) => { b.disabled = false; b.setAttribute('aria-disabled', 'false'); b.classList.remove('correct', 'hint-glow'); });
-      if (stage) stage.classList.remove('friend-cross');
-      ctSetText('townTrafficKicker', sc.short + ' · 이제 출발해 볼까?');
-      ctSetText('townTrafficPrompt', sc.goNow);
-      ctSetText('townTrafficHint', '동물 친구가 다 건넜어! 출발! 버튼을 눌러 보자!');
-      ctSetText('townTrafficSpeech', sc.bubbleGo || '이제 출발해도 좋아!');
-      townTraffic.currentClips = ['townTrafficGoNow:crosswalk'];
-      say('townTrafficGoNow:crosswalk');
-    }, wait);
+      if (stage) {
+        stage.style.setProperty('--ct-friend-exit', Math.round(-((stage.clientWidth || 600) + 120)) + 'px');
+        stage.classList.remove('friend-cross', 'friend-gone'); void stage.offsetWidth;
+        stage.classList.add('friend-cross');
+      }
+      later(() => { sfx.ctStep(); }, 420);
+      later(() => { sfx.ctStep(); }, 900);
+      later(() => { sfx.ctStep(); }, 1380);
+      const wait = 1900 + 160;   /* ctFriendCross 1.9s 가 끝난 뒤에만 출발할 수 있어요 */
+      later(() => {
+        if (epoch !== townTraffic.epoch || routeNow !== 'town-traffic' || townTraffic.phase !== 'acting') return;
+        if (stage) { stage.classList.remove('friend-cross'); stage.classList.add('friend-gone'); }
+        const fr = $('townTrafficFriend');
+        if (fr) fr.style.visibility = 'hidden';
+        townTraffic.step = 1;
+        townTraffic.phase = 'ask';
+        townTraffic.roundWrong = 0;
+        document.querySelectorAll('.ct-action-btn').forEach((b) => { b.disabled = false; b.setAttribute('aria-disabled', 'false'); b.classList.remove('correct', 'hint-glow'); });
+        ctSetText('townTrafficKicker', sc.short + ' · 이제 출발해 볼까?');
+        ctSetText('townTrafficPrompt', sc.goNow);
+        ctSetText('townTrafficHint', '동물 친구가 다 건넜어! 출발! 버튼을 눌러 보자!');
+        ctSetText('townTrafficSpeech', sc.bubbleGo || '이제 출발해도 좋아!');
+        townTraffic.currentClips = ['townTrafficGoNow:crosswalk'];
+        say('townTrafficGoNow:crosswalk');
+        ctTrafficBeginCruise();
+      }, wait);
+    });
     return;
   }
   if (action === 'stop') {
-    ctTrafficStopNow();
-    sfx.ctBrake();
     ctSetText('townTrafficKicker', '잘했어! 멈췄어요!');
     ctSetText('townTrafficPrompt', sc.praise);
-    ctSetText('townTrafficHint', '자동차가 안전하게 멈췄어!');
+    ctSetText('townTrafficHint', '달리던 자동차가 앞으로 가며 안전하게 멈췄어!');
     ctSetText('townTrafficSpeech', '끼익! 안전하게 멈췄어요!');
-    later(() => {
+    ctTrafficBrake(() => {
       if (epoch !== townTraffic.epoch || routeNow !== 'town-traffic' || townTraffic.phase !== 'acting') return;
-      ctTrafficShowPrinciple(sc.id === 'crosswalk' ? false : true);
-    }, 1000);
+      later(() => {
+        if (epoch !== townTraffic.epoch || routeNow !== 'town-traffic' || townTraffic.phase !== 'acting') return;
+        ctTrafficShowPrinciple(sc.id === 'crosswalk' ? false : true);
+      }, 700);
+    });
   } else if (action === 'go') {
     sfx.ctEngine(); sfx.ctDrive();
     ctSetText('townTrafficKicker', '잘했어! 출발!');
@@ -1654,14 +1780,31 @@ function ctTrafficSuccess(action) {
     if (sc.id === 'schoolzone') dist = Math.max(70, maxX * 0.36);
     if (sc.id === 'yellow') dist = Math.max(45, maxX * 0.2);
     if (sc.id === 'obstacle') dist = 26;
-    ctSetText('townTrafficKicker', '잘했어! 천천히!');
-    ctSetText('townTrafficPrompt', sc.praise);
-    ctSetText('townTrafficHint', sc.id === 'schoolzone' ? '어린이 보호구역을 천천히 지나가고 있어!' : sc.id === 'obstacle' ? '앞 차를 피해 천천히 멈췄어!' : '천천히 안전하게 움직이고 있어!');
-    ctSetText('townTrafficSpeech', '천천히 조심조심!');
-    ctTrafficBeginMotion('slow', dist, () => {
-      if (epoch !== townTraffic.epoch || routeNow !== 'town-traffic') return;
-      ctTrafficShowPrinciple(true);
-    });
+    const startSlow = () => {
+      if (epoch !== townTraffic.epoch || routeNow !== 'town-traffic' || townTraffic.phase !== 'acting') return;
+      ctSetText('townTrafficKicker', '잘했어! 천천히!');
+      ctSetText('townTrafficPrompt', sc.praise);
+      ctSetText('townTrafficHint', sc.id === 'schoolzone' ? '어린이 보호구역을 천천히 지나가고 있어!' : sc.id === 'obstacle' ? '앞 차를 피해 천천히 멈췄어!' : '천천히 안전하게 움직이고 있어!');
+      ctSetText('townTrafficSpeech', '천천히 조심조심!');
+      ctTrafficBeginMotion('slow', dist, () => {
+        if (epoch !== townTraffic.epoch || routeNow !== 'town-traffic') return;
+        ctTrafficShowPrinciple(true);
+      });
+    };
+    if (sc.id === 'schoolzone') {
+      /* v7: 앞에 있는 돼지·공룡이 길 옆으로 비켜나 화면 밖으로 완전히 사라진 뒤에 차가 천천히 지나갑니다 */
+      ctSetText('townTrafficKicker', '잘했어! 천천히!');
+      ctSetText('townTrafficPrompt', sc.praise);
+      ctSetText('townTrafficHint', '친구들이 길을 비켜 줄 때까지 잠깐 기다려요!');
+      ctSetText('townTrafficSpeech', '친구들, 먼저 길을 비켜 줘!');
+      ctTrafficBrake(() => {
+        if (epoch !== townTraffic.epoch || routeNow !== 'town-traffic' || townTraffic.phase !== 'acting') return;
+        if (stage) { stage.classList.remove('kids-clear'); void stage.offsetWidth; stage.classList.add('kids-clear'); }
+        later(startSlow, 980);
+      });
+    } else {
+      startSlow();
+    }
   }
 }
 function ctTrafficWrong(action) {
@@ -1679,7 +1822,7 @@ function ctTrafficWrong(action) {
   if (sc.id === 'crosswalk' && townTraffic.step === 1) { retryText = sc.goNow; clips = ['townTrafficGoNow:crosswalk']; }
   ctSetText('townTrafficKicker', '괜찮아, 다시 해 보자!');
   ctSetText('townTrafficPrompt', retryText);
-  ctSetText('townTrafficHint', '자동차는 그대로 있어! 알맞은 버튼을 다시 눌러 보자!');
+  ctSetText('townTrafficHint', '자동차는 계속 달리고 있어! 알맞은 버튼을 다시 눌러 보자!');
   ctSetText('townTrafficSpeech', sc.bubble || '괜찮아! 다시 해 보자!');
   bumpEl($('townTrafficHint'));
   townTraffic.currentClips = clips;
@@ -1757,6 +1900,30 @@ function renderTownCleanerStages() {
   if (!wrap) return;
   wrap.innerHTML = TOWN_CLEANER_STAGES.map((s, i) => `<button type="button" class="ct-stage-btn ct-stage-${s.id}${i === townCleaner.stageIdx ? ' selected' : ''}" data-cstage="${i}" aria-pressed="${i === townCleaner.stageIdx ? 'true' : 'false'}"><b>${escapeHTML(s.name)}</b><small>${escapeHTML(s.sub)}</small></button>`).join('');
 }
+/* v7: 상단 바의 '다음 단계' 버튼 — 마지막 4단계에서는 숨김 */
+function updateTownCleanerNextStageBtn() {
+  const btn = $('townCleanerNextStage');
+  if (!btn) return;
+  const hasNext = townCleaner.stageIdx < TOWN_CLEANER_STAGES.length - 1;
+  btn.hidden = !(hasNext && routeNow === 'town-cleaner');
+  if (hasNext) {
+    const num = townCleaner.stageIdx + 2;
+    const nextStage = TOWN_CLEANER_STAGES[townCleaner.stageIdx + 1];
+    btn.textContent = `다음 단계 ${num}단계 ▶`;
+    btn.setAttribute('aria-label', `${num}단계 ${nextStage.sub}로 가기`);
+  }
+}
+function townCleanerGoNextStage() {
+  if (routeNow !== 'town-cleaner') return;
+  if (townCleaner.stageIdx >= TOWN_CLEANER_STAGES.length - 1) return;
+  sfx.tap();
+  townCleaner.stageIdx += 1;
+  townCleaner.phase = 'idle';
+  hideReward();
+  renderTownCleanerStages();
+  updateTownCleanerNextStageBtn();
+  startTownCleaner();
+}
 function renderTownCleanerStatic() {
   const bd = $('townCleanerBackdrop');
   if (bd && !bd.innerHTML.trim()) bd.innerHTML = ctBackdropSVG('cleaner');
@@ -1801,6 +1968,7 @@ function enterTownCleaner() {
   if (gv) gv.hidden = true;
   ctSetText('townCleanerProgress', '수거 0 / 3');
   ctSetText('townCleanerBadge', '0 / 3');
+  updateTownCleanerNextStageBtn();
   townBgmSync();
   say('townCleanerIntro');
 }
@@ -1809,6 +1977,7 @@ function leaveTownCleaner() {
   townCleaner.phase = 'idle';
   townCleaner.selectedUid = null;
   townCleaner.itemEls = {};
+  const nextBtn = $('townCleanerNextStage'); if (nextBtn) nextBtn.hidden = true;
   ctCleanerResetVisuals();
   const truck = $('townCleanerTruck');
   if (truck) { truck.classList.remove('driving', 'collecting'); truck.dataset.mood = 'smile'; }
@@ -1840,6 +2009,7 @@ function startTownCleaner() {
   ctSetText('townCleanerSpeech', '청소차 출동!');
   ctSetText('townCleanerRuleText', '분리배출 약속: ' + stageDef.tipText);
   const icon = $('townCleanerPromptIcon'); if (icon) icon.innerHTML = ctBinIconSVG(stageDef.id === 'mixed' ? 'paper' : stageDef.id);
+  updateTownCleanerNextStageBtn();
   sfx.ctStart(); sfx.ctEngine();
   townCleaner.currentClips = ['townCleanerStart'];
   say('townCleanerStart');
@@ -2158,6 +2328,27 @@ function completeTownCleaner() {
   say('townCleanerComplete');
   const g = grantReward('carTownDino');
   ctBumpStat('cleaner');
+  const nextIdx = townCleaner.stageIdx + 1;
+  const nextStage = TOWN_CLEANER_STAGES[nextIdx];
+  const rewardButtons = [];
+  const goStage = (idx) => {
+    if (routeNow !== 'town-cleaner') return;
+    townCleaner.stageIdx = idx;
+    townCleaner.phase = 'idle';
+    renderTownCleanerStages();
+    updateTownCleanerNextStageBtn();
+    startTownCleaner();
+  };
+  if (nextStage) {
+    const shortName = nextStage.name.split(' · ')[0];
+    rewardButtons.push({ label: `${shortName}로 가기 · ${nextStage.sub}`, cls: 'primary', span: true, fn: () => goStage(nextIdx) });
+    rewardButtons.push({ label: '한 번 더 청소하기', cls: 'secondary', fn: () => goStage(townCleaner.stageIdx) });
+  } else {
+    rewardButtons.push({ label: '1단계부터 다시 청소하기', cls: 'primary', span: true, fn: () => goStage(0) });
+    rewardButtons.push({ label: '한 번 더 청소하기', cls: 'secondary', fn: () => goStage(townCleaner.stageIdx) });
+  }
+  rewardButtons.push({ label: '다른 자동차 놀이', cls: 'secondary', fn: () => go('car-town') });
+  rewardButtons.push({ label: '홈으로', cls: 'secondary', fn: () => go('home') });
   later(() => {
     if (epoch !== townCleaner.epoch || routeNow !== 'town-cleaner') return;
     showReward({
@@ -2166,11 +2357,7 @@ function completeTownCleaner() {
       sub: g.sub,
       stickerId: 'carTownDino',
       newSticker: g.isNew,
-      buttons: [
-        { label: '한 번 더 청소하기', cls: 'primary', span: true, fn: () => { if (routeNow === 'town-cleaner') { townCleaner.phase = 'idle'; startTownCleaner(); } } },
-        { label: '다른 자동차 놀이', cls: 'secondary', fn: () => go('car-town') },
-        { label: '홈으로', cls: 'secondary', fn: () => go('home') }
-      ]
+      buttons: rewardButtons
     });
   }, 1200);
 }
@@ -2259,6 +2446,8 @@ function initCarTown() {
   if (dStart) onFastTap(dStart, startTownDelivery);
   const dGo = $('townDeliveryGo');
   if (dGo) onFastTap(dGo, onTownDeliveryGo);
+  const dNext = $('townDeliveryNext');
+  if (dNext) onFastTap(dNext, ctDeliveryNextRound);
   const dCar = $('townDeliveryCar');
   if (dCar) onFastTap(dCar, ctDeliveryCarTap);
   const dRepeat = $('townDeliveryRepeat');
@@ -2284,6 +2473,8 @@ function initCarTown() {
   });
   const cStart = $('townCleanerStartBtn');
   if (cStart) onFastTap(cStart, startTownCleaner);
+  const cNextStage = $('townCleanerNextStage');
+  if (cNextStage) onFastTap(cNextStage, townCleanerGoNextStage);
   const bins = $('townCleanerBins');
   if (bins) onFastTap(bins, (ev) => {
     const b = ev.target && ev.target.closest ? ev.target.closest('.ct-bin') : null;

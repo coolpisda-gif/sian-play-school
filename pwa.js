@@ -9,7 +9,7 @@
    ============================================================ */
 (function () {
   /* sw.js 의 APP_VERSION, index.html 의 <meta name="app-version"> 과 같은 값 */
-  const PAGE_VERSION = '2026-12-21-v6-pwa-fix';
+  const PAGE_VERSION = '2026-12-21-v7-polish';
   window.__APP_VERSION = window.__APP_VERSION || PAGE_VERSION;
 
   /* GitHub Pages(*.github.io) 에서만 manifest 링크를 붙입니다.
